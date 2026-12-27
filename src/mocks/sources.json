@@ -1,0 +1,313 @@
+[
+  {
+    "id": "usda",
+    "title": "FoodData Central",
+    "publisher": "U.S. Department of Agriculture (USDA)",
+    "url": "https://fdc.nal.usda.gov/",
+    "topics": [
+      "nutricion"
+    ],
+    "note": "Composición de alimentos por 100 g: energía, proteína, grasa, carbohidratos, fibra y agua."
+  },
+  {
+    "id": "fediaf",
+    "title": "Nutritional Guidelines for Complete and Complementary Pet Food",
+    "publisher": "FEDIAF",
+    "url": "https://fediaf.org/nutritional-guidelines.html",
+    "topics": [
+      "nutricion",
+      "perro",
+      "gato"
+    ],
+    "note": "Rangos de nutrientes para perros y gatos por etapa de vida."
+  },
+  {
+    "id": "aafco",
+    "title": "Dog and Cat Food Nutrient Profiles",
+    "publisher": "AAFCO",
+    "url": "https://www.aafco.org/",
+    "topics": [
+      "nutricion",
+      "perro",
+      "gato"
+    ],
+    "note": "Perfiles de nutrientes usados como referencia en alimentación completa."
+  },
+  {
+    "id": "wsava",
+    "title": "Global Nutrition Guidelines",
+    "publisher": "World Small Animal Veterinary Association (WSAVA)",
+    "url": "https://wsava.org/global-guidelines/global-nutrition-guidelines/",
+    "topics": [
+      "nutricion",
+      "perro",
+      "gato"
+    ],
+    "note": "Evaluación de la dieta, condición corporal y pautas de alimentación segura."
+  },
+  {
+    "id": "aspca",
+    "title": "People Foods to Avoid Feeding Your Pets",
+    "publisher": "ASPCA",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+    "topics": [
+      "toxicidad",
+      "perro",
+      "gato",
+      "ave"
+    ],
+    "note": "Alimentos peligrosos y tóxicos para mascotas de compañía."
+  },
+  {
+    "id": "petpoison",
+    "title": "Pet Poison Helpline",
+    "publisher": "Pet Poison Helpline",
+    "url": "https://www.petpoisonhelpline.com/",
+    "topics": [
+      "toxicidad",
+      "perro",
+      "gato",
+      "ave",
+      "hurón"
+    ],
+    "note": "Fichas de tóxicos, dosis peligrosas y signos de intoxicación."
+  },
+  {
+    "id": "msd",
+    "title": "The Merck Veterinary Manual",
+    "publisher": "Merck & Co.",
+    "url": "https://www.merckvetmanual.com/",
+    "topics": [
+      "toxicidad",
+      "salud",
+      "perro",
+      "gato",
+      "ave",
+      "hurón",
+      "pez",
+      "tortuga"
+    ],
+    "note": "Fisiología, enfermedades y manejo clínico de especies de compañía."
+  },
+  {
+    "id": "vca",
+    "title": "VCA Hospitals – Pet Health Library",
+    "publisher": "VCA Animal Hospitals",
+    "url": "https://vcahospitals.com/know-your-pet",
+    "topics": [
+      "toxicidad",
+      "salud",
+      "conducta"
+    ],
+    "note": "Guías clínicas y de comportamiento revisadas por veterinarios."
+  },
+  {
+    "id": "cornell",
+    "title": "Cornell Feline Health Center",
+    "publisher": "Cornell University",
+    "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center",
+    "topics": [
+      "gato",
+      "salud",
+      "conducta"
+    ],
+    "note": "Salud y bienestar felino basados en evidencia."
+  },
+  {
+    "id": "ohio",
+    "title": "Indoor Pet Initiative",
+    "publisher": "The Ohio State University",
+    "url": "https://indoorpet.osu.edu/",
+    "topics": [
+      "gato",
+      "conducta",
+      "enriquecimiento"
+    ],
+    "note": "Necesidades ambientales y de comportamiento de gatos de interior."
+  },
+  {
+    "id": "avma",
+    "title": "Pet Food Safety",
+    "publisher": "American Veterinary Medical Association (AVMA)",
+    "url": "https://www.avma.org/resources-tools/pet-owners/pet-food-safety",
+    "topics": [
+      "nutricion",
+      "salud"
+    ],
+    "note": "Buenas prácticas de manipulación y seguridad alimentaria."
+  },
+  {
+    "id": "fda",
+    "title": "Pet Food",
+    "publisher": "U.S. Food and Drug Administration (FDA)",
+    "url": "https://www.fda.gov/animal-veterinary/animal-food-feeds/pet-food",
+    "topics": [
+      "nutricion",
+      "salud"
+    ],
+    "note": "Regulación, retiradas y seguridad de alimentos para mascotas."
+  },
+  {
+    "id": "conducta",
+    "title": "Behavioral Medicine / Etología clínica",
+    "publisher": "American College of Veterinary Behaviorists · European College of Animal Welfare and Behavioural Medicine",
+    "url": "https://www.dacvb.org/",
+    "topics": [
+      "conducta",
+      "perro",
+      "gato"
+    ],
+    "note": "Principios de etología aplicada, comunicación y modificación de conducta."
+  },
+  {
+    "id": "bradshaw",
+    "title": "Cat Sense: How the New Feline Science Can Make You a Better Friend to Your Cat",
+    "publisher": "John Bradshaw",
+    "url": "https://www.johnbradshaw.net/",
+    "topics": [
+      "conducta",
+      "gato"
+    ],
+    "note": "Etología felina: domesticación, comunicación y vida social."
+  },
+  {
+    "id": "bowen",
+    "title": "Behaviour Problems in Small Animals",
+    "publisher": "Jon Bowen & Sarah Heath",
+    "url": "https://www.sciencedirect.com/book/9780702027673/behaviour-problems-in-small-animals",
+    "topics": [
+      "conducta",
+      "perro",
+      "gato"
+    ],
+    "note": "Diagnóstico y manejo de problemas de conducta en la clínica."
+  },
+  {
+    "id": "landsberg",
+    "title": "Behavior Problems of the Dog and Cat",
+    "publisher": "Gary Landsberg, Wayne Hunthausen & Lowell Ackerman",
+    "url": "https://www.sciencedirect.com/book/9780702043352/behavior-problems-of-the-dog-and-cat",
+    "topics": [
+      "conducta",
+      "perro",
+      "gato"
+    ],
+    "note": "Manual de referencia sobre desarrollo, aprendizaje y problemas conductuales."
+  },
+  {
+    "id": "rabbit",
+    "title": "House Rabbit Society – Behavior",
+    "publisher": "House Rabbit Society",
+    "url": "https://rabbit.org/behavior/",
+    "topics": [
+      "conducta",
+      "hamster",
+      "hurón",
+      "conejo"
+    ],
+    "note": "Comportamiento de pequeños mamíferos y enriquecimiento del entorno."
+  },
+  {
+    "id": "exotic",
+    "title": "Exotic Animal Formulary",
+    "publisher": "James W. Carpenter (Elsevier)",
+    "url": "https://www.sciencedirect.com/book/9780323961929/exotic-animal-formulary",
+    "topics": [
+      "salud",
+      "tortuga",
+      "ave",
+      "hurón",
+      "hamster",
+      "pez"
+    ],
+    "note": "Datos clínicos y de manejo de especies exóticas."
+  },
+  {
+    "id": "reptile",
+    "title": "Mader's Reptile and Amphibian Medicine and Surgery",
+    "publisher": "Stephen J. Divers & Scott J. Stahl (Elsevier)",
+    "url": "https://www.sciencedirect.com/book/9780323482530/maders-reptile-and-amphibian-medicine-and-surgery",
+    "topics": [
+      "salud",
+      "tortuga",
+      "tortugas"
+    ],
+    "note": "Medicina, nutrición y comportamiento de reptiles."
+  },
+  {
+    "id": "fish",
+    "title": "Fish Nutrition and Feeding",
+    "publisher": "National Research Council / FAO",
+    "url": "https://www.fao.org/3/x5738e/x5738e00.htm",
+    "topics": [
+      "nutricion",
+      "pez",
+      "peces"
+    ],
+    "note": "Requerimientos nutricionales y manejo de alimentación en peces."
+  },
+  {
+    "id": "fishbase",
+    "title": "FishBase",
+    "publisher": "FishBase Consortium",
+    "url": "https://www.fishbase.se/",
+    "topics": [
+      "pez",
+      "peces",
+      "conducta"
+    ],
+    "note": "Biología, dieta y comportamiento de especies de peces."
+  },
+  {
+    "id": "aav",
+    "title": "Avian Medicine and Surgery",
+    "publisher": "Association of Avian Veterinarians (AAV)",
+    "url": "https://www.aav.org/",
+    "topics": [
+      "ave",
+      "aves",
+      "salud",
+      "conducta"
+    ],
+    "note": "Manejo, nutrición y comportamiento de aves de compañía."
+  },
+  {
+    "id": "equine",
+    "title": "Equine Welfare and Behavior",
+    "publisher": "American Association of Equine Practitioners (AAEP)",
+    "url": "https://aaep.org/",
+    "topics": [
+      "caballo",
+      "conducta",
+      "bienestar",
+      "salud"
+    ],
+    "note": "Manejo, bienestar y comportamiento equino basados en la práctica veterinaria."
+  },
+  {
+    "id": "bovine",
+    "title": "Dairy Stockmanship and Cattle Welfare",
+    "publisher": "University of Minnesota Extension",
+    "url": "https://extension.umn.edu/dairy/stockmanship",
+    "topics": [
+      "vaca",
+      "conducta",
+      "bienestar",
+      "salud"
+    ],
+    "note": "Manejo de baja tensión, lectura del comportamiento y bienestar del ganado."
+  },
+  {
+    "id": "poultry",
+    "title": "Poultry Extension",
+    "publisher": "University of Kentucky – Martin-Gatton College of Agriculture",
+    "url": "https://poultry.ca.uky.edu/",
+    "topics": [
+      "gallina",
+      "conducta",
+      "bienestar",
+      "salud"
+    ],
+    "note": "Guías de manejo, salud y enriquecimiento para gallinas y aves de corral."
+  }
+]

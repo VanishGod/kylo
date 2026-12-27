@@ -1,0 +1,3623 @@
+[
+  {
+    "id": "kong-congelado",
+    "name": "Kong congelado",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Juguete Kong",
+      "Pienso o comida húmeda",
+      "Agua"
+    ],
+    "benefits": [
+      "Prolonga el tiempo de comida",
+      "Reduce el aburrimiento",
+      "Ayuda con la ansiedad por separación"
+    ],
+    "steps": [
+      "Rellena el Kong con la comida de tu perro mezclada con un poco de agua.",
+      "Congélalo durante al menos 2 horas.",
+      "Ofrécelo en un lugar tranquilo y supervisa la primera vez."
+    ],
+    "safety": "Usa un Kong del tamaño adecuado y retíralo si está agrietado."
+  },
+  {
+    "id": "alfombra-de-olfato",
+    "name": "Alfombra de olfato",
+    "species": [
+      "Perro"
+    ],
+    "category": "Olfato",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Alfombra de fieltro o toalla",
+      "Premios pequeños"
+    ],
+    "benefits": [
+      "Estimula el olfato",
+      "Calma y concentra",
+      "Ralentiza la ingesta"
+    ],
+    "steps": [
+      "Esconde premios entre las tiras de la alfombra.",
+      "Deja que el perro los busque con la nariz.",
+      "Aumenta la dificultad doblando más las tiras."
+    ],
+    "safety": "Supervisa para que no ingiera trozos de tela."
+  },
+  {
+    "id": "esconder-premios-por-casa",
+    "name": "Esconder premios por casa",
+    "species": [
+      "Perro"
+    ],
+    "category": "Olfato",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Premios",
+      "Varias habitaciones"
+    ],
+    "benefits": [
+      "Ejercicio mental",
+      "Trabajo de olfato",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Pide al perro que se quede quieto mientras escondes premios.",
+      "Dile \"busca\" y deja que los encuentre.",
+      "Empieza con escondites fáciles y ve complicándolos."
+    ],
+    "safety": "Evita esconder comida cerca de productos de limpieza o cables."
+  },
+  {
+    "id": "encontrar-el-juguete",
+    "name": "Encontrar el juguete",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Juguete favorito"
+    ],
+    "benefits": [
+      "Memoria de trabajo",
+      "Vínculo con el tutor",
+      "Ejercicio mental"
+    ],
+    "steps": [
+      "Muestra el juguete y pide al perro que se siente.",
+      "Escóndelo a la vista mientras espera.",
+      "Anima a buscarlo y celebra cuando lo encuentre."
+    ],
+    "safety": "No escondas el juguete en zonas peligrosas o de difícil acceso."
+  },
+  {
+    "id": "tazas-y-premios",
+    "name": "Tazas y premios",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "3 tazas opacas",
+      "Premios"
+    ],
+    "benefits": [
+      "Resolución de problemas",
+      "Concentración",
+      "Juego tranquilo"
+    ],
+    "steps": [
+      "Coloca un premio bajo una taza y muévala lentamente.",
+      "Mezcla las tazas y deja que el perro elija.",
+      "Premia cuando encuentre el premio."
+    ],
+    "safety": "Usa tazas sin bordes afilados y premios del tamaño adecuado."
+  },
+  {
+    "id": "pelota-bajo-el-vaso",
+    "name": "Pelota bajo el vaso",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Vasos de plástico",
+      "Pelota pequeña o premio"
+    ],
+    "benefits": [
+      "Coordinación",
+      "Atención",
+      "Resolución de problemas"
+    ],
+    "steps": [
+      "Esconde la pelota bajo un vaso.",
+      "Mueve los vasos lentamente.",
+      "Deja que el perro señale el vaso correcto."
+    ],
+    "safety": "Vigila que no muerda ni trague los vasos."
+  },
+  {
+    "id": "circuito-de-agilidad-casero",
+    "name": "Circuito de agilidad casero",
+    "species": [
+      "Perro"
+    ],
+    "category": "Agilidad",
+    "energy": "alta",
+    "duration": 20,
+    "materials": [
+      "Conos o botellas",
+      "Escoba",
+      "Premios"
+    ],
+    "benefits": [
+      "Ejercicio físico",
+      "Coordinación",
+      "Confianza"
+    ],
+    "steps": [
+      "Crea un recorrido con conos, una escoba baja y una manta.",
+      "Guía al perro con premios y voz alegre.",
+      "Repite el circuito 3-4 veces con descansos."
+    ],
+    "safety": "No obligues a saltar si es cachorro, mayor o tiene problemas articulares."
+  },
+  {
+    "id": "tunel-de-sabanas",
+    "name": "Túnel de sábanas",
+    "species": [
+      "Perro"
+    ],
+    "category": "Agilidad",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Sábanas o mantas",
+      "Sillas",
+      "Premios"
+    ],
+    "benefits": [
+      "Exploración",
+      "Coordinación",
+      "Diversión"
+    ],
+    "steps": [
+      "Sujeta una sábana entre sillas para formar un túnel.",
+      "Lanza un premio al otro lado y anima a cruzarlo.",
+      "Aumenta la longitud del túnel poco a poco."
+    ],
+    "safety": "Asegura bien las sillas y evita que la tela se enrede."
+  },
+  {
+    "id": "slalom-entre-botellas",
+    "name": "Slalom entre botellas",
+    "species": [
+      "Perro"
+    ],
+    "category": "Agilidad",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Botellas de plástico vacías",
+      "Premios"
+    ],
+    "benefits": [
+      "Coordinación",
+      "Concentración",
+      "Ejercicio suave"
+    ],
+    "steps": [
+      "Coloca 4-6 botellas en fila con separación.",
+      "Guía al perro entre ellas con un premio.",
+      "Aumenta la velocidad cuando lo domine."
+    ],
+    "safety": "Usa botellas vacías y sin tapón; retíralas si se rompen."
+  },
+  {
+    "id": "tirar-de-la-cuerda",
+    "name": "Tirar de la cuerda",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego social",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Cuerda resistente"
+    ],
+    "benefits": [
+      "Fortalece el vínculo",
+      "Libera energía",
+      "Mejora la mordida controlada"
+    ],
+    "steps": [
+      "Ofrece la cuerda y anima a tirar suavemente.",
+      "Deja que el perro gane a veces.",
+      "Termina con una orden de \"suelta\" y un premio."
+    ],
+    "safety": "No lo uses con cachorros con dientes de leche ni con perros con problemas cervicales."
+  },
+  {
+    "id": "buscar-y-traer",
+    "name": "Buscar y traer",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego social",
+    "energy": "alta",
+    "duration": 15,
+    "materials": [
+      "Pelota o juguete",
+      "Premios"
+    ],
+    "benefits": [
+      "Ejercicio cardiovascular",
+      "Obediencia",
+      "Vínculo"
+    ],
+    "steps": [
+      "Lanza el juguete a poca distancia.",
+      "Pide \"trae\" y premia cuando lo devuelva.",
+      "Alterna lanzamientos cortos y largos."
+    ],
+    "safety": "Evita lanzar sobre superficies resbaladizas o cerca de carreteras."
+  },
+  {
+    "id": "carrera-de-olfato-exterior",
+    "name": "Carrera de olfato exterior",
+    "species": [
+      "Perro"
+    ],
+    "category": "Olfato",
+    "energy": "alta",
+    "duration": 20,
+    "materials": [
+      "Premios",
+      "Jardín o parque seguro"
+    ],
+    "benefits": [
+      "Olfato",
+      "Ejercicio",
+      "Descarga de energía"
+    ],
+    "steps": [
+      "Esconde premios en un área delimitada.",
+      "Sujeta al perro y dale la señal de búsqueda.",
+      "Celebra cada hallazgo con entusiasmo."
+    ],
+    "safety": "Usa un área segura y libre de pesticidas o plantas tóxicas."
+  },
+  {
+    "id": "rastreo-de-premios-en-jardin",
+    "name": "Rastreo de premios en el jardín",
+    "species": [
+      "Perro"
+    ],
+    "category": "Olfato",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Premios",
+      "Jardín"
+    ],
+    "benefits": [
+      "Seguimiento de rastro",
+      "Concentración",
+      "Ejercicio mental"
+    ],
+    "steps": [
+      "Camina dejando un rastro de premios.",
+      "Deja que el perro siga el rastro con la nariz.",
+      "Termina con un premio grande en el último punto."
+    ],
+    "safety": "Revisa que no haya cristales, pesticidas ni plantas peligrosas."
+  },
+  {
+    "id": "caja-sorpresa",
+    "name": "Caja sorpresa",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Caja de cartón",
+      "Papel arrugado",
+      "Premios"
+    ],
+    "benefits": [
+      "Exploración",
+      "Resolución de problemas",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Llena una caja con papel y premios escondidos.",
+      "Deja que el perro la abra y busque.",
+      "Cambia el contenido cada vez."
+    ],
+    "safety": "Retira grapas, cinta adhesiva y plásticos."
+  },
+  {
+    "id": "rompecabezas-de-rollos",
+    "name": "Rompecabezas de rollos de papel",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Rollos de papel vacíos",
+      "Premios",
+      "Caja"
+    ],
+    "benefits": [
+      "Motricidad fina",
+      "Concentración",
+      "Juego sostenible"
+    ],
+    "steps": [
+      "Coloca premios dentro de varios rollos.",
+      "Ponlos de pie en una caja.",
+      "Anima al perro a sacarlos con la nariz o la pata."
+    ],
+    "safety": "Usa rollos sin tinta y retira el cartón si se rompe."
+  },
+  {
+    "id": "dispensador-casero-de-premios",
+    "name": "Dispensador casero de premios",
+    "species": [
+      "Perro"
+    ],
+    "category": "DIY",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Botella de plástico limpia",
+      "Premios",
+      "Cuchillo (solo para el tutor)"
+    ],
+    "benefits": [
+      "Ejercicio mental",
+      "Comida lenta",
+      "Reciclaje"
+    ],
+    "steps": [
+      "Haz unos agujeros pequeños en una botella limpia.",
+      "Introduce premios y cierra la tapa.",
+      "Deja que el perro la empuje para que salgan."
+    ],
+    "safety": "Retira la botella si se rompe o si el perro muerde el plástico."
+  },
+  {
+    "id": "equilibrio-en-almohadones",
+    "name": "Equilibrio en almohadones",
+    "species": [
+      "Perro"
+    ],
+    "category": "Agilidad",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Almohadones o cojines"
+    ],
+    "benefits": [
+      "Propiocepción",
+      "Coordinación",
+      "Confianza"
+    ],
+    "steps": [
+      "Coloca cojines en el suelo formando un camino.",
+      "Guía al perro despacio con premios.",
+      "Aumenta la separación cuando gane confianza."
+    ],
+    "safety": "Usa cojines firmes y evita superficies resbaladizas."
+  },
+  {
+    "id": "gimnasio-de-patio",
+    "name": "Gimnasio de patio",
+    "species": [
+      "Perro"
+    ],
+    "category": "Agilidad",
+    "energy": "alta",
+    "duration": 20,
+    "materials": [
+      "Conos",
+      "Túnel",
+      "Premios"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Coordinación",
+      "Vínculo"
+    ],
+    "steps": [
+      "Monta un circuito con 3-4 obstáculos seguros.",
+      "Guía al perro con premios y refuerzo verbal.",
+      "Haz 2-3 rondas con descansos."
+    ],
+    "safety": "Adapta la altura y la intensidad a la edad y condición física."
+  },
+  {
+    "id": "nadar-en-piscina-segura",
+    "name": "Nadar en piscina segura",
+    "species": [
+      "Perro"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 20,
+    "materials": [
+      "Piscina",
+      "Chaleco salvavidas",
+      "Toalla"
+    ],
+    "benefits": [
+      "Ejercicio de bajo impacto",
+      "Refuerzo muscular",
+      "Refrescante"
+    ],
+    "steps": [
+      "Ponle el chaleco y muéstrale la salida de la piscina.",
+      "Entra con él y anímalo a nadar cerca de ti.",
+      "Sécalo bien al salir."
+    ],
+    "safety": "Nunca lo dejes solo y enjuaga el cloro; evita piscinas con productos químicos fuertes."
+  },
+  {
+    "id": "paseo-con-paradas-de-olfato",
+    "name": "Paseo con paradas de olfato",
+    "species": [
+      "Perro"
+    ],
+    "category": "Olfato",
+    "energy": "media",
+    "duration": 30,
+    "materials": [
+      "Arnés",
+      "Correa larga"
+    ],
+    "benefits": [
+      "Olfato",
+      "Menos estrés",
+      "Paseo más enriquecedor"
+    ],
+    "steps": [
+      "Camina despacio y permite olfatear 30 segundos en cada parada.",
+      "Elige zonas con hierba y árboles.",
+      "Alterna tramos de caminata y exploración."
+    ],
+    "safety": "Evita olfatear basura, heces o plantas desconocidas."
+  },
+  {
+    "id": "ruta-nueva-de-paseo",
+    "name": "Ruta nueva de paseo",
+    "species": [
+      "Perro"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 30,
+    "materials": [
+      "Arnés",
+      "Correa"
+    ],
+    "benefits": [
+      "Estimulación sensorial",
+      "Ejercicio",
+      "Reduce la rutina"
+    ],
+    "steps": [
+      "Elige una ruta segura que no conozca.",
+      "Permite que explore con calma.",
+      "Lleva agua y premios."
+    ],
+    "safety": "Comprueba que la zona sea segura y que el perro esté vacunado."
+  },
+  {
+    "id": "entrenamiento-de-trucos",
+    "name": "Entrenamiento de trucos",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Premios",
+      "Clicker opcional"
+    ],
+    "benefits": [
+      "Aprendizaje",
+      "Concentración",
+      "Vínculo"
+    ],
+    "steps": [
+      "Elige un truco sencillo como \"sentado\" o \"da la pata\".",
+      "Divide el movimiento en pasos pequeños.",
+      "Premia cada avance y termina en positivo."
+    ],
+    "safety": "Sesiones cortas y sin castigos; adapta el esfuerzo a la edad."
+  },
+  {
+    "id": "simon-dice-canino",
+    "name": "Simón dice canino",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego social",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Premios"
+    ],
+    "benefits": [
+      "Atención",
+      "Obediencia",
+      "Diversión"
+    ],
+    "steps": [
+      "Pide una orden que ya conozca, como \"sit\".",
+      "Varía las órdenes y premia los aciertos.",
+      "Aumenta la velocidad poco a poco."
+    ],
+    "safety": "No pidas órdenes que aún no domine; mantén el juego positivo."
+  },
+  {
+    "id": "tocar-el-target",
+    "name": "Tocar el target",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Objeto para target",
+      "Premios"
+    ],
+    "benefits": [
+      "Aprendizaje",
+      "Coordinación",
+      "Base para trucos"
+    ],
+    "steps": [
+      "Muestra el objeto y premia cuando lo toque con la nariz.",
+      "Añade una palabra como \"toca\".",
+      "Mueve el objeto a distintos lugares."
+    ],
+    "safety": "Usa un objeto seguro y retíralo si lo muerde."
+  },
+  {
+    "id": "burbujas-de-jabon-canino",
+    "name": "Burbujas de jabón canino",
+    "species": [
+      "Perro"
+    ],
+    "category": "Sensorial",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Solución de burbujas apta para mascotas"
+    ],
+    "benefits": [
+      "Juego visual",
+      "Movimiento",
+      "Diversión"
+    ],
+    "steps": [
+      "Sopla burbujas a su altura.",
+      "Deja que las persiga y las muerda.",
+      "Alterna con premios para no frustrarse."
+    ],
+    "safety": "Usa jabón específico para mascotas y evita que ingiera mucha espuma."
+  },
+  {
+    "id": "masaje-canino",
+    "name": "Masaje canino",
+    "species": [
+      "Perro"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Manta",
+      "Manos tranquilas"
+    ],
+    "benefits": [
+      "Relajación",
+      "Vínculo",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Busca un lugar tranquilo y deja que se tumbe.",
+      "Haz movimientos suaves en lomo y patas.",
+      "Observa si se relaja o se incomoda."
+    ],
+    "safety": "Evita zonas doloridas o heridas y detente si se pone nervioso."
+  },
+  {
+    "id": "musica-suave-y-manta",
+    "name": "Música suave y manta",
+    "species": [
+      "Perro"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Manta",
+      "Música tranquila"
+    ],
+    "benefits": [
+      "Relajación",
+      "Descanso",
+      "Reduce la ansiedad"
+    ],
+    "steps": [
+      "Prepara un rincón cómodo y cálido.",
+      "Pon música suave a volumen bajo.",
+      "Deja que el perro se acurruque sin molestarlo."
+    ],
+    "safety": "No lo obligues a quedarse; debe poder moverse libremente."
+  },
+  {
+    "id": "toalla-enrollada-con-premios",
+    "name": "Toalla enrollada con premios",
+    "species": [
+      "Perro"
+    ],
+    "category": "Olfato",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Toalla",
+      "Premios"
+    ],
+    "benefits": [
+      "Olfato",
+      "Motricidad",
+      "Juego tranquilo"
+    ],
+    "steps": [
+      "Extiende una toalla y reparte premios.",
+      "Enróllala y deja que el perro la desenrolle.",
+      "Aumenta la dificultad anudándola suavemente."
+    ],
+    "safety": "Supervisa para que no ingiera hilos ni trozos de tela."
+  },
+  {
+    "id": "huevera-con-premios",
+    "name": "Huevera con premios",
+    "species": [
+      "Perro"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Huevera de cartón",
+      "Premios",
+      "Pelotas pequeñas"
+    ],
+    "benefits": [
+      "Resolución de problemas",
+      "Concentración",
+      "Juego sostenible"
+    ],
+    "steps": [
+      "Coloca premios en algunos huecos.",
+      "Cubre los huecos con pelotas.",
+      "Anima al perro a destaparlos."
+    ],
+    "safety": "Retira el cartón si se rompe y vigila que no trague las pelotas."
+  },
+  {
+    "id": "fiesta-de-burbujas-de-agua",
+    "name": "Fiesta de burbujas de agua",
+    "species": [
+      "Perro"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 15,
+    "materials": [
+      "Manguera o aspersor",
+      "Toalla"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Refrescante",
+      "Juego"
+    ],
+    "steps": [
+      "Enciende el aspersor a baja presión.",
+      "Anima al perro a jugar con el agua.",
+      "Seca bien las orejas y las patas al terminar."
+    ],
+    "safety": "Evita agua muy fría, corrientes fuertes y horas de mucho calor."
+  },
+  {
+    "id": "juguete-de-carton-con-premios",
+    "name": "Juguete de cartón con premios",
+    "species": [
+      "Perro"
+    ],
+    "category": "DIY",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Caja de cartón",
+      "Premios",
+      "Papel"
+    ],
+    "benefits": [
+      "Ejercicio mental",
+      "Reciclaje",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Haz agujeros y solapas en una caja.",
+      "Esconde premios dentro.",
+      "Deja que el perro investigue y los saque."
+    ],
+    "safety": "Retira cintas, grapas y restos de cartón que pueda tragar."
+  },
+  {
+    "id": "comedero-casero-de-laberinto",
+    "name": "Comedero casero de laberinto",
+    "species": [
+      "Perro"
+    ],
+    "category": "DIY",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Caja de cartón",
+      "Rollos de papel",
+      "Pienso"
+    ],
+    "benefits": [
+      "Comida lenta",
+      "Ejercicio mental",
+      "Reduce la ansiedad"
+    ],
+    "steps": [
+      "Pega rollos dentro de una caja formando un laberinto.",
+      "Esparce el pienso entre los rollos.",
+      "Deja que el perro lo busque."
+    ],
+    "safety": "Asegúrate de que los materiales no estén pintados con tóxicos."
+  },
+  {
+    "id": "rascador-casero",
+    "name": "Rascador casero",
+    "species": [
+      "Gato"
+    ],
+    "category": "DIY",
+    "energy": "media",
+    "duration": 30,
+    "materials": [
+      "Cartón corrugado",
+      "Cuerda de sisal",
+      "Madera"
+    ],
+    "benefits": [
+      "Ahorro",
+      "Reciclaje",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Corta cartón en tiras y pégalas formando un bloque.",
+      "Envuelve una tabla con cuerda de sisal.",
+      "Colócalo en una zona de paso del gato."
+    ],
+    "safety": "Evita cuerdas sueltas que pueda ingerir; revisa el desgaste."
+  },
+  {
+    "id": "juguete-de-forrajeo-casero",
+    "name": "Juguete de forrajeo casero",
+    "species": [
+      "Ave"
+    ],
+    "category": "DIY",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Cartón limpio",
+      "Papel sin tinta",
+      "Semillas"
+    ],
+    "benefits": [
+      "Forrajeo",
+      "Ejercicio mental",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Haz agujeros en una caja pequeña.",
+      "Esconde semillas y trozos de papel.",
+      "Cuelga o coloca la caja en la jaula."
+    ],
+    "safety": "Usa cartón sin tinta ni tratamiento y revisa que no se deshaga."
+  },
+  {
+    "id": "tunel-de-cartones",
+    "name": "Túnel de cartones",
+    "species": [
+      "Hurón"
+    ],
+    "category": "DIY",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Cajas de cartón",
+      "Cinta adhesiva sin tóxicos"
+    ],
+    "benefits": [
+      "Exploración",
+      "Ejercicio",
+      "Reciclaje"
+    ],
+    "steps": [
+      "Une varias cajas por los extremos.",
+      "Haz agujeros para crear salidas.",
+      "Esconde premios dentro."
+    ],
+    "safety": "Retira grapas y asegura bien las uniones para que no se derrumben."
+  },
+  {
+    "id": "cana-con-plumas",
+    "name": "Caña con plumas",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 10,
+    "materials": [
+      "Juguete con plumas",
+      "Espacio despejado"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Instinto de caza",
+      "Vínculo"
+    ],
+    "steps": [
+      "Mueve la caña como si fuera un pájaro.",
+      "Deja que el gato la atrape y la muerda.",
+      "Termina con un premio o comida."
+    ],
+    "safety": "No uses las manos como juguete y recoge el juguete al terminar."
+  },
+  {
+    "id": "raton-de-trapo",
+    "name": "Ratón de trapo",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Ratón de tela",
+      "Cuerda"
+    ],
+    "benefits": [
+      "Caza",
+      "Ejercicio",
+      "Diversión"
+    ],
+    "steps": [
+      "Arrastra el ratón por el suelo.",
+      "Escóndelo detrás de muebles y déjalo aparecer.",
+      "Permite que lo atrape al final."
+    ],
+    "safety": "Retira cuerdas largas y piezas sueltas."
+  },
+  {
+    "id": "laser-con-final-de-premio",
+    "name": "Láser con final de premio",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 10,
+    "materials": [
+      "Puntero láser",
+      "Juguete o premio"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Caza",
+      "Descarga de energía"
+    ],
+    "steps": [
+      "Mueve el punto por el suelo y muebles.",
+      "No lo apuntes a los ojos.",
+      "Termina sobre un juguete real que pueda atrapar."
+    ],
+    "safety": "No uses el láser de forma obsesiva; algunos gatos desarrollan frustración."
+  },
+  {
+    "id": "caja-de-carton",
+    "name": "Caja de cartón",
+    "species": [
+      "Gato"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Caja de cartón"
+    ],
+    "benefits": [
+      "Refugio",
+      "Exploración",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Deja una caja abierta en el suelo.",
+      "Añade una manta dentro.",
+      "Cambia la caja de sitio cada few días."
+    ],
+    "safety": "Retira grapas y asas; cambia la caja si se humedece."
+  },
+  {
+    "id": "tunel-plegable",
+    "name": "Túnel plegable",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Túnel para gatos"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Escondite",
+      "Confianza"
+    ],
+    "steps": [
+      "Extiende el túnel en una zona de paso.",
+      "Anima al gato con un juguete desde el otro extremo.",
+      "Dobla el túnel para cambiar el recorrido."
+    ],
+    "safety": "Asegúrate de que el túnel no se caliente al sol ni tenga alambres expuestos."
+  },
+  {
+    "id": "bolas-de-papel-en-cuenco",
+    "name": "Bolas de papel en un cuenco",
+    "species": [
+      "Gato"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Cuenco",
+      "Bolas de papel"
+    ],
+    "benefits": [
+      "Coordinación",
+      "Caza",
+      "Juego sencillo"
+    ],
+    "steps": [
+      "Coloca bolas de papel en un cuenco.",
+      "Muévelas para llamar su atención.",
+      "Deja que las saque y las persiga."
+    ],
+    "safety": "Vigila que no ingiera papel."
+  },
+  {
+    "id": "alfombra-de-olfato-felina",
+    "name": "Alfombra de olfato felina",
+    "species": [
+      "Gato"
+    ],
+    "category": "Olfato",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Toalla o alfombra",
+      "Premios"
+    ],
+    "benefits": [
+      "Olfato",
+      "Comida lenta",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Esconde premios entre los pliegues.",
+      "Deja que el gato los busque.",
+      "Usa premios que le gusten de verdad."
+    ],
+    "safety": "Supervisa para que no muerda la tela."
+  },
+  {
+    "id": "puzzle-de-premios-felino",
+    "name": "Puzzle de premios felino",
+    "species": [
+      "Gato"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Puzzle comercial o caja con agujeros",
+      "Premios"
+    ],
+    "benefits": [
+      "Resolución de problemas",
+      "Comida lenta",
+      "Concentración"
+    ],
+    "steps": [
+      "Empieza con un puzzle fácil.",
+      "Muestra cómo salen los premios.",
+      "Aumenta la dificultad gradualmente."
+    ],
+    "safety": "Lava el puzzle con frecuencia y retira piezas sueltas."
+  },
+  {
+    "id": "dispensador-felino",
+    "name": "Dispensador felino",
+    "species": [
+      "Gato"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Dispensador de premios",
+      "Pienso"
+    ],
+    "benefits": [
+      "Ejercicio mental",
+      "Comida lenta",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Llena el dispensador con parte de la ración.",
+      "Colócalo en una zona activa.",
+      "Enséñale a golpearlo suavemente."
+    ],
+    "safety": "No lo uses con pienso muy grande que pueda atascarse."
+  },
+  {
+    "id": "plumas-bajo-la-manta",
+    "name": "Plumas bajo la manta",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Manta fina",
+      "Juguete con plumas"
+    ],
+    "benefits": [
+      "Caza",
+      "Anticipación",
+      "Ejercicio"
+    ],
+    "steps": [
+      "Esconde el juguete bajo una manta.",
+      "Mueve la manta lentamente.",
+      "Deja que el gato lo atrape."
+    ],
+    "safety": "No muevas la manta sobre la cara del gato ni lo asustes."
+  },
+  {
+    "id": "torre-de-rollos",
+    "name": "Torre de rollos",
+    "species": [
+      "Gato"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Rollos de papel",
+      "Premios"
+    ],
+    "benefits": [
+      "Equilibrio",
+      "Resolución de problemas",
+      "Juego sostenible"
+    ],
+    "steps": [
+      "Apila rollos formando una torre.",
+      "Esconde premios entre ellos.",
+      "Deja que el gato derribe la torre."
+    ],
+    "safety": "Retira el cartón si se rompe y vigila que no lo ingiera."
+  },
+  {
+    "id": "pelota-en-pista-de-carton",
+    "name": "Pelota en pista de cartón",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Caja de cartón",
+      "Pelota pequeña"
+    ],
+    "benefits": [
+      "Caza",
+      "Coordinación",
+      "Ejercicio"
+    ],
+    "steps": [
+      "Haz una pista con bordes en una caja.",
+      "Coloca una pelota que ruede.",
+      "Anima al gato a golpearla."
+    ],
+    "safety": "Usa una pelota demasiado grande para tragarla."
+  },
+  {
+    "id": "ventana-con-comederos-de-aves",
+    "name": "Ventana con comederos de aves",
+    "species": [
+      "Gato"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 30,
+    "materials": [
+      "Ventana segura",
+      "Comedero de aves"
+    ],
+    "benefits": [
+      "Estimulación visual",
+      "Entretenimiento pasivo",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Instala un comedero visible desde una ventana segura.",
+      "Abre la cortina y deja que observe.",
+      "Rota la posición del comedero."
+    ],
+    "safety": "Asegura la ventana y evita que el gato salga o arañe la mosquitera."
+  },
+  {
+    "id": "hierba-gatera",
+    "name": "Hierba gatera",
+    "species": [
+      "Gato"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Hierba gatera o catnip"
+    ],
+    "benefits": [
+      "Estimulación sensorial",
+      "Juego",
+      "Relajación"
+    ],
+    "steps": [
+      "Ofrece una pequeña cantidad en un juguete.",
+      "Observa su reacción.",
+      "Retírala después de 10-15 minutos."
+    ],
+    "safety": "No todos los gatos responden; evita el exceso y compra producto seguro."
+  },
+  {
+    "id": "caja-sensorial-con-hierbas",
+    "name": "Caja sensorial con hierbas",
+    "species": [
+      "Gato"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Caja",
+      "Hierbas secas seguras",
+      "Juguetes"
+    ],
+    "benefits": [
+      "Olfato",
+      "Exploración",
+      "Relajación"
+    ],
+    "steps": [
+      "Llena una caja con papel y hierbas seguras.",
+      "Esconde juguetes dentro.",
+      "Deja que el gato explore."
+    ],
+    "safety": "Usa solo hierbas aptas para gatos y evita aceites esenciales."
+  },
+  {
+    "id": "tunel-de-cajas-apiladas",
+    "name": "Túnel de cajas apiladas",
+    "species": [
+      "Gato"
+    ],
+    "category": "Agilidad",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Cajas de cartón"
+    ],
+    "benefits": [
+      "Exploración",
+      "Ejercicio",
+      "Confianza"
+    ],
+    "steps": [
+      "Une cajas con agujeros para crear un túnel.",
+      "Coloca premios en el interior.",
+      "Cambia la configuración."
+    ],
+    "safety": "Asegura las cajas para que no se derrumben."
+  },
+  {
+    "id": "sigue-el-puntero",
+    "name": "Sigue el puntero",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Puntero o juguete pequeño"
+    ],
+    "benefits": [
+      "Atención",
+      "Movimiento",
+      "Juego"
+    ],
+    "steps": [
+      "Mueve el objeto por el suelo en líneas lentas.",
+      "Deja que lo persiga.",
+      "Termina dejándole atrapar un juguete real."
+    ],
+    "safety": "No apuntes a los ojos ni uses el láser de forma compulsiva."
+  },
+  {
+    "id": "clicker-felino",
+    "name": "Clicker felino",
+    "species": [
+      "Gato"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Clicker",
+      "Premios"
+    ],
+    "benefits": [
+      "Aprendizaje",
+      "Comunicación",
+      "Vínculo"
+    ],
+    "steps": [
+      "Haz clic y premia para crear la asociación.",
+      "Pide un comportamiento sencillo como tocar un objeto.",
+      "Avanza en pasos cortos."
+    ],
+    "safety": "Sesiones de 2-3 minutos y siempre en positivo."
+  },
+  {
+    "id": "esconder-juguetes",
+    "name": "Esconder juguetes",
+    "species": [
+      "Gato"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Juguetes",
+      "Premios"
+    ],
+    "benefits": [
+      "Memoria",
+      "Caza",
+      "Ejercicio mental"
+    ],
+    "steps": [
+      "Esconde juguetes por la habitación.",
+      "Anima al gato a encontrarlos.",
+      "Rota los escondites."
+    ],
+    "safety": "Evita escondites peligrosos o de difícil acceso."
+  },
+  {
+    "id": "masaje-felino",
+    "name": "Masaje felino",
+    "species": [
+      "Gato"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Manta",
+      "Manos tranquilas"
+    ],
+    "benefits": [
+      "Relajación",
+      "Vínculo",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Deja que el gato se acerque a ti.",
+      "Acaricia suavemente cabeza y cuello.",
+      "Detente si mueve la cola o se tensa."
+    ],
+    "safety": "Respeta su espacio y no lo fuerces."
+  },
+  {
+    "id": "cepillado-relajante",
+    "name": "Cepillado relajante",
+    "species": [
+      "Gato"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Cepillo adecuado"
+    ],
+    "benefits": [
+      "Higiene",
+      "Vínculo",
+      "Reduce bolas de pelo"
+    ],
+    "steps": [
+      "Cepilla en la dirección del pelo.",
+      "Empieza por la cabeza y el lomo.",
+      "Premia y detente si se molesta."
+    ],
+    "safety": "No cepilles zonas con heridas o nudos dolorosos."
+  },
+  {
+    "id": "nido-de-mantas",
+    "name": "Nido de mantas",
+    "species": [
+      "Gato"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Mantas suaves"
+    ],
+    "benefits": [
+      "Refugio",
+      "Calidez",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Coloca mantas en una caja o rincón.",
+      "Añade una prenda con tu olor.",
+      "Deja que el gato se acurruque."
+    ],
+    "safety": "No lo obligues a entrar y mantén el nido limpio."
+  },
+  {
+    "id": "musica-relajante-felina",
+    "name": "Música relajante felina",
+    "species": [
+      "Gato"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Altavoz",
+      "Música suave"
+    ],
+    "benefits": [
+      "Relajación",
+      "Reduce el estrés",
+      "Ambiente tranquilo"
+    ],
+    "steps": [
+      "Pon música suave a volumen bajo.",
+      "Observa la reacción del gato.",
+      "Usa siempre la misma lista para crear rutina."
+    ],
+    "safety": "Evita volúmenes altos y sonidos repentinos."
+  },
+  {
+    "id": "plataforma-de-observacion",
+    "name": "Plataforma de observación",
+    "species": [
+      "Gato"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 30,
+    "materials": [
+      "Estante o mueble estable"
+    ],
+    "benefits": [
+      "Confianza",
+      "Observación",
+      "Ejercicio suave"
+    ],
+    "steps": [
+      "Coloca una plataforma estable junto a una ventana.",
+      "Añade una manta.",
+      "Deja que el gato suba y observe."
+    ],
+    "safety": "Asegura la plataforma y evita alturas peligrosas."
+  },
+  {
+    "id": "fuente-de-agua",
+    "name": "Fuente de agua",
+    "species": [
+      "Gato"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Fuente de agua para gatos"
+    ],
+    "benefits": [
+      "Hidratación",
+      "Curiosidad",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Lava la fuente y llénala con agua fresca.",
+      "Colócala lejos del arenero y la comida.",
+      "Cambia el agua a diario."
+    ],
+    "safety": "Limpia el filtro con frecuencia para evitar bacterias."
+  },
+  {
+    "id": "juego-de-sombras",
+    "name": "Juego de sombras",
+    "species": [
+      "Gato"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Luz tenue",
+      "Linterna o mano"
+    ],
+    "benefits": [
+      "Caza",
+      "Atención",
+      "Diversión"
+    ],
+    "steps": [
+      "Proyecta una sombra suave en la pared.",
+      "Muévela lentamente.",
+      "Termina con un juguete real."
+    ],
+    "safety": "No uses luces potentes ni apuntes a los ojos."
+  },
+  {
+    "id": "caja-con-papel-arrugado",
+    "name": "Caja con papel arrugado",
+    "species": [
+      "Gato"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Caja",
+      "Papel sin tinta"
+    ],
+    "benefits": [
+      "Exploración",
+      "Sonido",
+      "Refugio"
+    ],
+    "steps": [
+      "Arruga papel dentro de una caja.",
+      "Esconde un juguete.",
+      "Deja que el gato investigue."
+    ],
+    "safety": "Evita papel con tinta o grapas."
+  },
+  {
+    "id": "banio-de-sol-seguro",
+    "name": "Baño de sol seguro",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 30,
+    "materials": [
+      "Zona exterior segura",
+      "Sombra y agua"
+    ],
+    "benefits": [
+      "Síntesis de vitamina D",
+      "Termorregulación",
+      "Bienestar"
+    ],
+    "steps": [
+      "Prepara una zona con sol y sombra.",
+      "Ofrece agua limpia y poco profunda.",
+      "Supervisa en todo momento."
+    ],
+    "safety": "Evita el sobrecalentamiento y los depredadores; nunca la dejes sola."
+  },
+  {
+    "id": "laberinto-de-piedras",
+    "name": "Laberinto de piedras",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Movimiento",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Piedras planas",
+      "Comida"
+    ],
+    "benefits": [
+      "Ejercicio suave",
+      "Exploración",
+      "Coordinación"
+    ],
+    "steps": [
+      "Coloca piedras formando un camino.",
+      "Pon comida al final.",
+      "Cambia el recorrido cada semana."
+    ],
+    "safety": "Usa piedras estables y sin bordes afilados."
+  },
+  {
+    "id": "busqueda-de-comida-en-sustrato",
+    "name": "Búsqueda de comida en sustrato",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Olfato",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Sustrato seguro",
+      "Comida"
+    ],
+    "benefits": [
+      "Olfato",
+      "Forrajeo",
+      "Estimulación"
+    ],
+    "steps": [
+      "Esconde trozos de comida entre hojas y sustrato.",
+      "Deja que la tortuga los busque.",
+      "Retira los restos al terminar."
+    ],
+    "safety": "Usa sustrato apto y evita comida en mal estado."
+  },
+  {
+    "id": "texturas-para-explorar",
+    "name": "Texturas para explorar",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Corcho",
+      "Piedras",
+      "Hojas seguras"
+    ],
+    "benefits": [
+      "Estimulación táctil",
+      "Curiosidad",
+      "Bienestar"
+    ],
+    "steps": [
+      "Coloca materiales seguros en el terrario.",
+      "Cámbialos de posición.",
+      "Observa cuáles prefiere."
+    ],
+    "safety": "Evita materiales tóxicos, punzantes o que pueda ingerir."
+  },
+  {
+    "id": "paseo-supervisado-por-jardin",
+    "name": "Paseo supervisado por el jardín",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Jardín seguro"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Exploración",
+      "Luz natural"
+    ],
+    "steps": [
+      "Elige una zona sin pesticidas.",
+      "Deja que camine y explore.",
+      "Vigila la temperatura y los depredadores."
+    ],
+    "safety": "Nunca la pierdas de vista y evita plantas tóxicas."
+  },
+  {
+    "id": "comida-escondida-bajo-hojas",
+    "name": "Comida escondida bajo hojas",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Hojas seguras",
+      "Comida"
+    ],
+    "benefits": [
+      "Forrajeo",
+      "Olfato",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Coloca comida bajo hojas limpias.",
+      "Deja que la tortuga la descubra.",
+      "Rota la ubicación."
+    ],
+    "safety": "Usa hojas comestibles y sin pesticidas."
+  },
+  {
+    "id": "zona-de-excavacion",
+    "name": "Zona de excavación",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Sustrato profundo",
+      "Recipiente amplio"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Comportamiento natural",
+      "Bienestar"
+    ],
+    "steps": [
+      "Prepara un recipiente con sustrato húmedo.",
+      "Deja que excave y explore.",
+      "Limpia y renueva el sustrato."
+    ],
+    "safety": "Evita sustratos que puedan causar obstrucción si los ingiere."
+  },
+  {
+    "id": "enriquecimiento-acuatico",
+    "name": "Enriquecimiento acuático",
+    "species": [
+      "Tortuga"
+    ],
+    "category": "Movimiento",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Agua limpia",
+      "Piedras",
+      "Plantas acuáticas seguras"
+    ],
+    "benefits": [
+      "Natación",
+      "Exploración",
+      "Hidratación"
+    ],
+    "steps": [
+      "Prepara una zona de agua limpia y poco profunda.",
+      "Añade piedras y plantas seguras.",
+      "Supervisa la temperatura."
+    ],
+    "safety": "Cambia el agua con frecuencia y evita corrientes fuertes."
+  },
+  {
+    "id": "laberinto-de-rollos",
+    "name": "Laberinto de rollos",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Rollos de papel",
+      "Premios"
+    ],
+    "benefits": [
+      "Orientación",
+      "Ejercicio",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Une rollos formando un laberinto.",
+      "Esconde premios dentro.",
+      "Deja que el hámster explore."
+    ],
+    "safety": "Usa rollos sin tinta y revisa que no se astillen."
+  },
+  {
+    "id": "esconder-semillas",
+    "name": "Esconder semillas",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Olfato",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Semillas",
+      "Virutas limpias"
+    ],
+    "benefits": [
+      "Olfato",
+      "Forrajeo",
+      "Comportamiento natural"
+    ],
+    "steps": [
+      "Esconde semillas en el sustrato.",
+      "Deja que el hámster las encuentre.",
+      "Retira las que se humedezcan."
+    ],
+    "safety": "No escondas más comida de la que consume; evita moho."
+  },
+  {
+    "id": "caja-de-arena-para-excavar",
+    "name": "Caja de arena para excavar",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Recipiente",
+      "Arena apta o sustrato"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Excavación",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Llena un recipiente con arena segura.",
+      "Colócalo en la jaula.",
+      "Retira los restos a diario."
+    ],
+    "safety": "Usa arena sin polvo ni perfumes; evita arena de gato aglomerante."
+  },
+  {
+    "id": "rueda-segura",
+    "name": "Rueda segura",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 10,
+    "materials": [
+      "Rueda de tamaño adecuado"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Bienestar",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Instala una rueda sólida y del tamaño correcto.",
+      "Comprueba que gira con suavidad.",
+      "Deja que el hámster la use a su ritmo."
+    ],
+    "safety": "Evita ruedas con barrotes o demasiado pequeñas que curven la espalda."
+  },
+  {
+    "id": "tunel-de-tubos",
+    "name": "Túnel de tubos",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Tubos de cartón o plástico seguro"
+    ],
+    "benefits": [
+      "Exploración",
+      "Ejercicio",
+      "Refugio"
+    ],
+    "steps": [
+      "Coloca tubos en la jaula.",
+      "Esconde comida en los extremos.",
+      "Cambia la disposición."
+    ],
+    "safety": "Asegúrate de que el diámetro permite pasar sin atascarse."
+  },
+  {
+    "id": "nido-de-papel-sin-tinta",
+    "name": "Nido de papel sin tinta",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Papel sin tinta",
+      "Jaula"
+    ],
+    "benefits": [
+      "Nido",
+      "Confort",
+      "Comportamiento natural"
+    ],
+    "steps": [
+      "Corta papel en tiras.",
+      "Colócalo en la jaula.",
+      "Deja que el hámster lo transporte a su nido."
+    ],
+    "safety": "Evita papel perfumado, plastificado o con tinta."
+  },
+  {
+    "id": "bloques-de-madera-segura",
+    "name": "Bloques de madera segura",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Madera sin tratar apta para roedores"
+    ],
+    "benefits": [
+      "Desgaste dental",
+      "Entretenimiento",
+      "Exploración"
+    ],
+    "steps": [
+      "Ofrece bloques de madera dura sin tratar.",
+      "Cámbialos cuando estén desgastados.",
+      "Supervisa el uso."
+    ],
+    "safety": "Evita maderas tóxicas como cedro o pino con resinas."
+  },
+  {
+    "id": "busqueda-de-premios-en-virutas",
+    "name": "Búsqueda de premios en virutas",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Olfato",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Virutas limpias",
+      "Premios"
+    ],
+    "benefits": [
+      "Olfato",
+      "Forrajeo",
+      "Bienestar"
+    ],
+    "steps": [
+      "Esparce premios en el sustrato.",
+      "Deja que el hámster los busque.",
+      "Renueva el sustrato regularmente."
+    ],
+    "safety": "Evita premios azucarados y vigila el moho."
+  },
+  {
+    "id": "ramas-y-hojas-seguras",
+    "name": "Ramas y hojas seguras",
+    "species": [
+      "Hamster"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Ramas de árboles seguros",
+      "Hojas limpias"
+    ],
+    "benefits": [
+      "Exploración",
+      "Desgaste",
+      "Estimulación"
+    ],
+    "steps": [
+      "Elige ramas de árboles no tóxicos.",
+      "Lávalas y sécalas.",
+      "Colócalas en la jaula."
+    ],
+    "safety": "Evita ramas de plantas tóxicas o tratadas con pesticidas."
+  },
+  {
+    "id": "tunel-de-tubos-largos",
+    "name": "Túnel de tubos largos",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 15,
+    "materials": [
+      "Tubos largos y anchos"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Exploración",
+      "Diversión"
+    ],
+    "steps": [
+      "Monta un circuito de tubos.",
+      "Esconde juguetes o premios.",
+      "Deja que el hurón recorra el túnel."
+    ],
+    "safety": "Usa tubos con diámetro adecuado y sin bordes cortantes."
+  },
+  {
+    "id": "caza-de-peluche",
+    "name": "Caza de peluche",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 10,
+    "materials": [
+      "Peluche pequeño",
+      "Cuerda"
+    ],
+    "benefits": [
+      "Instinto de caza",
+      "Ejercicio",
+      "Vínculo"
+    ],
+    "steps": [
+      "Arrastra el peluche por el suelo.",
+      "Déjalo escapar y esconderse.",
+      "Permite que lo atrape al final."
+    ],
+    "safety": "Retira ojos, cuerdas y piezas que pueda ingerir."
+  },
+  {
+    "id": "esconder-juguetes-en-mantas",
+    "name": "Esconder juguetes en mantas",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Mantas",
+      "Juguetes"
+    ],
+    "benefits": [
+      "Olfato",
+      "Exploración",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Esconde juguetes entre mantas.",
+      "Anima al hurón a buscarlos.",
+      "Cambia los escondites."
+    ],
+    "safety": "Supervisa para que no ingiera tela."
+  },
+  {
+    "id": "caja-de-papel-triturado",
+    "name": "Caja de papel triturado",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Caja",
+      "Papel triturado sin tinta"
+    ],
+    "benefits": [
+      "Excavación",
+      "Refugio",
+      "Juego"
+    ],
+    "steps": [
+      "Llena una caja con papel triturado.",
+      "Esconde premios dentro.",
+      "Deja que el hurón excave."
+    ],
+    "safety": "Evita papel con tinta o plástico y cambia el papel si se humedece."
+  },
+  {
+    "id": "juego-de-arrastre",
+    "name": "Juego de arrastre",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Juego social",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Juguete de tela",
+      "Cuerda"
+    ],
+    "benefits": [
+      "Vínculo",
+      "Caza",
+      "Ejercicio"
+    ],
+    "steps": [
+      "Arrastra suavemente un juguete por el suelo.",
+      "Deja que lo persiga y lo muerda.",
+      "Termina con una presa real."
+    ],
+    "safety": "No uses las manos y evita juguetes con piezas pequeñas."
+  },
+  {
+    "id": "pelota-bajo-los-muebles",
+    "name": "Pelota bajo los muebles",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 10,
+    "materials": [
+      "Pelota pequeña"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Caza",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Haz rodar una pelota bajo un mueble seguro.",
+      "Deja que el hurón la persiga.",
+      "Repite en distintas direcciones."
+    ],
+    "safety": "Bloquea huecos peligrosos y revisa que no haya cables."
+  },
+  {
+    "id": "laberinto-de-cajas",
+    "name": "Laberinto de cajas",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Cajas de cartón"
+    ],
+    "benefits": [
+      "Exploración",
+      "Orientación",
+      "Ejercicio"
+    ],
+    "steps": [
+      "Une cajas con agujeros.",
+      "Esconde premios en el recorrido.",
+      "Cambia el laberinto."
+    ],
+    "safety": "Asegura las cajas y retira grapas."
+  },
+  {
+    "id": "olfato-con-premios",
+    "name": "Olfato con premios",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Olfato",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Premios",
+      "Varias cajas"
+    ],
+    "benefits": [
+      "Olfato",
+      "Concentración",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Esconde premios bajo cajas.",
+      "Deja que el hurón los busque.",
+      "Aumenta el número de cajas."
+    ],
+    "safety": "Usa premios pequeños y supervisa que no trague cartón."
+  },
+  {
+    "id": "hamaca-y-descanso",
+    "name": "Hamaca y descanso",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Hamaca o manta"
+    ],
+    "benefits": [
+      "Descanso",
+      "Confort",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Coloca una hamaca en un lugar tranquilo.",
+      "Añade una manta suave.",
+      "Deja que el hurón duerma."
+    ],
+    "safety": "Asegura la hamaca y lávala con frecuencia."
+  },
+  {
+    "id": "paseo-con-arnes",
+    "name": "Paseo con arnés",
+    "species": [
+      "Hurón"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Arnés para hurón",
+      "Correa"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Exploración",
+      "Vínculo"
+    ],
+    "steps": [
+      "Acostumbra al hurón al arnés en casa.",
+      "Empieza con paseos cortos.",
+      "Explora zonas seguras y tranquilas."
+    ],
+    "safety": "Evita perros, coches y zonas con pesticidas; nunca lo dejes suelto."
+  },
+  {
+    "id": "forrajeo-en-papel-arrugado",
+    "name": "Forrajeo en papel arrugado",
+    "species": [
+      "Ave"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Papel sin tinta",
+      "Semillas"
+    ],
+    "benefits": [
+      "Forrajeo",
+      "Entretenimiento",
+      "Comportamiento natural"
+    ],
+    "steps": [
+      "Arruga papel y esconde semillas.",
+      "Colócalo en la jaula.",
+      "Cambia el papel a diario."
+    ],
+    "safety": "Evita papel con tinta o perfumes."
+  },
+  {
+    "id": "rompecabezas-de-cuencos",
+    "name": "Rompecabezas de cuencos",
+    "species": [
+      "Ave"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Varios cuencos pequeños",
+      "Premios"
+    ],
+    "benefits": [
+      "Resolución de problemas",
+      "Concentración",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Coloca premios bajo cuencos.",
+      "Deja que el ave los levante.",
+      "Aumenta la dificultad."
+    ],
+    "safety": "Usa cuencos ligeros y sin bordes afilados."
+  },
+  {
+    "id": "destruir-madera-segura",
+    "name": "Destruir madera segura",
+    "species": [
+      "Ave"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Madera sin tratar apta para aves"
+    ],
+    "benefits": [
+      "Desgaste del pico",
+      "Entretenimiento",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Ofrece bloques o ramas de madera segura.",
+      "Cámbialos cuando estén muy desgastados.",
+      "Supervisa el uso."
+    ],
+    "safety": "Evita maderas tóxicas, tratadas o con clavos."
+  },
+  {
+    "id": "columpio-y-perchas",
+    "name": "Columpio y perchas",
+    "species": [
+      "Ave"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Columpio",
+      "Perchas de distinto grosor"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Equilibrio",
+      "Bienestar"
+    ],
+    "steps": [
+      "Instala un columpio y varias perchas.",
+      "Colócalas a distintas alturas.",
+      "Rota los juguetes."
+    ],
+    "safety": "Asegura los soportes y evita materiales con zinc o plomo."
+  },
+  {
+    "id": "banio-de-agua-para-aves",
+    "name": "Baño de agua para aves",
+    "species": [
+      "Ave"
+    ],
+    "category": "Sensorial",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Recipiente poco profundo",
+      "Agua limpia"
+    ],
+    "benefits": [
+      "Higiene",
+      "Refrescante",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Llena un recipiente poco profundo con agua templada.",
+      "Colócalo en la jaula.",
+      "Retíralo al terminar."
+    ],
+    "safety": "Supervisa para que no se ahogue y cambia el agua."
+  },
+  {
+    "id": "musica-y-charla",
+    "name": "Música y charla",
+    "species": [
+      "Ave"
+    ],
+    "category": "Juego social",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Música suave",
+      "Tu voz"
+    ],
+    "benefits": [
+      "Socialización",
+      "Estimulación auditiva",
+      "Vínculo"
+    ],
+    "steps": [
+      "Habla al ave con tono suave.",
+      "Pon música a volumen bajo.",
+      "Repite palabras o silbidos."
+    ],
+    "safety": "Evita volúmenes altos y sonidos que la asusten."
+  },
+  {
+    "id": "esconder-semillas-en-carton",
+    "name": "Esconder semillas en cartón",
+    "species": [
+      "Ave"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Cartón limpio",
+      "Semillas"
+    ],
+    "benefits": [
+      "Forrajeo",
+      "Entretenimiento",
+      "Concentración"
+    ],
+    "steps": [
+      "Haz agujeros en una caja de cartón.",
+      "Esconde semillas dentro.",
+      "Cuelga la caja en la jaula."
+    ],
+    "safety": "Usa cartón sin tinta y retíralo si se deshace."
+  },
+  {
+    "id": "entrenamiento-de-target",
+    "name": "Entrenamiento de target",
+    "species": [
+      "Ave"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 10,
+    "materials": [
+      "Objeto para target",
+      "Premios"
+    ],
+    "benefits": [
+      "Aprendizaje",
+      "Comunicación",
+      "Vínculo"
+    ],
+    "steps": [
+      "Acerca el objeto y premia cuando lo toque.",
+      "Añade una palabra.",
+      "Mueve el target a distintos lugares."
+    ],
+    "safety": "Sesiones cortas y refuerzo positivo."
+  },
+  {
+    "id": "vuelo-supervisado-en-habitacion",
+    "name": "Vuelo supervisado en habitación",
+    "species": [
+      "Ave"
+    ],
+    "category": "Movimiento",
+    "energy": "alta",
+    "duration": 15,
+    "materials": [
+      "Habitación segura"
+    ],
+    "benefits": [
+      "Ejercicio",
+      "Vuelo",
+      "Confianza"
+    ],
+    "steps": [
+      "Cierra puertas y ventanas.",
+      "Retira objetos peligrosos.",
+      "Deja que el ave vuele y regrese a su percha."
+    ],
+    "safety": "Solo para aves entrenadas; cuidado con espejos, cocinas y ventiladores."
+  },
+  {
+    "id": "objetos-nuevos-para-explorar",
+    "name": "Objetos nuevos para explorar",
+    "species": [
+      "Ave"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Juguetes seguros",
+      "Materiales naturales"
+    ],
+    "benefits": [
+      "Curiosidad",
+      "Estimulación",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Introduce un objeto nuevo cada semana.",
+      "Rótalo con otros juguetes.",
+      "Observa la reacción."
+    ],
+    "safety": "Evita objetos con zinc, plomo, pintura o piezas pequeñas."
+  },
+  {
+    "id": "hojas-verdes-para-forrajear",
+    "name": "Hojas verdes para forrajear",
+    "species": [
+      "Ave"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Verduras de hoja verde seguras"
+    ],
+    "benefits": [
+      "Forrajeo",
+      "Nutrición",
+      "Entretenimiento"
+    ],
+    "steps": [
+      "Lava bien las hojas.",
+      "Colócalas entre los barrotes.",
+      "Deja que el ave las picotee."
+    ],
+    "safety": "Usa verduras aptas y sin pesticidas."
+  },
+  {
+    "id": "rutina-de-descanso-con-funda",
+    "name": "Rutina de descanso con funda",
+    "species": [
+      "Ave"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 30,
+    "materials": [
+      "Funda para jaula"
+    ],
+    "benefits": [
+      "Descanso",
+      "Rutina",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Cubre la jaula a la misma hora cada noche.",
+      "Deja una parte descubierta para ventilación.",
+      "Mantén la habitación silenciosa."
+    ],
+    "safety": "No cubras del todo la jaula y evita el calor excesivo."
+  },
+  {
+    "id": "escondites-para-peces",
+    "name": "Nuevos escondites para peces",
+    "species": [
+      "Pez"
+    ],
+    "category": "DIY",
+    "energy": "baja",
+    "duration": 30,
+    "materials": [
+      "Cueva de coco limpia o cerámica sin pintar",
+      "Musgo de Java o plantas acuáticas",
+      "Agua del acuario"
+    ],
+    "benefits": [
+      "Reduce el estrés",
+      "Da refugio a peces tímidos",
+      "Estimula la exploración"
+    ],
+    "steps": [
+      "Enjuaga el escondite con agua caliente y déjalo secar; no uses jabón.",
+      "Colócalo en una zona tranquila del acuario, con la abertura despejada.",
+      "Observa durante los siguientes días si los peces lo usan."
+    ],
+    "safety": "No uses materiales con pintura, metales ni bordes cortantes. Asegúrate de que no atrape a los peces."
+  },
+  {
+    "id": "entrenamiento-target-pez",
+    "name": "Entrenamiento con target",
+    "species": [
+      "Pez"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Palillo o tubo de acrílico con punta de color",
+      "Alimento en escamas o pellets"
+    ],
+    "benefits": [
+      "Estimula la mente",
+      "Facilita la alimentación dirigida",
+      "Refuerza el vínculo"
+    ],
+    "steps": [
+      "Humedece un poco el target y acércalo al pez sin perseguirlo.",
+      "Cuando se acerque, deja caer una pequeña cantidad de comida y retira el target.",
+      "Repite en sesiones cortas de 2-3 minutos, una o dos veces al día."
+    ],
+    "safety": "No persigas al pez ni bloquees la superficie. Suspende si muestra estrés o deja de comer."
+  },
+  {
+    "id": "alimentacion-escondida-pez",
+    "name": "Alimentación escondida entre plantas",
+    "species": [
+      "Pez"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Pellets o escamas",
+      "Plantas acuáticas o musgo"
+    ],
+    "benefits": [
+      "Estimula la búsqueda de alimento",
+      "Reduce el aburrimiento",
+      "Fomenta el comportamiento natural"
+    ],
+    "steps": [
+      "Coloca pequeñas porciones de comida entre las plantas o sobre una piedra.",
+      "Observa desde lejos para no asustar a los peces.",
+      "Retira el alimento que no se consuma en 5-10 minutos."
+    ],
+    "safety": "No escondas comida que se deshaga rápido; controla que todos los peces coman."
+  },
+  {
+    "id": "corriente-suave-pez",
+    "name": "Juego con corriente suave",
+    "species": [
+      "Pez"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Filtro o bomba con caudal regulable",
+      "Piedras o troncos para crear refugios"
+    ],
+    "benefits": [
+      "Fomenta la natación",
+      "Mejora el tono muscular",
+      "Estimula el comportamiento natural"
+    ],
+    "steps": [
+      "Ajusta la corriente a un nivel suave y observa la reacción de los peces.",
+      "Crea una zona de calma con piedras o plantas.",
+      "Alterna 10-15 minutos de corriente con periodos de reposo."
+    ],
+    "safety": "No generes corriente excesiva; algunas especies prefieren aguas tranquilas. Vigila que no queden atrapadas."
+  },
+  {
+    "id": "rotacion-decoracion-pez",
+    "name": "Rotación de decoración del acuario",
+    "species": [
+      "Pez"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 25,
+    "materials": [
+      "Decoración segura para acuario",
+      "Red o cuchara de acuario"
+    ],
+    "benefits": [
+      "Aporta novedad sensorial",
+      "Estimula la exploración",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Retira una parte de la decoración y límpiala con agua del acuario.",
+      "Cambia la posición de un tronco o una planta, dejando siempre refugios.",
+      "Observa durante los días siguientes y evita cambios bruscos."
+    ],
+    "safety": "No cambies todo el acuario a la vez ni muevas el filtro; respeta el ciclo del agua."
+  },
+  {
+    "id": "observacion-nocturna-pez",
+    "name": "Observación nocturna tranquila",
+    "species": [
+      "Pez"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Luz lunar o luz tenue",
+      "Silla cómoda"
+    ],
+    "benefits": [
+      "Reduce el estrés del cuidador",
+      "Ayuda a detectar cambios de comportamiento",
+      "Fortalece la rutina"
+    ],
+    "steps": [
+      "Apaga la luz principal y deja una luz tenue.",
+      "Siéntate a cierta distancia y observa la actividad de los peces.",
+      "Anota cualquier cambio de nado, apetito o apariencia."
+    ],
+    "safety": "No uses linternas potentes ni golpees el cristal; algunas especies son sensibles a la luz."
+  },
+  {
+    "id": "conejo-tunel-carton",
+    "name": "Túnel de cartón",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Caja de cartón larga",
+      "Cúter (para el adulto)",
+      "Heno o premios"
+    ],
+    "benefits": [
+      "Fomenta la exploración",
+      "Da refugio y seguridad",
+      "Estimula el movimiento"
+    ],
+    "steps": [
+      "Retira cintas y grapas de una caja larga.",
+      "Abre una entrada y una salida amplias.",
+      "Coloca heno y algún premio dentro.",
+      "Deja que el conejo explore a su ritmo."
+    ],
+    "safety": "Comprueba que no queden bordes cortantes ni pegamento. Cambia el cartón si se humedece."
+  },
+  {
+    "id": "conejo-arenero-escarbar",
+    "name": "Arenero para escarbar",
+    "species": [
+      "Conejo"
+    ],
+    "category": "DIY",
+    "energy": "media",
+    "duration": 25,
+    "materials": [
+      "Caja baja de plástico",
+      "Papel triturado o tierra seca",
+      "Premios"
+    ],
+    "benefits": [
+      "Canaliza el instinto de escarbar",
+      "Reduce el aburrimiento",
+      "Fortalece las patas"
+    ],
+    "steps": [
+      "Llena una caja baja con papel triturado o tierra seca.",
+      "Esconde premios y trozos de heno.",
+      "Colócala en un rincón y deja que escarbe.",
+      "Retira los restos de comida a diario."
+    ],
+    "safety": "No uses arena de gato con perfumes ni tierra húmeda. Evita que ingiera el sustrato."
+  },
+  {
+    "id": "conejo-laberinto-heno",
+    "name": "Laberinto de heno",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Cajas pequeñas",
+      "Heno",
+      "Trozos de verdura"
+    ],
+    "benefits": [
+      "Anima a comer heno",
+      "Estimula el olfato",
+      "Entretiene sin esfuerzo"
+    ],
+    "steps": [
+      "Coloca varias cajas formando un recorrido.",
+      "Rellena los huecos con heno y alguna verdura.",
+      "Deja que el conejo siga el rastro.",
+      "Renueva el heno cada día."
+    ],
+    "safety": "Usa cajas sin tintas ni plásticos y vigila que no se coma el cartón en exceso."
+  },
+  {
+    "id": "conejo-rollo-premios",
+    "name": "Rollo de papel con premios",
+    "species": [
+      "Conejo"
+    ],
+    "category": "DIY",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Rollo de papel vacío",
+      "Heno",
+      "Trozos de verdura"
+    ],
+    "benefits": [
+      "Estimula la boca y el olfato",
+      "Prolonga el tiempo de comida",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Rellena el rollo con heno y algún trozo de verdura.",
+      "Cierra los extremos doblando el cartón.",
+      "Ofrécelo en el suelo y deja que lo abra.",
+      "Retira el cartón mojado."
+    ],
+    "safety": "Usa rollos sin restos de papel higiénico perfumado y retíralos si se deshacen."
+  },
+  {
+    "id": "conejo-buscar-verduras",
+    "name": "Buscar verduras escondidas",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Olfato",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Trozos de verdura segura",
+      "Cajas o tazas"
+    ],
+    "benefits": [
+      "Estimula el olfato",
+      "Fomenta el movimiento",
+      "Refuerza la rutina de comida"
+    ],
+    "steps": [
+      "Esconde trozos de verdura en tres o cuatro escondites.",
+      "Empieza con escondites fáciles y ve complicando.",
+      "Deja que los encuentre sin ayuda.",
+      "Retira lo que no coma."
+    ],
+    "safety": "Usa solo verduras aptas para conejo y en cantidad pequeña. Evita escondites húmedos."
+  },
+  {
+    "id": "conejo-circuito-obstaculos",
+    "name": "Circuito de obstáculos bajos",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Agilidad",
+    "energy": "alta",
+    "duration": 15,
+    "materials": [
+      "Cajas",
+      "Túneles",
+      "Premios"
+    ],
+    "benefits": [
+      "Fortalece músculos y articulaciones",
+      "Mejora la coordinación",
+      "Fortalece el vínculo"
+    ],
+    "steps": [
+      "Monta un recorrido con obstáculos de menos de 10 cm.",
+      "Guía al conejo con un premio.",
+      "Repite el circuito en ambos sentidos.",
+      "Termina con una recompensa y descanso."
+    ],
+    "safety": "No fuerces saltos altos ni superficies resbaladizas. Para si el conejo se asusta o se cansa."
+  },
+  {
+    "id": "conejo-rampa-plataforma",
+    "name": "Rampa y plataforma",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Tabla de madera",
+      "Alfombra antideslizante",
+      "Caja resistente"
+    ],
+    "benefits": [
+      "Fortalece las patas",
+      "Amplía el territorio",
+      "Estimula la exploración"
+    ],
+    "steps": [
+      "Fija una rampa con poca pendiente a una caja estable.",
+      "Cubre la superficie con una alfombra antideslizante.",
+      "Coloca un premio arriba para animarlo.",
+      "Deja que suba y baje a su ritmo."
+    ],
+    "safety": "La rampa debe tener poca pendiente y bordes. No la coloques junto a muebles por los que pueda saltar y caer."
+  },
+  {
+    "id": "conejo-cepillado-suave",
+    "name": "Cepillado suave",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Cepillo de cerdas suaves",
+      "Toalla"
+    ],
+    "benefits": [
+      "Reduce el pelo ingerido",
+      "Refuerza el vínculo",
+      "Permite revisar la piel"
+    ],
+    "steps": [
+      "Siéntate en el suelo y deja que se acerque.",
+      "Cepilla por la cabeza y la espalda, nunca contra el pelo.",
+      "Retira el pelo suelto y revisa la piel.",
+      "Termina con una caricia y un premio."
+    ],
+    "safety": "No cepilles la barriga ni las patas si no lo permite. Para si aparece irritación o miedo."
+  },
+  {
+    "id": "conejo-cubo-heno",
+    "name": "Cubo de heno interactivo",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Cubo limpio",
+      "Heno",
+      "Trozos de verdura"
+    ],
+    "benefits": [
+      "Prolonga la comida",
+      "Estimula la búsqueda",
+      "Mantiene el intestino activo"
+    ],
+    "steps": [
+      "Haz agujeros amplios en un cubo limpio.",
+      "Rellena con heno y algún premio.",
+      "Colócalo en el suelo y muéstralo.",
+      "Retira el heno mojado."
+    ],
+    "safety": "Los agujeros deben ser grandes para que no se quede atascado. Usa un cubo sin bordes cortantes."
+  },
+  {
+    "id": "conejo-companero",
+    "name": "Presentación con otro conejo",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Juego social",
+    "energy": "media",
+    "duration": 30,
+    "materials": [
+      "Espacio neutral",
+      "Heno",
+      "Dos comederos"
+    ],
+    "benefits": [
+      "Reduce la soledad",
+      "Fomenta el comportamiento natural",
+      "Mejora el bienestar a largo plazo"
+    ],
+    "steps": [
+      "Prepara un espacio neutral sin territorios marcados.",
+      "Deja que se huelan a través de una reja primero.",
+      "Presenta con supervisión y varios escondites.",
+      "Amplía el tiempo poco a poco."
+    ],
+    "safety": "Vigila peleas, montas y persecuciones. Consulta la esterilización y no dejes solos a conejos desconocidos."
+  },
+  {
+    "id": "conejo-juguete-colgante",
+    "name": "Juguete colgante de verduras",
+    "species": [
+      "Conejo"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Cuerda de algodón",
+      "Trozos de verdura",
+      "Gancho seguro"
+    ],
+    "benefits": [
+      "Estimula el estiramiento",
+      "Entretiene",
+      "Añade variedad a la comida"
+    ],
+    "steps": [
+      "Ensarta trozos de verdura en una cuerda de algodón.",
+      "Cuélgala a la altura de la cabeza.",
+      "Deja que tire y muerda.",
+      "Retira los restos al cabo de unas horas."
+    ],
+    "safety": "Usa cuerda natural y retírala si se deshilacha. No cuelgues nada que pueda engancharse al cuello."
+  },
+  {
+    "id": "caballo-red-heno",
+    "name": "Red de heno para comer despacio",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 60,
+    "materials": [
+      "Red de heno",
+      "Heno de calidad"
+    ],
+    "benefits": [
+      "Prolonga el tiempo de comida",
+      "Reduce el aburrimiento",
+      "Disminuye el riesgo de úlceras"
+    ],
+    "steps": [
+      "Llena la red con heno fresco.",
+      "Cuélgala a una altura segura, sin que quede al alcance de las patas.",
+      "Ajusta la cantidad a la ración diaria.",
+      "Revisa que la red no tenga roturas."
+    ],
+    "safety": "Usa redes diseñadas para caballos y vigila que no se enganche un casco o la cabeza."
+  },
+  {
+    "id": "caballo-pelota-premios",
+    "name": "Pelota dispensadora de premios",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Juego mental",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Pelota de caucho para caballos",
+      "Pellets o premios"
+    ],
+    "benefits": [
+      "Estimula el juego",
+      "Entretiene en el box",
+      "Reduce el estrés por aburrimiento"
+    ],
+    "steps": [
+      "Introduce unos pellets en una pelota dispensadora resistente.",
+      "Colócala en el suelo del box o del prado.",
+      "Deja que la empuje y descubra la mecánica.",
+      "Retírala cuando se acaben los premios."
+    ],
+    "safety": "La pelota debe ser grande y resistente para que no pueda tragarla ni astillarse."
+  },
+  {
+    "id": "caballo-trabajo-pies",
+    "name": "Trabajo de pies a la cuerda",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 25,
+    "materials": [
+      "Cuerda",
+      "Bocado o cabezada",
+      "Espacio llano"
+    ],
+    "benefits": [
+      "Mejora la coordinación",
+      "Fortalece el vínculo",
+      "Prepara el trabajo montado"
+    ],
+    "steps": [
+      "Calienta caminando en ambos sentidos.",
+      "Pide transiciones suaves entre paso y trote.",
+      "Haz círculos amplios y cambios de dirección.",
+      "Termina con paso tranquilo y estiramientos."
+    ],
+    "safety": "Trabaja en un suelo firme y sin obstáculos. Ajusta la intensidad a la edad y el estado físico."
+  },
+  {
+    "id": "caballo-cepillado-masaje",
+    "name": "Cepillado y masaje",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Cepillo suave",
+      "Mano limpia"
+    ],
+    "benefits": [
+      "Mejora la circulación",
+      "Relaja y refuerza el vínculo",
+      "Permite detectar bultos o heridas"
+    ],
+    "steps": [
+      "Empieza por el cuello y la cruz con movimientos lentos.",
+      "Continúa por el lomo y los costados.",
+      "Haz pequeños círculos en las zonas musculares.",
+      "Termina con una caricia en la cabeza."
+    ],
+    "safety": "Evita zonas doloridas, heridas o hinchazones. No presiones sobre la columna."
+  },
+  {
+    "id": "caballo-paseo-exploracion",
+    "name": "Paseo de exploración",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Sensorial",
+    "energy": "media",
+    "duration": 30,
+    "materials": [
+      "Cabezada",
+      "Cuerda larga",
+      "Entorno seguro"
+    ],
+    "benefits": [
+      "Estimula los sentidos",
+      "Reduce el estrés",
+      "Añade variedad a la rutina"
+    ],
+    "steps": [
+      "Elige un camino conocido y tranquilo.",
+      "Deja que olfatee y observe sin prisa.",
+      "Introduce un objeto nuevo si está relajado.",
+      "Vuelve antes de que se canse."
+    ],
+    "safety": "Evita carreteras, perros sueltos y terrenos resbaladizos. Mantén una cuerda larga pero controlada."
+  },
+  {
+    "id": "caballo-target-training",
+    "name": "Entrenamiento con objetivo",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Objeto llamativo",
+      "Premios pequeños"
+    ],
+    "benefits": [
+      "Mejora la atención",
+      "Facilita el manejo veterinario",
+      "Fortalece la comunicación"
+    ],
+    "steps": [
+      "Presenta un objeto y recompensa cuando lo toque con la nariz.",
+      "Añade una palabra antes del toque.",
+      "Mueve el objetivo un paso más lejos.",
+      "Termina con una sesión corta y positiva."
+    ],
+    "safety": "Usa premios pequeños y no exijas más de unos minutos. Para si el caballo se frustra."
+  },
+  {
+    "id": "caballo-circuito-campo",
+    "name": "Circuito de obstáculos en el prado",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Agilidad",
+    "energy": "alta",
+    "duration": 25,
+    "materials": [
+      "Conos",
+      "Troncos bajos",
+      "Cuerda"
+    ],
+    "benefits": [
+      "Mejora la coordinación",
+      "Fortalece la confianza",
+      "Añade variedad al ejercicio"
+    ],
+    "steps": [
+      "Monta un recorrido con conos y troncos bajos.",
+      "Recórrelo al paso la primera vez.",
+      "Aumenta la dificultad poco a poco.",
+      "Termina con un tramo tranquilo."
+    ],
+    "safety": "Comprueba la firmeza del suelo y no saltes obstáculos altos sin experiencia."
+  },
+  {
+    "id": "caballo-buscar-zanahoria",
+    "name": "Buscar zanahorias escondidas",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Olfato",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Trozos de zanahoria",
+      "Prado o box"
+    ],
+    "benefits": [
+      "Estimula el olfato",
+      "Fomenta el movimiento",
+      "Entretiene sin esfuerzo"
+    ],
+    "steps": [
+      "Esconde trozos de zanahoria en el heno o en el prado.",
+      "Empieza con escondites fáciles.",
+      "Deja que los busque sin ayuda.",
+      "Retira lo que no coma."
+    ],
+    "safety": "Usa pocas cantidades y evita esconder comida en zonas con barro o estiércol."
+  },
+  {
+    "id": "caballo-compania",
+    "name": "Compañía de otro caballo",
+    "species": [
+      "Caballo"
+    ],
+    "category": "Juego social",
+    "energy": "baja",
+    "duration": 60,
+    "materials": [
+      "Prado o box con contacto visual",
+      "Agua y heno"
+    ],
+    "benefits": [
+      "Reduce el estrés",
+      "Fomenta el aseo mutuo",
+      "Mejora el bienestar general"
+    ],
+    "steps": [
+      "Presenta a los caballos en un espacio neutral.",
+      "Deja contacto visual y luego físico supervisado.",
+      "Observa la jerarquía y el acceso a comida.",
+      "Mantén la pareja estable si hay buena relación."
+    ],
+    "safety": "Vigila coces y mordiscos en la presentación. No juntes caballos desconocidos sin espacio para huir."
+  },
+  {
+    "id": "vaca-cepillo-automatico",
+    "name": "Cepillo o rascador",
+    "species": [
+      "Vaca"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Cepillo de ganado",
+      "Poste firme"
+    ],
+    "benefits": [
+      "Alivia picores",
+      "Mejora el bienestar",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Fija un cepillo a una altura cómoda.",
+      "Deja que la vaca se acerque sola.",
+      "Observa que lo use sin miedo.",
+      "Revisa el desgaste y la limpieza."
+    ],
+    "safety": "El cepillo debe estar bien anclado y sin partes afiladas."
+  },
+  {
+    "id": "vaca-heno-variado",
+    "name": "Degustación de forrajes",
+    "species": [
+      "Vaca"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 15,
+    "materials": [
+      "Pequeñas cantidades de heno o pasto",
+      "Comederos limpios"
+    ],
+    "benefits": [
+      "Estimula el olfato",
+      "Añade variedad",
+      "Ayuda a elegir el forraje preferido"
+    ],
+    "steps": [
+      "Ofrece dos o tres forrajes en comederos separados.",
+      "Observa cuál prefiere y cuánto come.",
+      "Registra la respuesta.",
+      "Mantén la transición gradual."
+    ],
+    "safety": "No cambies la dieta de golpe. Evita forrajes con moho o polvo."
+  },
+  {
+    "id": "vaca-target-training",
+    "name": "Entrenamiento con objetivo",
+    "species": [
+      "Vaca"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Objeto llamativo",
+      "Premios pequeños"
+    ],
+    "benefits": [
+      "Facilita el manejo",
+      "Mejora la atención",
+      "Reduce el miedo a las personas"
+    ],
+    "steps": [
+      "Acerca un objeto y recompensa cuando lo toque.",
+      "Añade una señal verbal.",
+      "Aleja el objetivo un paso.",
+      "Termina con calma."
+    ],
+    "safety": "Trabaja en un espacio seguro y con una barrera si es necesario. No fuerces el contacto."
+  },
+  {
+    "id": "vaca-paseo-pasto",
+    "name": "Paseo a pasto nuevo",
+    "species": [
+      "Vaca"
+    ],
+    "category": "Movimiento",
+    "energy": "media",
+    "duration": 30,
+    "materials": [
+      "Prado seguro",
+      "Agua",
+      "Sombra"
+    ],
+    "benefits": [
+      "Estimula el pastoreo",
+      "Fortalece las patas",
+      "Mejora el bienestar"
+    ],
+    "steps": [
+      "Abre una franja nueva de pasto.",
+      "Deja que entre a su ritmo.",
+      "Observa que todas accedan a comida y agua.",
+      "Cierra la franja antes de que se agote."
+    ],
+    "safety": "Evita pastos con exceso de trébol o cambios bruscos. Vigila signos de timpanismo."
+  },
+  {
+    "id": "vaca-cepillado-manual",
+    "name": "Cepillado manual tranquilo",
+    "species": [
+      "Vaca"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Cepillo suave",
+      "Ayudante opcional"
+    ],
+    "benefits": [
+      "Mejora el vínculo",
+      "Reduce el estrés",
+      "Permite revisar la piel"
+    ],
+    "steps": [
+      "Acércate por un lado visible y habla suave.",
+      "Cepilla el lomo y los costados con presión ligera.",
+      "Para si se inquieta.",
+      "Termina con una caricia."
+    ],
+    "safety": "No te coloques detrás ni entre la vaca y una pared. Ten una vía de salida."
+  },
+  {
+    "id": "vaca-bloque-sal",
+    "name": "Bloque de sal mineral",
+    "species": [
+      "Vaca"
+    ],
+    "category": "Sensorial",
+    "energy": "baja",
+    "duration": 10,
+    "materials": [
+      "Bloque de sal mineral",
+      "Soporte limpio"
+    ],
+    "benefits": [
+      "Cubre minerales",
+      "Estimula la lengua",
+      "Añade enriquecimiento"
+    ],
+    "steps": [
+      "Coloca el bloque en un soporte a altura cómoda.",
+      "Comprueba que todas puedan acceder.",
+      "Revisa el consumo.",
+      "Sustituye cuando esté gastado."
+    ],
+    "safety": "Usa bloques específicos para bovinos y no los dejes en el barro."
+  },
+  {
+    "id": "vaca-musica",
+    "name": "Música suave en la nave",
+    "species": [
+      "Vaca"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 30,
+    "materials": [
+      "Altavoz",
+      "Música tranquila"
+    ],
+    "benefits": [
+      "Reduce el estrés",
+      "Enmascara ruidos bruscos",
+      "Mejora el descanso"
+    ],
+    "steps": [
+      "Coloca un altavoz a volumen bajo.",
+      "Elige música instrumental y repetitiva.",
+      "Observa la respuesta del grupo.",
+      "Apaga si muestra inquietud."
+    ],
+    "safety": "Evita volúmenes altos y sonidos repentinos. No sustituyas el manejo tranquilo."
+  },
+  {
+    "id": "gallina-bloque-picoteo",
+    "name": "Bloque de picoteo",
+    "species": [
+      "Gallina"
+    ],
+    "category": "Juego mental",
+    "energy": "baja",
+    "duration": 20,
+    "materials": [
+      "Bloque de picoteo para aves",
+      "Cuerda natural"
+    ],
+    "benefits": [
+      "Desgasta el pico",
+      "Reduce el aburrimiento",
+      "Aporta minerales"
+    ],
+    "steps": [
+      "Cuelga el bloque a la altura del pecho.",
+      "Deja que lo picoteen y giren.",
+      "Revisa que no se caiga.",
+      "Sustitúyelo cuando se reduzca."
+    ],
+    "safety": "Usa bloques para aves y retira los restos que puedan astillarse."
+  },
+  {
+    "id": "gallina-verduras-colgantes",
+    "name": "Verduras colgantes",
+    "species": [
+      "Gallina"
+    ],
+    "category": "Sensorial",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Cuerda natural",
+      "Hojas de verdura",
+      "Gancho"
+    ],
+    "benefits": [
+      "Estimula el picoteo",
+      "Entretiene",
+      "Añade verduras frescas"
+    ],
+    "steps": [
+      "Ensarta hojas aptas en una cuerda.",
+      "Cuelga a la altura de la cabeza.",
+      "Deja que salten y picoteen.",
+      "Retira los restos al final del día."
+    ],
+    "safety": "No uses cuerdas largas ni plásticos. Evita verduras tratadas con pesticidas."
+  },
+  {
+    "id": "gallina-bano-arena",
+    "name": "Zona de baño de arena",
+    "species": [
+      "Gallina"
+    ],
+    "category": "DIY",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Caja baja",
+      "Arena fina o tierra seca",
+      "Ceniza limpia opcional"
+    ],
+    "benefits": [
+      "Limpia el plumaje",
+      "Controla parásitos",
+      "Reduce el estrés"
+    ],
+    "steps": [
+      "Llena una caja baja con arena o tierra seca.",
+      "Colócala a la sombra y protegida de la lluvia.",
+      "Deja que las gallinas se revuelquen.",
+      "Cambia el material cuando esté sucio."
+    ],
+    "safety": "Evita arena húmeda, perfumada o con químicos. No uses arena de gato aglomerante."
+  },
+  {
+    "id": "gallina-buscar-insectos",
+    "name": "Buscar insectos escondidos",
+    "species": [
+      "Gallina"
+    ],
+    "category": "Olfato",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Insectos secos",
+      "Hojas o paja"
+    ],
+    "benefits": [
+      "Estimula el instinto de búsqueda",
+      "Aporta proteína",
+      "Reduce el aburrimiento"
+    ],
+    "steps": [
+      "Esconde insectos secos entre hojas o paja.",
+      "Deja que el grupo los busque.",
+      "Reparte varios puntos para evitar peleas.",
+      "Retira lo que no se coma."
+    ],
+    "safety": "Usa insectos para aves y evita los recogidos en zonas tratadas."
+  },
+  {
+    "id": "gallina-rampas",
+    "name": "Rampas y obstáculos",
+    "species": [
+      "Gallina"
+    ],
+    "category": "Agilidad",
+    "energy": "media",
+    "duration": 20,
+    "materials": [
+      "Rampa de madera",
+      "Tablones",
+      "Tierra"
+    ],
+    "benefits": [
+      "Fortalece las patas",
+      "Estimula la exploración",
+      "Añade variedad al corral"
+    ],
+    "steps": [
+      "Coloca una rampa con poca pendiente y superficie antideslizante.",
+      "Añade un tablón bajo para subir.",
+      "Espolvorea algo de comida para animarlas.",
+      "Deja que exploren sin prisa."
+    ],
+    "safety": "Evita alturas peligrosas y superficies resbaladizas. Revisa que no haya clavos."
+  },
+  {
+    "id": "gallina-paja-escarbar",
+    "name": "Cama de paja para escarbar",
+    "species": [
+      "Gallina"
+    ],
+    "category": "DIY",
+    "energy": "media",
+    "duration": 30,
+    "materials": [
+      "Paja limpia",
+      "Heno",
+      "Recipiente amplio"
+    ],
+    "benefits": [
+      "Canaliza el instinto de escarbar",
+      "Mantiene el corral seco",
+      "Reduce el picaje"
+    ],
+    "steps": [
+      "Coloca una capa de paja en un rincón.",
+      "Esconde algunos granos o insectos.",
+      "Deja que escarben y picoteen.",
+      "Renueva la paja cuando esté húmeda."
+    ],
+    "safety": "Usa paja sin moho y cambia el material húmedo para evitar hongos."
+  },
+  {
+    "id": "gallina-columpio-verduras",
+    "name": "Columpio de verduras",
+    "species": [
+      "Gallina"
+    ],
+    "category": "Sensorial",
+    "energy": "media",
+    "duration": 15,
+    "materials": [
+      "Cuerda natural",
+      "Columpio para aves",
+      "Hojas de verdura"
+    ],
+    "benefits": [
+      "Estimula el equilibrio",
+      "Entretiene",
+      "Añade variedad"
+    ],
+    "steps": [
+      "Cuelga un columpio estable a poca altura.",
+      "Ata unas hojas de verdura seguras.",
+      "Deja que se acerquen y picoteen.",
+      "Retira los restos."
+    ],
+    "safety": "El columpio debe ser estable y la cuerda corta. Evita que se enganche una pata."
+  },
+  {
+    "id": "gallina-grupo-estable",
+    "name": "Grupo estable y jerarquía",
+    "species": [
+      "Gallina"
+    ],
+    "category": "Juego social",
+    "energy": "baja",
+    "duration": 60,
+    "materials": [
+      "Gallinero amplio",
+      "Varios comederos",
+      "Escondites"
+    ],
+    "benefits": [
+      "Reduce el estrés",
+      "Disminuye el picaje",
+      "Fomenta el comportamiento natural"
+    ],
+    "steps": [
+      "Mantén un grupo estable.",
+      "Introduce aves nuevas poco a poco.",
+      "Ofrece varios comederos y bebederos.",
+      "Observa persecuciones y heridas."
+    ],
+    "safety": "Separa a las aves heridas o acosadas. No mezcles grupos sin cuarentena."
+  },
+  {
+    "id": "gallina-musica-suave",
+    "name": "Música suave en el gallinero",
+    "species": [
+      "Gallina"
+    ],
+    "category": "Relajación",
+    "energy": "baja",
+    "duration": 30,
+    "materials": [
+      "Altavoz",
+      "Música instrumental"
+    ],
+    "benefits": [
+      "Reduce el estrés por ruidos",
+      "Favorece la calma",
+      "Mejora el descanso"
+    ],
+    "steps": [
+      "Coloca el altavoz a volumen bajo.",
+      "Usa música tranquila y repetitiva.",
+      "Observa si el grupo se mantiene calmado.",
+      "Apaga si muestra inquietud."
+    ],
+    "safety": "Evita volúmenes altos y ruidos repentinos. No sustituyas el enriquecimiento."
+  }
+]

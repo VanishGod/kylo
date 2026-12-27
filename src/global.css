@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+/* Nunito variable, incluida en la app para que funcione sin conexión. */
+@font-face {
+	font-family: "Nunito";
+	font-style: normal;
+	font-weight: 400 800;
+	font-display: swap;
+	src: url("/fonts/nunito-latin.woff2") format("woff2");
+}
+
+/*
+ * Fraunces para títulos: una serif suave, con ejes variables de tamaño
+ * óptico y suavizado. Se empaqueta en local para que Tauri y la web
+ * se vean igual sin depender de Google Fonts.
+ */
+@font-face {
+	font-family: "Fraunces";
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url("/fonts/fraunces-latin.woff2") format("woff2");
+	font-variation-settings: "SOFT" 60, "WONK" 0;
+}
+
+/*
+ * Paleta «cuaderno de campo»: papel crema, tinta cálida, arcilla, salvia y miel.
+ * Los tonos están pensados para superficies grandes y texto con buen contraste,
+ * evitando brillos y neones.
+ */
+@theme {
+	--font-nunito: "Nunito", "Segoe UI", system-ui, sans-serif;
+	--font-sans: "Nunito", "Segoe UI", system-ui, sans-serif;
+	--font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+
+	--color-paper: #f7efe2;
+	--color-paper-deep: #efe2cf;
+	--color-card: #fffaf1;
+	--color-card-soft: #fbf3e6;
+
+	--color-ink: #3b3028;
+	--color-ink-soft: #6a5a4d;
+	--color-ink-muted: #948174;
+
+	--color-line: #e6d7c2;
+	--color-line-strong: #d5c0a6;
+
+	--color-clay-50: #fbf0ea;
+	--color-clay-100: #f6e1d6;
+	--color-clay-200: #edd0c0;
+	--color-clay-300: #dfb29b;
+	--color-clay-400: #cf9076;
+	--color-clay-500: #b96f52;
+	--color-clay-600: #9c573e;
+	--color-clay-700: #7d4532;
+
+	--color-sage-50: #f2f4ec;
+	--color-sage-100: #e6ebdc;
+	--color-sage-200: #d3dcc2;
+	--color-sage-300: #b6c2a0;
+	--color-sage-400: #95a47c;
+	--color-sage-500: #7c8b6b;
+	--color-sage-600: #647356;
+	--color-sage-700: #4f5c45;
+
+	--color-honey-100: #f9edd4;
+	--color-honey-200: #f1dfb8;
+	--color-honey-300: #e5c382;
+	--color-honey-500: #c69a55;
+	--color-honey-600: #a87f3f;
+
+	--color-rose-100: #f6e2de;
+	--color-rose-300: #dfa9a1;
+	--color-rose-400: #cf9188;
+	--color-rose-500: #b9776f;
+	--color-rose-600: #9e5f58;
+
+	--color-sky-100: #e4eef1;
+	--color-sky-300: #a9c3cc;
+	--color-sky-500: #7f9aa6;
+	--color-sky-600: #67838f;
+
+	--color-cream-50: #fffaf1;
+	--color-cream-100: #fbf3e6;
+
+	--shadow-cozy: 0 10px 30px rgba(90, 64, 45, 0.06);
+	--shadow-cozy-lg: 0 18px 44px rgba(90, 64, 45, 0.1);
+}
+
+/* Permite usar `dark:` en utilidades puntuales. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Modo oscuro: se redefinen los mismos tokens para que todas las utilidades
+ * (bg-paper, text-ink, border-line…) cambien a la vez, sin duplicar clases.
+ * La paleta sigue siendo cálida: café, arcilla y salvia apagada.
+ */
+html.dark {
+	color-scheme: dark;
+
+	--color-paper: #211a15;
+	--color-paper-deep: #18120e;
+	--color-card: #2b221c;
+	--color-card-soft: #34291f;
+
+	--color-ink: #f4e8d7;
+	--color-ink-soft: #d3c1ad;
+	--color-ink-muted: #a6927f;
+
+	--color-line: #46382d;
+	--color-line-strong: #5d4b3b;
+
+	--color-clay-50: #3a2a22;
+	--color-clay-100: #4b3429;
+	--color-clay-200: #5f4132;
+	--color-clay-300: #7c5643;
+	--color-clay-400: #a06f57;
+	--color-clay-500: #c48768;
+	--color-clay-600: #d9a184;
+	--color-clay-700: #ecc3ad;
+
+	--color-sage-50: #293026;
+	--color-sage-100: #333c2e;
+	--color-sage-200: #414d39;
+	--color-sage-300: #56654a;
+	--color-sage-400: #728563;
+	--color-sage-500: #8fa47b;
+	--color-sage-600: #adc196;
+	--color-sage-700: #c9d9b8;
+
+	--color-honey-100: #3b2f1e;
+	--color-honey-200: #4e3e27;
+	--color-honey-300: #6e5836;
+	--color-honey-500: #c8a468;
+	--color-honey-600: #e0c08a;
+
+	--color-rose-100: #3c2724;
+	--color-rose-300: #6b4640;
+	--color-rose-400: #8f5e56;
+	--color-rose-500: #c88b82;
+	--color-rose-600: #e2aaa0;
+
+	--color-sky-100: #243137;
+	--color-sky-300: #3e525b;
+	--color-sky-500: #7e9faa;
+	--color-sky-600: #a4c2cc;
+
+	--shadow-cozy: 0 10px 30px rgba(0, 0, 0, 0.25);
+	--shadow-cozy-lg: 0 18px 44px rgba(0, 0, 0, 0.32);
+}
+
+html.dark body::before {
+	opacity: 0.05;
+}
+
+html.dark select option {
+	background-color: var(--color-card);
+	color: var(--color-ink);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+	border-color: var(--color-paper);
+}
+
+html.dark ::selection {
+	background: var(--color-clay-300);
+	color: var(--color-paper);
+}
+
+/*
+ * Tema Pixel Art: una consola de 8 bits con fondo azul noche, bordes gruesos,
+ * esquinas rectas, sombras duras y tipografía monoespaciada. Se activa con
+ * `html.pixel` para no mezclarse con el modo oscuro cozy.
+ */
+html.pixel {
+	color-scheme: dark;
+
+	--color-paper: #10101f;
+	--color-paper-deep: #080812;
+	--color-card: #1b1b33;
+	--color-card-soft: #232345;
+
+	--color-ink: #fff8e7;
+	--color-ink-soft: #c9c4e6;
+	--color-ink-muted: #918bb8;
+
+	--color-line: #4a4a7c;
+	--color-line-strong: #7070ab;
+
+	--color-clay-50: #2b1830;
+	--color-clay-100: #3d1f3b;
+	--color-clay-200: #592a4e;
+	--color-clay-300: #8a3a66;
+	--color-clay-400: #c94b79;
+	--color-clay-500: #d90429;
+	--color-clay-600: #ef233c;
+	--color-clay-700: #ff758f;
+
+	--color-sage-50: #10261d;
+	--color-sage-100: #163526;
+	--color-sage-200: #1d4a33;
+	--color-sage-300: #286947;
+	--color-sage-400: #35925c;
+	--color-sage-500: #00e436;
+	--color-sage-600: #5cff7a;
+	--color-sage-700: #adffbf;
+
+	--color-honey-100: #2e2610;
+	--color-honey-200: #473817;
+	--color-honey-300: #70551f;
+	--color-honey-500: #ffd93d;
+	--color-honey-600: #ffe97a;
+
+	--color-rose-100: #351421;
+	--color-rose-300: #74233f;
+	--color-rose-400: #ad2f57;
+	--color-rose-500: #ff3860;
+	--color-rose-600: #ff8298;
+
+	--color-sky-100: #10253a;
+	--color-sky-300: #1c4f7a;
+	--color-sky-500: #29adff;
+	--color-sky-600: #8ad8ff;
+
+	--color-cream-50: #fffdf5;
+	--color-cream-100: #f3ecd8;
+
+	--shadow-cozy: 4px 4px 0 rgba(0, 0, 0, 0.75);
+	--shadow-cozy-lg: 6px 6px 0 rgba(0, 0, 0, 0.8);
+}
+
+html.pixel body {
+	font-family: "Lucida Console", "Courier New", Consolas, monospace;
+	letter-spacing: 0;
+	background-color: var(--color-paper);
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+	background-size: 16px 16px;
+}
+
+/* El grano de papel no encaja en una pantalla de 8 bits. */
+html.pixel body::before {
+	opacity: 0;
+}
+
+/* Líneas de barrido de CRT, muy sutiles. */
+html.pixel body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	pointer-events: none;
+	opacity: 0.1;
+	background: repeating-linear-gradient(
+		0deg,
+		rgba(0, 0, 0, 0.6) 0,
+		rgba(0, 0, 0, 0.6) 1px,
+		transparent 1px,
+		transparent 3px
+	);
+}
+
+html.pixel h1,
+html.pixel h2,
+html.pixel h3,
+html.pixel .font-serif {
+	font-family: "Lucida Console", "Courier New", Consolas, monospace;
+	font-variation-settings: normal;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* Bloques rectos, como sprites de 8 bits. */
+html.pixel *,
+html.pixel *::before,
+html.pixel *::after {
+	border-radius: 0 !important;
+}
+
+/* Bordes de 2 px en las superficies que ya tenían borde. */
+html.pixel .border,
+html.pixel .border-2,
+html.pixel .border-4 {
+	border-width: 2px;
+}
+html.pixel .border-t {
+	border-top-width: 2px;
+}
+html.pixel .border-b {
+	border-bottom-width: 2px;
+}
+html.pixel .border-y {
+	border-top-width: 2px;
+	border-bottom-width: 2px;
+}
+html.pixel .border-x {
+	border-left-width: 2px;
+	border-right-width: 2px;
+}
+html.pixel .border-l {
+	border-left-width: 2px;
+}
+html.pixel .border-r {
+	border-right-width: 2px;
+}
+
+/* Sombra dura desplazada, sin desenfoque. */
+html.pixel [class*="shadow-"] {
+	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.7);
+}
+
+html.pixel [class*="backdrop-blur"] {
+	backdrop-filter: none;
+}
+
+html.pixel .bg-ink\/20 {
+	background-color: rgba(0, 0, 0, 0.65);
+}
+
+html.pixel input,
+html.pixel select,
+html.pixel textarea {
+	box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+html.pixel select option {
+	background-color: var(--color-card);
+	color: var(--color-ink);
+}
+
+html.pixel button {
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+html.pixel button:active {
+	translate: 1px 1px;
+}
+
+html.pixel :focus-visible {
+	outline: 2px solid var(--color-honey-500);
+	outline-offset: 2px;
+}
+
+html.pixel ::selection {
+	background: var(--color-honey-500);
+	color: var(--color-paper-deep);
+}
+
+html.pixel .animate-float,
+html.pixel .animate-rise {
+	animation: none;
+}
+
+html.pixel .pixel-deco,
+html.pixel img {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+html.pixel ::-webkit-scrollbar-thumb {
+	background: var(--color-line-strong);
+	border: 2px solid var(--color-paper);
+	border-radius: 0;
+}
+
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	background-color: var(--color-paper);
+	color: var(--color-ink);
+	overflow-x: hidden;
+	font-optical-sizing: auto;
+	letter-spacing: -0.005em;
+}
+
+/* Fraunces se ve más cálida con el eje SOFT activado. */
+.font-serif {
+	font-variation-settings: "SOFT" 60, "WONK" 0;
+	letter-spacing: -0.015em;
+}
+
+/* Grano de papel muy sutil, sin imágenes externas. */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	opacity: 0.035;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body > * {
+	position: relative;
+	z-index: 1;
+}
+
+::selection {
+	background: var(--color-clay-200);
+	color: var(--color-ink);
+}
+
+/* Utilidades pixelart decorativa */
+.pixel-deco {
+	image-rendering: pixelated;
+	image-rendering: crisp-edges;
+}
+
+/* Animaciones suaves cozy */
+@keyframes float {
+	0% { transform: translateY(0); }
+	50% { transform: translateY(-6px); }
+	100% { transform: translateY(0); }
+}
+.animate-float {
+	animation: float 4s ease-in-out infinite;
+}
+
+@keyframes blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.4; }
+}
+.animate-blink {
+	animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes rise {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise {
+	animation: rise 0.35s ease-out both;
+}
+
+/* La textura pixelart se aplica solo a elementos decorativos. */
+.sprite {
+	image-rendering: pixelated;
+	background-repeat: no-repeat;
+}
+
+/* Barra de scroll cálida y discreta */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--color-line-strong);
+	border: 2px solid var(--color-paper);
+	border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-clay-300);
+}
+
+/* Oculta la barra horizontal de los carruseles de filtros. */
+.no-scrollbar {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+/* Los controles nativos heredan la paleta. */
+select,
+input,
+textarea {
+	color-scheme: inherit;
+}

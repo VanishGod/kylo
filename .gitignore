@@ -1,6 +1,13 @@
 # build output
 dist/
 
+# desktop build output
+release/
+build/tools/
+build/*.jks
+build/*.apk
+build/*.apk.idsig
+
 # generated types
 .astro/
 
@@ -12,6 +19,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+debug.log
 
 # environment variables
 .env
