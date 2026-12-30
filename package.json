@@ -7,8 +7,9 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "node scripts/dev.mjs",
     "build": "astro build",
+    "start": "node scripts/serve.mjs",
     "preview": "astro preview",
     "test": "vitest run",
     "validate": "node scripts/validate-data.mjs",

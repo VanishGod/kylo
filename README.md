@@ -45,7 +45,10 @@ To check the web production build:
 
 ```sh
 pnpm build
+pnpm start   # serves dist/ on 0.0.0.0:$PORT (Render and other Node hosts)
 ```
+
+On Render, `pnpm dev` detects the hosting environment and serves `dist/` automatically instead of starting the dev server.
 
 ## Desktop app (Tauri)
 

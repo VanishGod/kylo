@@ -38,7 +38,10 @@ Para comprobar la compilación web:
 
 ```sh
 pnpm build
+pnpm start   # sirve dist/ en 0.0.0.0:$PORT (Render y otros hostings Node)
 ```
+
+En Render, `pnpm dev` detecta el entorno de hosting y sirve `dist/` automáticamente en lugar de arrancar el servidor de desarrollo.
 
 ## Aplicación de escritorio (Tauri)
 
