@@ -167,207 +167,6 @@ html.dark ::selection {
 	color: var(--color-paper);
 }
 
-/*
- * Tema Pixel Art: una consola de 8 bits con fondo azul noche, bordes gruesos,
- * esquinas rectas, sombras duras y tipografía monoespaciada. Se activa con
- * `html.pixel` para no mezclarse con el modo oscuro cozy.
- */
-html.pixel {
-	color-scheme: dark;
-
-	--color-paper: #10101f;
-	--color-paper-deep: #080812;
-	--color-card: #1b1b33;
-	--color-card-soft: #232345;
-
-	--color-ink: #fff8e7;
-	--color-ink-soft: #c9c4e6;
-	--color-ink-muted: #918bb8;
-
-	--color-line: #4a4a7c;
-	--color-line-strong: #7070ab;
-
-	--color-clay-50: #2b1830;
-	--color-clay-100: #3d1f3b;
-	--color-clay-200: #592a4e;
-	--color-clay-300: #8a3a66;
-	--color-clay-400: #c94b79;
-	--color-clay-500: #d90429;
-	--color-clay-600: #ef233c;
-	--color-clay-700: #ff758f;
-
-	--color-sage-50: #10261d;
-	--color-sage-100: #163526;
-	--color-sage-200: #1d4a33;
-	--color-sage-300: #286947;
-	--color-sage-400: #35925c;
-	--color-sage-500: #00e436;
-	--color-sage-600: #5cff7a;
-	--color-sage-700: #adffbf;
-
-	--color-honey-100: #2e2610;
-	--color-honey-200: #473817;
-	--color-honey-300: #70551f;
-	--color-honey-500: #ffd93d;
-	--color-honey-600: #ffe97a;
-
-	--color-rose-100: #351421;
-	--color-rose-300: #74233f;
-	--color-rose-400: #ad2f57;
-	--color-rose-500: #ff3860;
-	--color-rose-600: #ff8298;
-
-	--color-sky-100: #10253a;
-	--color-sky-300: #1c4f7a;
-	--color-sky-500: #29adff;
-	--color-sky-600: #8ad8ff;
-
-	--color-cream-50: #fffdf5;
-	--color-cream-100: #f3ecd8;
-
-	--shadow-cozy: 4px 4px 0 rgba(0, 0, 0, 0.75);
-	--shadow-cozy-lg: 6px 6px 0 rgba(0, 0, 0, 0.8);
-}
-
-html.pixel body {
-	font-family: "Lucida Console", "Courier New", Consolas, monospace;
-	letter-spacing: 0;
-	background-color: var(--color-paper);
-	background-image:
-		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-	background-size: 16px 16px;
-}
-
-/* El grano de papel no encaja en una pantalla de 8 bits. */
-html.pixel body::before {
-	opacity: 0;
-}
-
-/* Líneas de barrido de CRT, muy sutiles. */
-html.pixel body::after {
-	content: "";
-	position: fixed;
-	inset: 0;
-	z-index: 9999;
-	pointer-events: none;
-	opacity: 0.1;
-	background: repeating-linear-gradient(
-		0deg,
-		rgba(0, 0, 0, 0.6) 0,
-		rgba(0, 0, 0, 0.6) 1px,
-		transparent 1px,
-		transparent 3px
-	);
-}
-
-html.pixel h1,
-html.pixel h2,
-html.pixel h3,
-html.pixel .font-serif {
-	font-family: "Lucida Console", "Courier New", Consolas, monospace;
-	font-variation-settings: normal;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.06em;
-	text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65);
-}
-
-/* Bloques rectos, como sprites de 8 bits. */
-html.pixel *,
-html.pixel *::before,
-html.pixel *::after {
-	border-radius: 0 !important;
-}
-
-/* Bordes de 2 px en las superficies que ya tenían borde. */
-html.pixel .border,
-html.pixel .border-2,
-html.pixel .border-4 {
-	border-width: 2px;
-}
-html.pixel .border-t {
-	border-top-width: 2px;
-}
-html.pixel .border-b {
-	border-bottom-width: 2px;
-}
-html.pixel .border-y {
-	border-top-width: 2px;
-	border-bottom-width: 2px;
-}
-html.pixel .border-x {
-	border-left-width: 2px;
-	border-right-width: 2px;
-}
-html.pixel .border-l {
-	border-left-width: 2px;
-}
-html.pixel .border-r {
-	border-right-width: 2px;
-}
-
-/* Sombra dura desplazada, sin desenfoque. */
-html.pixel [class*="shadow-"] {
-	box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.7);
-}
-
-html.pixel [class*="backdrop-blur"] {
-	backdrop-filter: none;
-}
-
-html.pixel .bg-ink\/20 {
-	background-color: rgba(0, 0, 0, 0.65);
-}
-
-html.pixel input,
-html.pixel select,
-html.pixel textarea {
-	box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.35);
-}
-
-html.pixel select option {
-	background-color: var(--color-card);
-	color: var(--color-ink);
-}
-
-html.pixel button {
-	font-weight: 700;
-	letter-spacing: 0.02em;
-}
-
-html.pixel button:active {
-	translate: 1px 1px;
-}
-
-html.pixel :focus-visible {
-	outline: 2px solid var(--color-honey-500);
-	outline-offset: 2px;
-}
-
-html.pixel ::selection {
-	background: var(--color-honey-500);
-	color: var(--color-paper-deep);
-}
-
-html.pixel .animate-float,
-html.pixel .animate-rise {
-	animation: none;
-}
-
-html.pixel .pixel-deco,
-html.pixel img {
-	image-rendering: pixelated;
-	image-rendering: crisp-edges;
-}
-
-html.pixel ::-webkit-scrollbar-thumb {
-	background: var(--color-line-strong);
-	border: 2px solid var(--color-paper);
-	border-radius: 0;
-}
-
-
 html,
 body {
 	height: 100%;
@@ -408,12 +207,6 @@ body > * {
 	color: var(--color-ink);
 }
 
-/* Utilidades pixelart decorativa */
-.pixel-deco {
-	image-rendering: pixelated;
-	image-rendering: crisp-edges;
-}
-
 /* Animaciones suaves cozy */
 @keyframes float {
 	0% { transform: translateY(0); }
@@ -424,26 +217,12 @@ body > * {
 	animation: float 4s ease-in-out infinite;
 }
 
-@keyframes blink {
-	0%, 100% { opacity: 1; }
-	50% { opacity: 0.4; }
-}
-.animate-blink {
-	animation: blink 2s ease-in-out infinite;
-}
-
 @keyframes rise {
 	from { opacity: 0; transform: translateY(8px); }
 	to { opacity: 1; transform: translateY(0); }
 }
 .animate-rise {
 	animation: rise 0.35s ease-out both;
-}
-
-/* La textura pixelart se aplica solo a elementos decorativos. */
-.sprite {
-	image-rendering: pixelated;
-	background-repeat: no-repeat;
 }
 
 /* Barra de scroll cálida y discreta */

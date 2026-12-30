@@ -1,0 +1,507 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { BTN_PRIMARY, BTN_SECONDARY } from '../lib/ui'
+
+const icons = {
+  monitor: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`,
+  phone: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>`,
+  globe: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>`,
+  layers: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>`,
+  bell: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>`,
+  shield: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  book: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 5.5v16M8 7h8M8 11h6"/></svg>`,
+  paw: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="17" cy="8" r="1.8"/><path d="M12 11c-3 0-6 2.5-6 5.5 0 2 1.5 3.5 3.5 3.5 1 0 1.7-.5 2.5-.5s1.5.5 2.5.5c2 0 3.5-1.5 3.5-3.5 0-3-3-5.5-6-5.5Z"/></svg>`,
+  leaf: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 7-14 14-14 0 9-5 14-14 14Z"/><path d="M5 19c3-4 6-7 10-9"/></svg>`,
+  pulse: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>`,
+  eye: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+  play: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg>`,
+  clock: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  search: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>`,
+  languages: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 3 7 6 8M10 5c0 3-3 6-6 7"/><path d="m13 20 4-10 4 10M14.5 17h5"/></svg>`,
+  archive: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>`,
+}
+
+const stats = [
+  { value: '11', label: 'especies' },
+  { value: '1 843', label: 'alimentos' },
+  { value: '555', label: 'afecciones' },
+  { value: '587', label: 'fichas de conducta' },
+  { value: '143', label: 'actividades' },
+  { value: '20', label: 'idiomas' },
+]
+
+const advantages = [
+  {
+    icon: icons.layers,
+    tone: 'border-clay-200 bg-clay-100 text-clay-700',
+    title: 'Todo el cuidado, conectado',
+    text: 'Perfil, alimentación, salud, conducta, juego y recordatorios giran alrededor de la misma mascota activa. Sin saltar entre notas, hojas de cálculo y apps distintas.',
+  },
+  {
+    icon: icons.bell,
+    tone: 'border-honey-300 bg-honey-100 text-honey-600',
+    title: 'Avisos que llegan a tiempo',
+    text: 'En Android las notificaciones se programan con AlarmManager aunque cierres la app. En escritorio, Kylo queda en la bandeja del sistema y un planificador nativo dispara los recordatorios.',
+  },
+  {
+    icon: icons.shield,
+    tone: 'border-sage-200 bg-sage-100 text-sage-700',
+    title: 'Tuyo, privado y sin conexión',
+    text: 'No hay cuentas ni servidores: todo se guarda en tu dispositivo. Exporta o importa tu copia en JSON, descarga tus comidas en CSV y recupera la copia automática anterior.',
+  },
+  {
+    icon: icons.book,
+    tone: 'border-sky-300/70 bg-sky-100 text-sky-600',
+    title: 'Información útil, no ruido',
+    text: 'Catálogos con alertas de toxicidad, urgencias, fuentes y pasos concretos, explicados con claridad para decidir con calma.',
+  },
+]
+
+const features = [
+  {
+    icon: icons.paw,
+    tone: 'border-clay-200 bg-clay-100 text-clay-700',
+    title: 'Perfiles completos',
+    text: 'Perro, gato, tortuga, hámster, hurón, ave, pez, conejo, caballo, vaca y gallina. Edad calculada, peso con gráfica, condición corporal (BCS 1-9), alergias, medicación, microchip y contactos del veterinario.',
+  },
+  {
+    icon: icons.leaf,
+    tone: 'border-sage-200 bg-sage-100 text-sage-700',
+    title: 'Alimentación con criterio',
+    text: '1 843 alimentos con valores nutricionales y alertas por especie. Ración diaria estimada (RER × DER), alimentos personalizados, raciones habituales, historial y desglose de cada comida.',
+  },
+  {
+    icon: icons.pulse,
+    tone: 'border-rose-300/70 bg-rose-100 text-rose-600',
+    title: 'Salud a mano',
+    text: '555 enfermedades y afecciones con búsqueda, filtros por especie, urgencia y categoría, modo orientador por síntomas, episodios por mascota e informe listo para el veterinario.',
+  },
+  {
+    icon: icons.eye,
+    tone: 'border-sky-300/70 bg-sky-100 text-sky-600',
+    title: 'Conducta que se entiende',
+    text: '587 fichas de etología con contexto, señales observables, significado, respuesta recomendada, urgencias, fuentes y enlaces a actividades de la especie.',
+  },
+  {
+    icon: icons.play,
+    tone: 'border-honey-300 bg-honey-100 text-honey-600',
+    title: 'Juego y enriquecimiento',
+    text: '143 actividades con materiales, pasos, beneficios y avisos de seguridad. Registra lo que ya has probado y descubre nuevas ideas para cada especie.',
+  },
+  {
+    icon: icons.clock,
+    tone: 'border-clay-200 bg-clay-100 text-clay-700',
+    title: 'Recordatorios que no se olvidan',
+    text: 'Vacunas, desparasitación, medicación, revisiones y comidas. Avisos de vencido y de hoy, acceso desde Inicio y notificaciones del sistema con la app cerrada.',
+  },
+]
+
+const extras = [
+  {
+    icon: icons.search,
+    title: 'Búsqueda global',
+    text: 'Encuentra a la vez en alimentos, salud, conducta y entretenimiento y abre la sección ya filtrada.',
+  },
+  {
+    icon: icons.languages,
+    title: '20 idiomas',
+    text: 'La interfaz se adapta a tu idioma y Ajustes muestra la cobertura real de cada traducción.',
+  },
+  {
+    icon: icons.archive,
+    title: 'Copias y temas',
+    text: 'Exportación e importación en JSON, comidas en CSV, copia automática y temas claro, oscuro o del sistema.',
+  },
+]
+
+const stack = [
+  {
+    tag: 'Web',
+    name: 'Astro 7',
+    text: 'Sitio estático rápido y ligero que también empaqueta la interfaz de la app.',
+    tone: 'border-clay-200 bg-clay-100 text-clay-700',
+  },
+  {
+    tag: 'Interfaz',
+    name: 'React 19',
+    text: 'Componentes reactivos, vistas diferidas y estado local sin dependencias pesadas.',
+    tone: 'border-sky-300/70 bg-sky-100 text-sky-600',
+  },
+  {
+    tag: 'Estilos',
+    name: 'Tailwind CSS 4',
+    text: 'Sistema de diseño cálido con tokens de color, tipografía y modo oscuro.',
+    tone: 'border-sage-200 bg-sage-100 text-sage-700',
+  },
+  {
+    tag: 'Nativo',
+    name: 'Tauri 2',
+    text: 'Empaqueta la misma interfaz como app de escritorio para Windows y como APK para Android.',
+    tone: 'border-honey-300 bg-honey-100 text-honey-600',
+  },
+  {
+    tag: 'Núcleo',
+    name: 'Rust',
+    text: 'Bandeja del sistema, planificador de recordatorios y comandos nativos para escritorio.',
+    tone: 'border-clay-200 bg-clay-100 text-clay-700',
+  },
+  {
+    tag: 'Avisos',
+    name: 'tauri-plugin-notification',
+    text: 'Notificaciones del sistema: AlarmManager en Android y avisos nativos en escritorio.',
+    tone: 'border-rose-300/70 bg-rose-100 text-rose-600',
+  },
+]
+---
+
+<Layout
+	lang='es'
+	title='Kylo — Cuidar de tus mascotas, más fácil'
+	description='Kylo reúne perfiles, alimentación, salud, conducta, juego y recordatorios en una app para Windows, Android y web. Sin conexión y con tus datos en tu dispositivo.'
+>
+	<style is:global>
+		html {
+			scroll-behavior: smooth;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html {
+				scroll-behavior: auto;
+			}
+		}
+	</style>
+
+	<header class='sticky top-0 z-30 border-b border-line/70 bg-paper/90 backdrop-blur-md'>
+		<div class='mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8'>
+			<a href='/' class='flex items-center gap-2.5 no-underline'>
+				<img
+					src='/favicon.svg'
+					alt=''
+					width='40'
+					height='40'
+					class='h-10 w-10 rounded-[12px] border border-line shadow-cozy'
+				/>
+				<span class='font-serif text-xl font-semibold tracking-tight text-ink'>Kylo</span>
+			</a>
+			<nav class='hidden items-center gap-1 md:flex' aria-label='Secciones de la landing'>
+				<a href='#ventajas' class='rounded-full px-3 py-2 text-sm font-medium text-ink-soft no-underline transition-colors hover:bg-card-soft hover:text-ink'>Ventajas</a>
+				<a href='#funciones' class='rounded-full px-3 py-2 text-sm font-medium text-ink-soft no-underline transition-colors hover:bg-card-soft hover:text-ink'>Qué ofrece</a>
+				<a href='#tecnologia' class='rounded-full px-3 py-2 text-sm font-medium text-ink-soft no-underline transition-colors hover:bg-card-soft hover:text-ink'>Tecnología</a>
+				<a href='#descargar' class='rounded-full px-3 py-2 text-sm font-medium text-ink-soft no-underline transition-colors hover:bg-card-soft hover:text-ink'>Descargar</a>
+			</nav>
+			<a href='/' class='inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-line-strong bg-card px-4 text-sm font-semibold text-ink no-underline transition-colors hover:border-clay-300 hover:text-clay-700'>
+				Abrir app
+			</a>
+		</div>
+	</header>
+
+	<main>
+		<section class='mx-auto grid max-w-6xl items-center gap-14 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:pb-24 lg:pt-20'>
+			<div class='space-y-6'>
+				<p class='inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-semibold text-ink-soft shadow-cozy'>
+					<span class='text-clay-500'><Fragment set:html={icons.paw} /></span>
+					Cuidado de mascotas · Escritorio, Android y web
+				</p>
+				<h1 class='font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]'>
+					Todo lo que tus mascotas necesitan,{' '}
+					<span class='text-clay-600'>en un solo lugar.</span>
+				</h1>
+				<p class='max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg'>
+					Kylo reúne perfiles, alimentación, salud, conducta, juego y recordatorios en una app cálida, sin conexión y pensada para el día a día. Para perros, gatos, conejos, aves, peces, caballos y hasta gallinas.
+				</p>
+
+				<div class='flex flex-col gap-3 sm:flex-row sm:flex-wrap'>
+					<button type='button' class={`${BTN_PRIMARY} min-h-12 px-6 text-sm`}>
+						<Fragment set:html={icons.monitor} />
+						Descargar para PC
+					</button>
+					<button type='button' class={`${BTN_PRIMARY} min-h-12 border-sage-500 bg-sage-500 px-6 text-sm shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
+						<Fragment set:html={icons.phone} />
+						Descargar para Android
+					</button>
+					<a href='/' class={`${BTN_SECONDARY} min-h-12 px-6 text-sm no-underline`}>
+						<Fragment set:html={icons.globe} />
+						Usar en la web
+					</a>
+				</div>
+				<p class='text-xs leading-relaxed text-ink-muted'>
+					Descargas para PC y Android muy pronto. La versión web ya está disponible desde el botón «Usar en la web».
+				</p>
+
+				<ul class='flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-ink-soft'>
+					<li class='flex items-center gap-1.5'>
+						<span class='h-1.5 w-1.5 rounded-full bg-sage-500'></span>
+						Funciona sin conexión
+					</li>
+					<li class='flex items-center gap-1.5'>
+						<span class='h-1.5 w-1.5 rounded-full bg-clay-500'></span>
+						Tus datos se quedan en tu dispositivo
+					</li>
+					<li class='flex items-center gap-1.5'>
+						<span class='h-1.5 w-1.5 rounded-full bg-honey-500'></span>
+						11 especies
+					</li>
+				</ul>
+			</div>
+
+			<div class='relative mx-auto w-full max-w-[430px]' aria-hidden='true'>
+				<div class='absolute -inset-4 -z-10 rotate-3 rounded-[38px] border border-line/80 bg-paper-deep sm:-inset-6'></div>
+				<div class='rounded-[28px] border border-line bg-card p-3 shadow-cozy-lg'>
+					<div class='flex items-center justify-between px-2 pb-2.5'>
+						<div class='flex gap-1.5'>
+							<span class='h-2.5 w-2.5 rounded-full bg-clay-300'></span>
+							<span class='h-2.5 w-2.5 rounded-full bg-honey-300'></span>
+							<span class='h-2.5 w-2.5 rounded-full bg-sage-300'></span>
+						</div>
+						<span class='rounded-full border border-line bg-paper px-2.5 py-1 text-[10px] font-semibold text-ink-muted'>Kylo · Inicio</span>
+					</div>
+
+					<div class='space-y-3 rounded-[20px] border border-line bg-paper/70 p-4'>
+						<div class='flex items-center justify-between gap-3'>
+							<div>
+								<p class='text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted'>Buenos días</p>
+								<p class='font-serif text-xl font-semibold text-ink'>Luna y Michi</p>
+							</div>
+							<img src='/favicon.svg' alt='' width='56' height='56' class='h-14 w-14 rounded-[16px] border border-line shadow-cozy' />
+						</div>
+
+						<div class='grid grid-cols-3 gap-2'>
+							<div class='rounded-[12px] border border-line bg-card p-2.5'>
+								<p class='text-[10px] text-ink-muted'>Mascotas</p>
+								<p class='font-serif text-xl font-semibold text-sky-600'>2</p>
+							</div>
+							<div class='rounded-[12px] border border-line bg-card p-2.5'>
+								<p class='text-[10px] text-ink-muted'>Nutrición</p>
+								<p class='font-serif text-xl font-semibold text-clay-600'>92%</p>
+							</div>
+							<div class='rounded-[12px] border border-line bg-card p-2.5'>
+								<p class='text-[10px] text-ink-muted'>Comidas</p>
+								<p class='font-serif text-xl font-semibold text-honey-600'>5</p>
+							</div>
+						</div>
+
+						<div class='flex items-start gap-3 rounded-[14px] border border-honey-300/70 bg-honey-100 p-3'>
+							<span class='rounded-[10px] border border-honey-300 bg-card p-1.5 text-honey-600'><Fragment set:html={icons.bell} /></span>
+							<div class='min-w-0 flex-1'>
+								<div class='flex items-center justify-between gap-2'>
+									<p class='truncate text-xs font-bold text-ink'>Vacuna antirrábica</p>
+									<span class='shrink-0 rounded-full border border-honey-300 bg-card px-2 py-0.5 text-[9px] font-semibold text-honey-600'>Programado</span>
+								</div>
+								<p class='mt-0.5 text-[11px] text-ink-soft'>Luna · mañana, 09:00</p>
+							</div>
+						</div>
+
+						<div class='flex flex-wrap gap-1.5'>
+							<span class='rounded-full border border-clay-200 bg-clay-100 px-2.5 py-1 text-[10px] font-semibold text-clay-700'>Comida</span>
+							<span class='rounded-full border border-sage-200 bg-sage-100 px-2.5 py-1 text-[10px] font-semibold text-sage-700'>Salud</span>
+							<span class='rounded-full border border-sky-300/70 bg-sky-100 px-2.5 py-1 text-[10px] font-semibold text-sky-600'>Conducta</span>
+							<span class='rounded-full border border-honey-300 bg-honey-100 px-2.5 py-1 text-[10px] font-semibold text-honey-600'>Juego</span>
+						</div>
+					</div>
+				</div>
+
+				<div class='absolute -right-2 top-16 hidden w-48 rotate-2 rounded-[16px] border border-line bg-card p-3 shadow-cozy-lg sm:block lg:-right-7'>
+					<div class='flex items-center gap-2'>
+						<span class='rounded-[9px] border border-sage-200 bg-sage-100 p-1.5 text-sage-700'><Fragment set:html={icons.bell} /></span>
+						<div>
+							<p class='text-[11px] font-bold text-ink'>Aviso con la app cerrada</p>
+							<p class='text-[10px] text-ink-muted'>Android y escritorio</p>
+						</div>
+					</div>
+				</div>
+
+				<div class='absolute -bottom-5 -left-2 hidden w-44 -rotate-2 rounded-[16px] border border-line bg-card p-3 shadow-cozy-lg sm:block lg:-left-7'>
+					<div class='flex items-center gap-2'>
+						<span class='rounded-[9px] border border-clay-200 bg-clay-100 p-1.5 text-clay-700'><Fragment set:html={icons.leaf} /></span>
+						<div>
+							<p class='text-[11px] font-bold text-ink'>1 843 alimentos</p>
+							<p class='text-[10px] text-ink-muted'>Con alertas de toxicidad</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class='border-y border-line/80 bg-card-soft/70' aria-label='Kylo en cifras'>
+			<div class='mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-6 px-5 py-8 sm:grid-cols-3 sm:px-8 lg:grid-cols-6'>
+				{stats.map(stat => (
+					<div class='text-center'>
+						<p class='font-serif text-2xl font-semibold text-ink sm:text-3xl'>{stat.value}</p>
+						<p class='mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-ink-muted'>{stat.label}</p>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section id='ventajas' class='mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20'>
+			<div class='max-w-2xl space-y-3'>
+				<p class='text-[11px] font-bold uppercase tracking-[0.14em] text-clay-600'>Por qué usar Kylo</p>
+				<h2 class='font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl'>
+					Menos dudas, más calma en el cuidado diario.
+				</h2>
+				<p class='text-base leading-relaxed text-ink-soft'>
+					Cuidar bien a una mascota son muchas pequeñas decisiones. Kylo las ordena para que tengas a mano lo importante cuando de verdad lo necesitas.
+				</p>
+			</div>
+
+			<div class='mt-10 grid gap-4 sm:grid-cols-2'>
+				{advantages.map(item => (
+					<article class='rounded-[20px] border border-line bg-card p-5 shadow-cozy sm:p-6'>
+						<span class={`inline-flex rounded-[12px] border p-2.5 ${item.tone}`}>
+							<Fragment set:html={item.icon} />
+						</span>
+						<h3 class='mt-4 font-serif text-xl font-semibold text-ink'>{item.title}</h3>
+						<p class='mt-2 text-sm leading-relaxed text-ink-soft'>{item.text}</p>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section id='funciones' class='scroll-mt-20 border-y border-line/80 bg-card-soft/50'>
+			<div class='mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20'>
+				<div class='max-w-2xl space-y-3'>
+					<p class='text-[11px] font-bold uppercase tracking-[0.14em] text-sage-600'>Qué ofrece</p>
+					<h2 class='font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl'>
+						Todo el cuidado de tus mascotas, bien organizado.
+					</h2>
+					<p class='text-base leading-relaxed text-ink-soft'>
+						Desde la ración diaria hasta una ficha de conducta o una revisión pendiente: cada sección está pensada para consultarse en segundos, también desde el móvil.
+					</p>
+				</div>
+
+				<div class='mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+					{features.map(item => (
+						<article class='rounded-[20px] border border-line bg-card p-5 shadow-cozy'>
+							<div class='flex items-center gap-3'>
+								<span class={`inline-flex rounded-[11px] border p-2 ${item.tone}`}>
+									<Fragment set:html={item.icon} />
+								</span>
+								<h3 class='font-serif text-lg font-semibold text-ink'>{item.title}</h3>
+							</div>
+							<p class='mt-3 text-sm leading-relaxed text-ink-soft'>{item.text}</p>
+						</article>
+					))}
+				</div>
+
+				<div class='mt-4 grid gap-4 rounded-[20px] border border-line bg-card p-5 shadow-cozy sm:grid-cols-3 sm:p-6'>
+					{extras.map(item => (
+						<div class='flex gap-3'>
+							<span class='mt-0.5 text-clay-600'><Fragment set:html={item.icon} /></span>
+							<div>
+								<h3 class='text-sm font-bold text-ink'>{item.title}</h3>
+								<p class='mt-1 text-sm leading-relaxed text-ink-soft'>{item.text}</p>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section id='tecnologia' class='mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20'>
+			<div class='max-w-2xl space-y-3'>
+				<p class='text-[11px] font-bold uppercase tracking-[0.14em] text-honey-600'>En qué está hecha</p>
+				<h2 class='font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl'>
+					Tecnología web moderna con un núcleo nativo.
+				</h2>
+				<p class='text-base leading-relaxed text-ink-soft'>
+					La misma interfaz de Kylo funciona en el navegador y se empaqueta con Tauri para ofrecer apps nativas en Windows y Android. Sin servidores ni cuentas: tu información vive en tu dispositivo.
+				</p>
+			</div>
+
+			<div class='mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+				{stack.map(item => (
+					<article class='rounded-[20px] border border-line bg-card p-5 shadow-cozy'>
+						<div class='flex items-center justify-between gap-3'>
+							<h3 class='font-serif text-lg font-semibold text-ink'>{item.name}</h3>
+							<span class={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] ${item.tone}`}>{item.tag}</span>
+						</div>
+						<p class='mt-2 text-sm leading-relaxed text-ink-soft'>{item.text}</p>
+					</article>
+				))}
+			</div>
+
+			<div class='mt-6 flex flex-wrap items-center gap-2 rounded-[18px] border border-line bg-paper-deep/70 px-4 py-3 text-xs font-medium text-ink-soft'>
+				<span class='rounded-full border border-line bg-card px-2.5 py-1 text-ink'>Windows · NSIS</span>
+				<span class='rounded-full border border-line bg-card px-2.5 py-1 text-ink'>Android 7+ · APK universal</span>
+				<span class='rounded-full border border-line bg-card px-2.5 py-1 text-ink'>Web · navegador</span>
+				<span class='text-ink-muted'>Mismo código, tres formas de usarlo.</span>
+			</div>
+		</section>
+
+		<section id='descargar' class='scroll-mt-20 border-t border-line/80 bg-card-soft/60'>
+			<div class='mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20'>
+				<div class='max-w-2xl space-y-3'>
+					<p class='text-[11px] font-bold uppercase tracking-[0.14em] text-clay-600'>Descargar Kylo</p>
+					<h2 class='font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl'>
+						Elige cómo quieres usar Kylo.
+					</h2>
+					<p class='text-base leading-relaxed text-ink-soft'>
+						En tu ordenador, en el móvil o directamente en el navegador. Tus datos se guardan en el dispositivo que uses.
+					</p>
+				</div>
+
+				<div class='mt-10 grid gap-4 lg:grid-cols-3'>
+					<article class='flex flex-col rounded-[22px] border border-line bg-card p-5 shadow-cozy sm:p-6'>
+						<span class='inline-flex w-fit rounded-[12px] border border-clay-200 bg-clay-100 p-2.5 text-clay-700'>
+							<Fragment set:html={icons.monitor} />
+						</span>
+						<h3 class='mt-4 font-serif text-2xl font-semibold text-ink'>PC · Windows</h3>
+						<p class='mt-2 flex-1 text-sm leading-relaxed text-ink-soft'>
+							Instalador NSIS para Windows 10 u 11. Incluye bandeja del sistema y recordatorios programados.
+						</p>
+						<button type='button' class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap text-sm`}>
+							<Fragment set:html={icons.monitor} />
+							Descargar para PC
+						</button>
+						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>Disponible muy pronto</p>
+					</article>
+
+					<article class='flex flex-col rounded-[22px] border border-line bg-card p-5 shadow-cozy sm:p-6'>
+						<span class='inline-flex w-fit rounded-[12px] border border-sage-200 bg-sage-100 p-2.5 text-sage-700'>
+							<Fragment set:html={icons.phone} />
+						</span>
+						<h3 class='mt-4 font-serif text-2xl font-semibold text-ink'>Android</h3>
+						<p class='mt-2 flex-1 text-sm leading-relaxed text-ink-soft'>
+							APK universal para Android 7.0 o superior. Notificaciones programadas aunque la app esté cerrada.
+						</p>
+						<button type='button' class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap border-sage-500 bg-sage-500 text-sm shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
+							<Fragment set:html={icons.phone} />
+							Descargar para Android
+						</button>
+						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>Disponible muy pronto</p>
+					</article>
+
+					<article class='flex flex-col rounded-[22px] border border-line bg-card p-5 shadow-cozy sm:p-6'>
+						<span class='inline-flex w-fit rounded-[12px] border border-sky-300/70 bg-sky-100 p-2.5 text-sky-600'>
+							<Fragment set:html={icons.globe} />
+						</span>
+						<h3 class='mt-4 font-serif text-2xl font-semibold text-ink'>Web</h3>
+						<p class='mt-2 flex-1 text-sm leading-relaxed text-ink-soft'>
+							Sin instalar nada: abre Kylo en el navegador y úsalo mientras la pestaña esté abierta.
+						</p>
+						<a href='/' class={`${BTN_SECONDARY} mt-5 w-full whitespace-nowrap text-sm no-underline`}>
+							<Fragment set:html={icons.globe} />
+							Usar en la web
+						</a>
+						<p class='mt-2 text-center text-[11px] font-medium text-sage-600'>Disponible ahora</p>
+					</article>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class='border-t border-line/80 bg-paper'>
+		<div class='mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-8 text-sm text-ink-soft sm:flex-row sm:items-center sm:px-8'>
+			<div class='flex items-center gap-3'>
+				<img src='/favicon.svg' alt='' width='36' height='36' class='h-9 w-9 rounded-[10px] border border-line' />
+				<div>
+					<p class='font-serif text-base font-semibold text-ink'>Kylo</p>
+					<p class='text-xs text-ink-muted'>El hogar de tus mascotas.</p>
+				</div>
+			</div>
+			<p class='text-xs leading-relaxed text-ink-muted sm:text-right'>
+				Hecho con Astro, React, Tailwind CSS y Tauri.<br />
+				Sin cuentas ni servidores: tus datos se quedan en tu dispositivo.
+			</p>
+		</div>
+	</footer>
+</Layout>

@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ComponentType, SVGProps } from 'react'
 import type { TranslationKey } from '../../lib/i18n'
 import { usePreferences } from './Preferences'
-import HealthJson from '../../mocks/health.json'
-import BehaviorsJson from '../../mocks/behaviors.json'
-import EntertainmentJson from '../../mocks/entertainment.json'
+import catalogCounts from 'virtual:kylo-catalogs'
 import {
   IconHome,
   IconPaw,
@@ -15,6 +13,7 @@ import {
   IconCare,
   IconMap,
   IconClose,
+  IconClock,
 } from './icons'
 
 export type NavView =
@@ -25,11 +24,14 @@ export type NavView =
   | 'health'
   | 'behaviors'
   | 'entertainment'
+  | 'reminders'
+  | 'search'
   | 'settings'
 
 type NavProps = {
   view: NavView
   onViewChange: (view: NavView) => void
+  dueReminders?: number
 }
 
 type NavItem = {
@@ -45,6 +47,7 @@ const DESKTOP_NAV_ITEMS: NavItem[] = [
   { id: 'health', labelKey: 'nav.health', Icon: IconHealth },
   { id: 'behaviors', labelKey: 'nav.behaviors', Icon: IconMap },
   { id: 'entertainment', labelKey: 'nav.entertainment', Icon: IconGame },
+  { id: 'reminders', labelKey: 'nav.reminders', Icon: IconClock },
   { id: 'settings', labelKey: 'nav.settings', Icon: IconSettings },
 ]
 
@@ -78,10 +81,16 @@ const CARE_ITEMS = [
     descriptionKey: 'home.entertainmentDesc' as TranslationKey,
     Icon: IconGame,
   },
+  {
+    id: 'reminders' as const,
+    labelKey: 'nav.reminders' as TranslationKey,
+    descriptionKey: 'reminders.subtitle' as TranslationKey,
+    Icon: IconClock,
+  },
 ]
 
 const navItemClass = (active: boolean) =>
-  `flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 py-1.5 text-[10px] font-medium transition-all touch-manipulation md:flex-none md:flex-row md:gap-1.5 md:px-3 md:py-2.5 md:text-xs ${
+  `relative flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[10px] px-1 py-1.5 text-[10px] font-medium transition-all touch-manipulation md:flex-none md:flex-row md:gap-1.5 md:px-2.5 md:py-2.5 md:text-xs ${
     active
       ? 'border border-clay-300 bg-clay-100 text-clay-700'
       : 'border border-transparent text-ink-soft hover:bg-card-soft hover:text-ink'
@@ -90,10 +99,10 @@ const navItemClass = (active: boolean) =>
 /**
  * Mobile-first: en pantallas pequeñas el nav es una barra fija en la parte
  * inferior con Inicio, Mascotas, Cuidados y Ajustes. "Cuidados" despliega
- * Comida, Salud, Conducta y Entretenimiento. En md+ se muestra la píldora
- * superior completa con todas las secciones.
+ * Comida, Salud, Conducta, Entretenimiento y Recordatorios. En md+ se muestra
+ * la píldora superior completa con todas las secciones.
  */
-export const Nav = ({ view, onViewChange }: NavProps) => {
+export const Nav = ({ view, onViewChange, dueReminders = 0 }: NavProps) => {
   const { t } = usePreferences()
   const [careOpen, setCareOpen] = useState(false)
 
@@ -162,12 +171,14 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
                   const active = view === item.id
                   const count =
                     item.id === 'health'
-                      ? HealthJson.length
+                      ? catalogCounts.counts.health
                       : item.id === 'behaviors'
-                        ? BehaviorsJson.length
+                        ? catalogCounts.counts.behaviors
                         : item.id === 'entertainment'
-                          ? EntertainmentJson.length
-                          : 0
+                          ? catalogCounts.counts.entertainment
+                          : item.id === 'reminders'
+                            ? dueReminders
+                            : 0
                   return (
                     <button
                       key={item.id}
@@ -175,6 +186,10 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
                       role='menuitem'
                       onClick={() => navigate(item.id)}
                       className={`flex flex-col items-center gap-1 rounded-[12px] border px-2 py-3 text-center transition-all touch-manipulation ${
+                        item.id === 'reminders'
+                          ? 'col-span-2 w-[calc(50%-0.1875rem)] justify-self-center'
+                          : ''
+                      } ${
                         active
                           ? 'border-clay-300 bg-clay-100 text-clay-700'
                           : 'border-line bg-card-soft/60 text-ink-soft hover:border-clay-300 hover:bg-card-soft'
@@ -185,7 +200,9 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
                         {t(item.labelKey)}
                       </span>
                       <span className='hidden text-[9px] leading-tight text-ink-muted min-[360px]:block'>
-                        {t(item.descriptionKey, { count })}
+                        {item.id === 'reminders' && count > 0
+                          ? `${count} ${t('home.dueReminder').toLowerCase()}`
+                          : t(item.descriptionKey, { count })}
                       </span>
                     </button>
                   )
@@ -195,7 +212,7 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
           </div>
         )}
 
-        {/* Barra móvil: 4 accesos con Cuidados agrupando las 3 secciones */}
+        {/* Barra móvil: 4 accesos con Cuidados agrupando las secciones */}
         <div className='flex justify-around gap-0.5 md:hidden'>
           {MOBILE_NAV_ITEMS.map(item => {
             const active = isActive(item.id)
@@ -229,6 +246,11 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
               className={`h-5 w-5 ${careActive ? 'text-clay-600' : 'text-ink-muted'}`}
             />
             <span>{t('nav.care')}</span>
+            {dueReminders > 0 && (
+              <span className='absolute right-1.5 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white'>
+                {dueReminders}
+              </span>
+            )}
           </button>
 
           <button
@@ -246,7 +268,7 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
         </div>
 
         {/* Nav de escritorio: todas las secciones en una píldora */}
-        <div className='hidden md:flex md:items-center md:gap-1 md:rounded-[12px] md:border md:border-line md:bg-card md:px-1 md:py-1 md:shadow-[0_6px_20px_rgba(90,64,45,0.08)]'>
+        <div className='hidden md:flex md:items-center md:gap-0.5 md:rounded-[12px] md:border md:border-line md:bg-card md:px-1 md:py-1 md:shadow-[0_6px_20px_rgba(90,64,45,0.08)]'>
           {DESKTOP_NAV_ITEMS.map(item => {
             const active = isActive(item.id)
             return (
@@ -254,7 +276,7 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
                 key={item.id}
                 type='button'
                 onClick={() => navigate(item.id)}
-                className={navItemClass(active)}
+                className={`${navItemClass(active)} relative`}
                 aria-pressed={active}
                 aria-current={active ? 'page' : undefined}
               >
@@ -262,6 +284,11 @@ export const Nav = ({ view, onViewChange }: NavProps) => {
                   className={`h-5 w-5 ${active ? 'text-clay-600' : 'text-ink-muted'}`}
                 />
                 <span>{t(item.labelKey)}</span>
+                {item.id === 'reminders' && dueReminders > 0 && (
+                  <span className='absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white'>
+                    {dueReminders}
+                  </span>
+                )}
               </button>
             )
           })}

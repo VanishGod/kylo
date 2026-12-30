@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import BehaviorsJson from '../../mocks/behaviors.json'
 import SourcesJson from '../../mocks/sources.json'
 import { SPECIES_OPTIONS as ALL_SPECIES } from '../../lib/species'
+import { normalizeSpecies, type Pet } from '../../lib/storage'
+import { useStoredState } from '../../lib/useStoredState'
 import { usePreferences } from './Preferences'
 import {
   PAGE,
@@ -58,6 +60,14 @@ type Source = {
   note?: string
 }
 
+type BehaviorsProps = {
+  activePet?: Pet | null
+  initialQuery?: string
+  initialSpecies?: string
+  onBack: () => void
+  onOpenEntertainment?: (species?: string) => void
+}
+
 const BEHAVIORS = BehaviorsJson as Behavior[]
 const SOURCES = SourcesJson as Source[]
 const SOURCE_BY_ID = new Map(SOURCES.map(source => [source.id, source]))
@@ -84,19 +94,19 @@ const CATEGORY_INFO: Record<string, { description: string }> = {
   'Reproducción': { description: 'Celo, nido y cría' },
 }
 
-const URGENCY_STYLE: Record<Urgency, { label: string; badge: string; Icon: typeof IconInfo }> = {
+const URGENCY_STYLE: Record<Urgency, { labelKey: 'behaviors.urgencyNormal' | 'behaviors.urgencyConsult' | 'behaviors.urgencyUrgent'; badge: string; Icon: typeof IconInfo }> = {
   normal: {
-    label: 'Día a día',
+    labelKey: 'behaviors.urgencyNormal',
     badge: 'border-sage-300 bg-sage-50 text-sage-700',
     Icon: IconCheck,
   },
   consulta: {
-    label: 'Consultar',
+    labelKey: 'behaviors.urgencyConsult',
     badge: 'border-honey-300 bg-honey-100 text-honey-600',
     Icon: IconInfo,
   },
   urgente: {
-    label: 'Urgente',
+    labelKey: 'behaviors.urgencyUrgent',
     badge: 'border-rose-300 bg-rose-100 text-rose-600',
     Icon: IconWarning,
   },
@@ -111,17 +121,39 @@ const SPECIES_ORDER = new Map(SPECIES.map((species, index) => [species, index]))
 // 24 fichas por tanda: suficiente para explorar sin llenar la pantalla de golpe.
 const VISIBLE_PER_PAGE = 24
 
-type BehaviorsProps = {
-  onBack: () => void
+function displaySpecies(species?: string): (typeof SPECIES)[number] {
+  if (!species) return 'Todas'
+  const key = normalizeSpecies(species)
+  return SPECIES.find(option => option !== 'Todas' && normalizeSpecies(option) === key) ?? 'Todas'
 }
 
-export const Behaviors = ({ onBack }: BehaviorsProps) => {
+export const Behaviors = ({
+  activePet,
+  initialQuery,
+  initialSpecies,
+  onBack,
+  onOpenEntertainment,
+}: BehaviorsProps) => {
   const { t } = usePreferences()
-  const [query, setQuery] = useState('')
-  const [species, setSpecies] = useState<(typeof SPECIES)[number]>('Todas')
+  const [query, setQuery] = useStoredState('behaviors-query', initialQuery ?? '')
+  const [species, setSpecies] = useState<(typeof SPECIES)[number]>(() =>
+    initialSpecies ? displaySpecies(initialSpecies) : displaySpecies(activePet?.species)
+  )
   const [category, setCategory] = useState('Todas')
   const [visibleCount, setVisibleCount] = useState(VISIBLE_PER_PAGE)
   const [openId, setOpenId] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (initialQuery !== undefined) setQuery(initialQuery)
+  }, [initialQuery, setQuery])
+
+  useEffect(() => {
+    if (initialSpecies) setSpecies(displaySpecies(initialSpecies))
+  }, [initialSpecies])
+
+  useEffect(() => {
+    setVisibleCount(VISIBLE_PER_PAGE)
+  }, [query, species, category])
 
   const speciesCounts = useMemo(() => {
     const counts = new Map<string, number>()
@@ -174,6 +206,8 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
   const visible = results.slice(0, visibleCount)
   const remaining = Math.max(0, results.length - visible.length)
   const hasFilters = query.trim() !== '' || species !== 'Todas' || category !== 'Todas'
+  const filteringForActive =
+    activePet && species !== 'Todas' && normalizeSpecies(activePet.species) === normalizeSpecies(species)
 
   const resetFilters = () => {
     setQuery('')
@@ -216,19 +250,18 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
             <div className='min-w-0'>
               <p className={SECTION_TITLE}>{t('behaviors.map')}</p>
               <h2 className='mt-1 font-serif text-xl font-semibold leading-tight text-ink sm:text-2xl'>
-                Lo que tu animal intenta decirte
+                {t('behaviors.heroTitle')}
               </h2>
               <p className='mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft'>
-                {t('behaviors.lead', { count: BEHAVIORS.length })}{' '}
-                Cada ficha explica qué significa la conducta, qué hacer y cuándo conviene consultar.
+                {t('behaviors.lead', { count: BEHAVIORS.length })}
               </p>
             </div>
           </div>
 
           <div className='mt-4 grid grid-cols-3 gap-2'>
-            <Stat value={BEHAVIORS.length} label='fichas' />
-            <Stat value={SPECIES.length - 1} label='especies' />
-            <Stat value={CATEGORIES.length} label='contextos' />
+            <Stat value={BEHAVIORS.length} label={t('behaviors.cardsStat')} />
+            <Stat value={SPECIES.length - 1} label={t('behaviors.speciesStat')} />
+            <Stat value={CATEGORIES.length} label={t('behaviors.contextsStat')} />
           </div>
         </div>
 
@@ -242,14 +275,23 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
                 setVisibleCount(VISIBLE_PER_PAGE)
                 setOpenId(null)
               }}
-              placeholder='Buscar una conducta, especie o señal…'
+              placeholder={t('behaviors.searchPlaceholder')}
               className={`${INPUT} pl-9`}
-              aria-label='Buscar en el mapa de conducta'
+              aria-label={t('behaviors.searchPlaceholder')}
             />
           </div>
 
+          {filteringForActive && activePet && (
+            <p className='text-xs font-medium text-clay-600'>
+              {t('behaviors.filteringFor', {
+                name: activePet.name,
+                species: displaySpecies(activePet.species),
+              })}
+            </p>
+          )}
+
           <div>
-            <p className={`${SECTION_TITLE} mb-2`}>Especie</p>
+            <p className={`${SECTION_TITLE} mb-2`}>{t('behaviors.speciesLabel')}</p>
             <div className={SCROLL_X}>
               {SPECIES.map(item => {
                 const active = species === item
@@ -328,8 +370,10 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
           <div className='flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-3'>
             <p className='text-xs text-ink-soft'>
               <span className='font-semibold text-ink'>{results.length}</span>{' '}
-              {results.length === 1 ? 'ficha' : 'fichas'}
-              {species !== 'Todas' && <span> de {species}</span>}
+              <span>
+                {t('behaviors.resultCount', { count: results.length }).replace(String(results.length), '').trim()}
+              </span>
+              {species !== 'Todas' && <span> · {species}</span>}
               {category !== 'Todas' && <span> · {category}</span>}
             </p>
             {hasFilters && (
@@ -379,7 +423,7 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
                       </h3>
                       <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${urgency.badge}`}>
                         <urgency.Icon className='h-3 w-3' />
-                        {urgency.label}
+                        {t(urgency.labelKey)}
                       </span>
                     </div>
                     <div className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink-muted'>
@@ -401,10 +445,10 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
                 {open && (
                   <div id={`behavior-${behavior.id}`} className='animate-rise border-t border-line/70 px-3.5 pb-4 sm:px-4'>
                     <div className='grid gap-3 pt-3 sm:grid-cols-2'>
-                      <Block title='Cuándo aparece' Icon={IconInfo}>
+                      <Block title={t('behaviors.whenAppears')} Icon={IconInfo}>
                         <p>{behavior.context}</p>
                       </Block>
-                      <Block title='Señales observables' Icon={IconBrain}>
+                      <Block title={t('behaviors.signals')} Icon={IconBrain}>
                         <ul className='space-y-1'>
                           {behavior.signals.map(signal => (
                             <li key={signal} className='flex gap-1.5'>
@@ -414,10 +458,10 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
                           ))}
                         </ul>
                       </Block>
-                      <Block title='Qué significa' Icon={IconBrain}>
+                      <Block title={t('behaviors.meaning')} Icon={IconBrain}>
                         <p>{behavior.meaning}</p>
                       </Block>
-                      <Block title='Qué hacer' Icon={IconCheck}>
+                      <Block title={t('behaviors.whatToDo')} Icon={IconCheck}>
                         <p>{behavior.response}</p>
                       </Block>
                     </div>
@@ -426,9 +470,21 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
                       <div className='mt-3 rounded-[12px] border border-honey-300 bg-honey-100/70 p-3'>
                         <p className='flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-honey-600'>
                           <IconWarning className='h-3.5 w-3.5' />
-                          Evita
+                          {t('behaviors.avoid')}
                         </p>
                         <p className='mt-1 text-xs leading-relaxed text-ink-soft'>{behavior.avoid}</p>
+                      </div>
+                    )}
+
+                    {onOpenEntertainment && (
+                      <div className='mt-3'>
+                        <button
+                          type='button'
+                          onClick={() => onOpenEntertainment(behavior.species)}
+                          className={`${BTN_SECONDARY} min-h-9 px-3 text-xs`}
+                        >
+                          {t('behaviors.relatedActivities')}
+                        </button>
                       </div>
                     )}
 
@@ -444,7 +500,7 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
                           rel='noreferrer'
                           className='underline decoration-line-strong underline-offset-2 transition-colors hover:text-clay-600'
                         >
-                          Fuente: {source.publisher}
+                          {t('behaviors.source', { publisher: source.publisher })}
                         </a>
                       )}
                     </div>
@@ -457,7 +513,7 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
           {remaining > 0 && (
             <div className='space-y-1.5 pt-1'>
               <p className='text-center text-[11px] text-ink-muted'>
-                Mostrando {visible.length} de {results.length} fichas
+                {t('behaviors.showing', { shown: visible.length, total: results.length })}
               </p>
               <button
                 type='button'
@@ -472,22 +528,10 @@ export const Behaviors = ({ onBack }: BehaviorsProps) => {
       )}
 
       <section className={`${CARD_SOFT} p-4 text-xs leading-relaxed text-ink-soft sm:p-5`}>
-        <h2 className={`${SECTION_TITLE} mb-2`}>Cómo leer esta guía</h2>
-        <p>
-          La conducta depende de la especie, la edad, el entorno y la historia de cada animal. Una
-          misma señal puede significar cosas distintas: observa siempre el conjunto y el contexto.
-          Las fichas marcadas como <b>Consultar</b> o <b>Urgente</b> no son un diagnóstico.
-        </p>
-        <p className='mt-2'>
-          Esta sección no sustituye una consulta veterinaria ni la evaluación de un etólogo. Si hay
-          dolor, cambios bruscos, agresividad nueva o riesgo de lesión, busca ayuda profesional.
-        </p>
-        <p className='mt-3 text-[10px] text-ink-muted'>
-          Fuentes principales: WSAVA, Merck Veterinary Manual, VCA, Cornell Feline Health Center,
-          Ohio State Indoor Pet Initiative, AAV, Exotic Animal Formulary, Mader's Reptile Medicine,
-          FishBase, House Rabbit Society, AAEP, University of Minnesota Extension y guías de
-          etología clínica. Cada ficha enlaza su referencia.
-        </p>
+        <h2 className={`${SECTION_TITLE} mb-2`}>{t('behaviors.guideTitle')}</h2>
+        <p>{t('behaviors.guide1')}</p>
+        <p className='mt-2'>{t('behaviors.guide2')}</p>
+        <p className='mt-3 text-[10px] text-ink-muted'>{t('behaviors.guide3')}</p>
       </section>
     </div>
   )

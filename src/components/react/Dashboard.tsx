@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { statColor, statBgClass } from '../../lib/storage'
+import { statColor, statBgClass, petAgeYears } from '../../lib/storage'
 import type { Pet, FoodLog } from '../../lib/storage'
 import { averageNutrition } from '../../lib/nutrition'
 import { SPECIES_OPTIONS } from '../../lib/species'
@@ -219,7 +219,7 @@ const PetCard = ({ pet, foods, onClick }: PetCardProps) => {
           </span>
         </div>
         <h3 className='mb-1 truncate font-serif text-lg font-semibold text-ink'>{pet.name}</h3>
-        <p className='mb-3 text-xs text-ink-soft'>{formatAgeLocalized(pet.age, locale)}</p>
+        <p className='mb-3 text-xs text-ink-soft'>{formatAgeLocalized(petAgeYears(pet), locale)}</p>
 
         <div className='space-y-1.5 text-xs'>
           <StatRow label={t('pets.health')} value={pet.stats.health} />
@@ -238,12 +238,12 @@ const PetCard = ({ pet, foods, onClick }: PetCardProps) => {
 
 type StatRowProps = { label: string; value: number }
 const StatRow = ({ label, value }: StatRowProps) => (
-  <div className='flex items-center justify-between'>
-    <span className='text-ink-soft'>{label}</span>
-    <span className={`font-mono font-semibold ${statColor(value)}`}>
+  <div className='grid grid-cols-[4.25rem_2rem_minmax(0,1fr)] items-center gap-2'>
+    <span className='truncate text-ink-soft'>{label}</span>
+    <span className={`text-right font-mono font-semibold tabular-nums ${statColor(value)}`}>
       {value}
     </span>
-    <div className='w-16 h-1.5 bg-paper-deep rounded-full overflow-hidden'>
+    <div className='h-1.5 min-w-0 overflow-hidden rounded-full bg-paper-deep'>
       <div
         className={`h-full rounded-full ${statBgClass(value)}`}
         style={{ width: `${Math.min(100, value)}%` }}

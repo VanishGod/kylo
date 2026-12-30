@@ -1,8 +1,0 @@
-{
-  "appId": "com.kylo.app",
-  "appName": "Kylo",
-  "webDir": "dist",
-  "android": {
-    "backgroundColor": "#f7efe2"
-  }
-}

@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ComponentType, SVGProps } from 'react'
 import EntertainmentJson from '../../mocks/entertainment.json'
 import { SPECIES_OPTIONS as ALL_SPECIES } from '../../lib/species'
+import { newId, normalizeSpecies, type AppData, type Pet } from '../../lib/storage'
+import { useStoredState } from '../../lib/useStoredState'
 import { usePreferences } from './Preferences'
 import {
   IconGame,
@@ -17,10 +19,10 @@ import {
   IconCaretDown,
   IconSparkles,
   IconPaw,
+  IconCheck,
 } from './icons'
 import {
   PAGE,
-  PAGE_HEADER,
   PAGE_TITLE,
   CARD,
   INPUT,
@@ -30,6 +32,7 @@ import {
   SCROLL_X,
   EMPTY_STATE,
   SECTION_TITLE,
+  BTN_SECONDARY,
 } from '../../lib/ui'
 
 type Energy = 'baja' | 'media' | 'alta'
@@ -47,20 +50,29 @@ type Activity = {
   safety: string
 }
 
+type EntertainmentProps = {
+  data: AppData
+  update: (updater: (prev: AppData) => AppData) => void
+  activePet?: Pet | null
+  initialQuery?: string
+  initialSpecies?: string
+  onOpenBehaviors?: (species?: string) => void
+}
+
 const ACTIVITIES = EntertainmentJson as Activity[]
 
 const SPECIES_OPTIONS = ['Todas', ...ALL_SPECIES] as const
-const ENERGY_OPTIONS: { id: 'Todas' | Energy; label: string }[] = [
-  { id: 'Todas', label: 'Toda energía' },
-  { id: 'baja', label: 'Baja' },
-  { id: 'media', label: 'Media' },
-  { id: 'alta', label: 'Alta' },
+const ENERGY_OPTIONS: { id: 'Todas' | Energy; labelKey: 'entertainment.allEnergy' | 'entertainment.energyLow' | 'entertainment.energyMedium' | 'entertainment.energyHigh' }[] = [
+  { id: 'Todas', labelKey: 'entertainment.allEnergy' },
+  { id: 'baja', labelKey: 'entertainment.energyLow' },
+  { id: 'media', labelKey: 'entertainment.energyMedium' },
+  { id: 'alta', labelKey: 'entertainment.energyHigh' },
 ]
 
-const ENERGY_LABEL: Record<Energy, string> = {
-  baja: 'Baja',
-  media: 'Media',
-  alta: 'Alta',
+const ENERGY_KEYS: Record<Energy, 'entertainment.energyLow' | 'entertainment.energyMedium' | 'entertainment.energyHigh'> = {
+  baja: 'entertainment.energyLow',
+  media: 'entertainment.energyMedium',
+  alta: 'entertainment.energyHigh',
 }
 
 const ENERGY_STYLES: Record<Energy, string> = {
@@ -82,17 +94,48 @@ const CATEGORY_ICONS: Record<string, IconComponent> = {
   DIY: IconBrush,
 }
 
+const VISIBLE_PER_PAGE = 18
+
+function displaySpecies(species?: string): (typeof SPECIES_OPTIONS)[number] {
+  if (!species) return 'Todas'
+  const key = normalizeSpecies(species)
+  return SPECIES_OPTIONS.find(option => option !== 'Todas' && normalizeSpecies(option) === key) ?? 'Todas'
+}
+
 /**
  * Biblioteca de juegos y actividades agrupada por especie, categoría y nivel
  * de energía. Cada ficha explica materiales, pasos y precauciones.
  */
-export const Entertainment = () => {
+export const Entertainment = ({
+  data,
+  update,
+  activePet,
+  initialQuery,
+  initialSpecies,
+  onOpenBehaviors,
+}: EntertainmentProps) => {
   const { t } = usePreferences()
-  const [query, setQuery] = useState('')
-  const [species, setSpecies] = useState<(typeof SPECIES_OPTIONS)[number]>('Todas')
+  const [query, setQuery] = useStoredState('entertainment-query', initialQuery ?? '')
+  const [species, setSpecies] = useState<(typeof SPECIES_OPTIONS)[number]>(() =>
+    initialSpecies ? displaySpecies(initialSpecies) : displaySpecies(activePet?.species)
+  )
   const [category, setCategory] = useState('Todas')
   const [energy, setEnergy] = useState<'Todas' | Energy>('Todas')
   const [expandedId, setExpandedId] = useState<string | null>(null)
+  const [visibleCount, setVisibleCount] = useState(VISIBLE_PER_PAGE)
+  const [loggedMessage, setLoggedMessage] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (initialQuery !== undefined) setQuery(initialQuery)
+  }, [initialQuery, setQuery])
+
+  useEffect(() => {
+    if (initialSpecies) setSpecies(displaySpecies(initialSpecies))
+  }, [initialSpecies])
+
+  useEffect(() => {
+    setVisibleCount(VISIBLE_PER_PAGE)
+  }, [query, species, category, energy])
 
   const categories = useMemo(
     () => ['Todas', ...Array.from(new Set(ACTIVITIES.map(item => item.category))).sort()],
@@ -121,8 +164,12 @@ export const Entertainment = () => {
     })
   }, [query, species, category, energy])
 
+  const visible = results.slice(0, visibleCount)
+  const remaining = Math.max(0, results.length - visible.length)
   const hasFilters =
     query.trim() !== '' || species !== 'Todas' || category !== 'Todas' || energy !== 'Todas'
+  const filteringForActive =
+    activePet && species !== 'Todas' && normalizeSpecies(activePet.species) === normalizeSpecies(species)
 
   const clearFilters = () => {
     setQuery('')
@@ -141,6 +188,24 @@ export const Entertainment = () => {
         .getElementById(`activity-${pick.id}`)
         ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     })
+  }
+
+  const logActivity = (activity: Activity) => {
+    if (!activePet) return
+    update(prev => ({
+      ...prev,
+      activityLogs: [
+        ...prev.activityLogs,
+        {
+          id: newId(),
+          petId: activePet.id,
+          activityId: activity.id,
+          name: activity.name,
+          date: new Date().toISOString(),
+        },
+      ],
+    }))
+    setLoggedMessage(t('entertainment.logged', { name: activePet.name }))
   }
 
   return (
@@ -166,14 +231,23 @@ export const Entertainment = () => {
         <input
           value={query}
           onChange={event => setQuery(event.target.value)}
-          placeholder='Buscar juegos, materiales o beneficios (ej: olfato, túnel, relajación…)'
+          placeholder={t('entertainment.searchPlaceholder')}
           className={INPUT}
-          aria-label='Buscar actividades de entretenimiento'
+          aria-label={t('entertainment.searchPlaceholder')}
         />
+
+        {filteringForActive && activePet && (
+          <p className='text-xs font-medium text-clay-600'>
+            {t('entertainment.filteringFor', {
+              name: activePet.name,
+              species: displaySpecies(activePet.species),
+            })}
+          </p>
+        )}
 
         <div>
           <p className='mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted'>
-            Especie
+            {t('entertainment.species')}
           </p>
           <div className={SCROLL_X}>
             {SPECIES_OPTIONS.map(option => (
@@ -192,7 +266,7 @@ export const Entertainment = () => {
 
         <div>
           <p className='mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted'>
-            Tipo de actividad
+            {t('entertainment.activityType')}
           </p>
           <div className={SCROLL_X}>
             {categories.map(option => (
@@ -203,7 +277,7 @@ export const Entertainment = () => {
                 className={`${CHIP_BASE} ${category === option ? CHIP_ACTIVE : CHIP_IDLE}`}
                 aria-pressed={category === option}
               >
-                {option}
+                {option === 'Todas' ? t('common.all') : option}
               </button>
             ))}
           </div>
@@ -225,7 +299,7 @@ export const Entertainment = () => {
                 }`}
                 aria-pressed={energy === option.id}
               >
-                {option.id === 'Todas' ? t('entertainment.allEnergy') : option.label}
+                {t(option.labelKey)}
               </button>
             ))}
           </div>
@@ -240,10 +314,16 @@ export const Entertainment = () => {
         </div>
       </div>
 
+      {loggedMessage && (
+        <p className='rounded-[10px] border border-sage-300 bg-sage-50 px-3 py-2 text-xs font-medium text-sage-700'>
+          {loggedMessage}
+        </p>
+      )}
+
       <div className='flex flex-wrap items-center justify-between gap-2'>
         <p className='text-xs text-ink-muted'>
-          {results.length} actividad{results.length !== 1 ? 'es' : ''}
-          {hasFilters ? ' con los filtros actuales' : ' disponibles'}
+          {t('entertainment.resultCount', { count: results.length })}
+          {hasFilters ? t('entertainment.resultFiltered') : ''}
         </p>
         {hasFilters && (
           <button
@@ -258,9 +338,7 @@ export const Entertainment = () => {
 
       {results.length === 0 ? (
         <div className='text-center'>
-          <p className={EMPTY_STATE}>
-            {t('entertainment.noResults')}
-          </p>
+          <p className={EMPTY_STATE}>{t('entertainment.noResults')}</p>
           <button
             type='button'
             onClick={clearFilters}
@@ -271,7 +349,7 @@ export const Entertainment = () => {
         </div>
       ) : (
         <div className='space-y-3'>
-          {results.map(activity => {
+          {visible.map(activity => {
             const open = expandedId === activity.id
             const CategoryIcon = CATEGORY_ICONS[activity.category] ?? IconGame
             return (
@@ -279,9 +357,7 @@ export const Entertainment = () => {
                 key={activity.id}
                 id={`activity-${activity.id}`}
                 className={`${CARD} overflow-hidden scroll-mt-4 transition-all ${
-                  open
-                    ? 'border-clay-400/40 bg-card/70'
-                    : 'hover:border-line-strong'
+                  open ? 'border-clay-400/40 bg-card/70' : 'hover:border-line-strong'
                 }`}
               >
                 <button
@@ -302,7 +378,7 @@ export const Entertainment = () => {
                         className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${ENERGY_STYLES[activity.energy]}`}
                       >
                         <IconPaw className='h-3 w-3' />
-                        Energía {ENERGY_LABEL[activity.energy].toLowerCase()}
+                        {t('entertainment.energy', { level: t(ENERGY_KEYS[activity.energy]).toLowerCase() })}
                       </span>
                       <span className='inline-flex items-center gap-1 rounded-full border border-line bg-card-soft px-2 py-0.5 text-[10px] font-medium text-ink-soft'>
                         <IconClock />
@@ -331,7 +407,7 @@ export const Entertainment = () => {
                 {open && (
                   <div className='space-y-4 border-t border-line/50 px-3.5 pb-4 pt-3.5 md:px-4'>
                     <div>
-                      <h3 className={`${SECTION_TITLE} mb-1.5`}>Materiales</h3>
+                      <h3 className={`${SECTION_TITLE} mb-1.5`}>{t('entertainment.materials')}</h3>
                       <div className='flex flex-wrap gap-1.5'>
                         {activity.materials.map(material => (
                           <span
@@ -345,7 +421,7 @@ export const Entertainment = () => {
                     </div>
 
                     <div>
-                      <h3 className={`${SECTION_TITLE} mb-1.5`}>Cómo jugar</h3>
+                      <h3 className={`${SECTION_TITLE} mb-1.5`}>{t('entertainment.howToPlay')}</h3>
                       <ol className='space-y-1.5'>
                         {activity.steps.map((step, index) => (
                           <li key={step} className='flex gap-2 text-sm leading-relaxed text-ink-soft'>
@@ -359,7 +435,7 @@ export const Entertainment = () => {
                     </div>
 
                     <div>
-                      <h3 className={`${SECTION_TITLE} mb-1.5`}>Beneficios</h3>
+                      <h3 className={`${SECTION_TITLE} mb-1.5`}>{t('entertainment.benefits')}</h3>
                       <div className='flex flex-wrap gap-1.5'>
                         {activity.benefits.map(benefit => (
                           <span
@@ -375,15 +451,51 @@ export const Entertainment = () => {
                     <div className='flex items-start gap-2 rounded-[8px] border border-honey-300 bg-honey-100/70 p-2.5 text-xs leading-relaxed text-ink-soft'>
                       <IconShield className='mt-0.5 shrink-0 text-honey-600' />
                       <span>
-                        <strong className='font-semibold text-honey-600'>Seguridad: </strong>
+                        <strong className='font-semibold text-honey-600'>{t('entertainment.safety')}</strong>
                         {activity.safety}
                       </span>
+                    </div>
+
+                    <div className='flex flex-wrap gap-2'>
+                      {activePet && (
+                        <button
+                          type='button'
+                          onClick={() => logActivity(activity)}
+                          className={`${BTN_SECONDARY} min-h-9 px-3 text-xs`}
+                        >
+                          <IconCheck /> {t('entertainment.logDone')} · {activePet.name}
+                        </button>
+                      )}
+                      {onOpenBehaviors && (
+                        <button
+                          type='button'
+                          onClick={() => onOpenBehaviors(activity.species[0])}
+                          className={`${BTN_SECONDARY} min-h-9 px-3 text-xs`}
+                        >
+                          {t('entertainment.relatedBehaviors')}
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}
               </article>
             )
           })}
+
+          {remaining > 0 && (
+            <div className='space-y-1.5 pt-1'>
+              <p className='text-center text-[11px] text-ink-muted'>
+                {visible.length} / {results.length}
+              </p>
+              <button
+                type='button'
+                onClick={() => setVisibleCount(count => count + VISIBLE_PER_PAGE)}
+                className={`${BTN_SECONDARY} w-full`}
+              >
+                {t('entertainment.showMore', { count: remaining })}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -8,9 +8,12 @@ import {
   isUnsafeForSpecies,
   isCautionForSpecies,
   foodGrams,
+  petAgeYears,
+  type AppData,
   type Ingredient,
+  type IngredientSelection,
+  type FoodLog,
 } from '../../lib/storage'
-import type { Pet, FoodLog } from '../../lib/storage'
 import {
   evaluateFood,
   averageNutrition,
@@ -24,6 +27,7 @@ import {
   RECOMMENDED_MIN_SCORE,
 } from '../../lib/recommendation'
 import { formatAgeLocalized, speciesKey } from '../../lib/i18n'
+import { useStoredState } from '../../lib/useStoredState'
 import { usePreferences } from './Preferences'
 import { FoodBreakdown } from './FoodBreakdown'
 import FoodsJson from '../../mocks/foods.json'
@@ -35,6 +39,7 @@ import {
   IconInfo,
   IconWarning,
   IconPlus,
+  IconTrash,
 } from './icons'
 import {
   CARD,
@@ -55,41 +60,74 @@ import {
 } from '../../lib/ui'
 
 // Base de datos masiva de alimentos (valores nutricionales reales por 100 g)
-const FOOD_DATABASE = FoodsJson as Ingredient[]
+const BASE_FOODS = FoodsJson as Ingredient[]
 
 // La lista se revela por tandas para no saturar la pantalla, sobre todo en móvil.
 const FOODS_PER_PAGE = 10
 
 type FoodMenuProps = {
-  pets: Pet[]
-  foods: FoodLog[]
+  data: AppData
+  update: (updater: (prev: AppData) => AppData) => void
   initialPetId?: string | null
-  onSave: (nextFoods: FoodLog[], updatedPets: Pet[]) => void
+  initialQuery?: string
   onBack: () => void
 }
 
-export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenuProps) => {
+export const FoodMenu = ({
+  data,
+  update,
+  initialPetId,
+  initialQuery,
+  onBack,
+}: FoodMenuProps) => {
   const { t, locale } = usePreferences()
+  const pets = data.pets
+  const foods = data.foods
+  const customIngredients = data.customIngredients ?? []
+  const rations = data.rations ?? []
   const [selectedPetId, setSelectedPetId] = useState<string | null>(
-    initialPetId ?? pets[0]?.id ?? null
+    initialPetId ?? data.activePetId ?? pets[0]?.id ?? null
   )
   const [name, setName] = useState('')
   // Ingredientes seleccionados: mapa ingredientId -> gramos
   const [selections, setSelections] = useState<Record<string, number>>({})
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('Todas')
+  const [query, setQuery] = useState(initialQuery ?? '')
+  const [category, setCategory] = useStoredState('food-category', 'Todas')
   const [visibleCount, setVisibleCount] = useState(FOODS_PER_PAGE)
   const [message, setMessage] = useState<{ text: string; kind: 'ok' | 'warn' | 'error' } | null>(null)
+  const [showCustom, setShowCustom] = useState(false)
+  const [customName, setCustomName] = useState('')
+  const [customCategory, setCustomCategory] = useState('Personalizado')
+  const [customProtein, setCustomProtein] = useState('')
+  const [customFat, setCustomFat] = useState('')
+  const [customCarbs, setCustomCarbs] = useState('')
+  const [customFiber, setCustomFiber] = useState('')
+  const [customWater, setCustomWater] = useState('')
+  const [customCalories, setCustomCalories] = useState('')
+  const [customNote, setCustomNote] = useState('')
 
   useEffect(() => {
     if (initialPetId) setSelectedPetId(initialPetId)
   }, [initialPetId])
 
+  useEffect(() => {
+    if (initialQuery !== undefined) {
+      setQuery(initialQuery)
+      setVisibleCount(FOODS_PER_PAGE)
+    }
+  }, [initialQuery])
+
   const pet = selectedPetId ? pets.find(p => p.id === selectedPetId) : undefined
+  const petAge = pet ? petAgeYears(pet) : 0
+
+  const FOOD_DATABASE = useMemo(
+    () => [...BASE_FOODS, ...customIngredients],
+    [customIngredients]
+  )
 
   const categories = useMemo(
     () => ['Todas', ...Array.from(new Set(FOOD_DATABASE.map(i => i.category))).sort()],
-    []
+    [FOOD_DATABASE]
   )
 
   // Ranking global por especie: ordena todo el catálogo de más a menos
@@ -112,7 +150,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
     })
 
     return { byId, recommendedCount }
-  }, [pet?.species])
+  }, [pet?.species, FOOD_DATABASE])
 
   // Filtro por texto (nombre/categoría) y por categoría, siempre en el orden
   // de recomendación calculado para la especie seleccionada.
@@ -131,7 +169,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
       const rankB = ranking.byId.get(b.id)?.position ?? Number.MAX_SAFE_INTEGER
       return rankA - rankB
     })
-  }, [query, category, ranking])
+  }, [query, category, ranking, FOOD_DATABASE])
 
   const shownIngredients = useMemo(
     () => visibleIngredients.slice(0, visibleCount),
@@ -206,18 +244,18 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
       carbs: pct(carbGrams),
       fiber: pct(fiberGrams),
     }
-  }, [selections, pet])
+  }, [selections, pet, FOOD_DATABASE])
 
   // Requisitos concretos de la especie y etapa de vida de la mascota
   const requirements = useMemo(
-    () => (pet ? getSpeciesRequirements(pet.species, pet.age) : null),
-    [pet]
+    () => (pet ? getSpeciesRequirements(pet.species, petAge) : null),
+    [pet, petAge]
   )
 
   // Evaluación en vivo contra los requerimientos reales de la mascota
   const liveEval = useMemo(() => {
     if (!pet || totals.totalGrams <= 0) return null
-    return evaluateFood(pet.species, pet.age, {
+    return evaluateFood(pet.species, petAge, {
       totalGrams: totals.totalGrams,
       proteinGrams: totals.proteinGrams,
       fatGrams: totals.fatGrams,
@@ -227,7 +265,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
       calories: totals.calories,
       unsafe: totals.unsafe,
     })
-  }, [pet, totals])
+  }, [pet, petAge, totals])
 
   // Perfil en materia seca: es la base real de la puntuación
   const liveProfile = useMemo(() => {
@@ -259,7 +297,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
       return
     }
 
-    const { points, advice } = evaluateFood(pet.species, pet.age, {
+    const { points, advice } = evaluateFood(pet.species, petAge, {
       totalGrams: totals.totalGrams,
       proteinGrams: totals.proteinGrams,
       fatGrams: totals.fatGrams,
@@ -270,7 +308,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
       unsafe: totals.unsafe,
     })
 
-    const ingredientSelections: { ingredientId: string; amountGrams: number }[] = selectedIds.map(id => ({
+    const ingredientSelections: IngredientSelection[] = selectedIds.map(id => ({
       ingredientId: id,
       amountGrams: selections[id] ?? 0,
     }))
@@ -288,20 +326,103 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
       ingredients: ingredientSelections,
     }
 
-    const nextFoods = [...foods, food]
-
-    const updatedPets = pets.map(pp => {
-      if (pp.id !== pet.id) return pp
-      const nutr = averageNutrition(pp.id, nextFoods)
-      return { ...pp, stats: { ...pp.stats, nutrition: nutr } }
+    update(prev => {
+      const nextFoods = [...prev.foods, food]
+      return {
+        ...prev,
+        foods: nextFoods,
+        pets: prev.pets.map(pp => {
+          if (pp.id !== pet.id) return pp
+          const nutr = averageNutrition(pp.id, nextFoods)
+          return { ...pp, stats: { ...pp.stats, nutrition: nutr } }
+        }),
+      }
     })
-
-    onSave(nextFoods, updatedPets)
     setName('')
     setSelections({})
     setMessage({
       text: `${t('food.registered', { points })} ${advice[0]}`,
       kind: points >= 70 ? 'ok' : points >= 40 ? 'warn' : 'error',
+    })
+  }
+
+  const loadSelections = (items: IngredientSelection[], rationName: string) => {
+    const next: Record<string, number> = {}
+    for (const item of items) next[item.ingredientId] = item.amountGrams
+    setSelections(next)
+    setName(rationName)
+    setMessage(null)
+  }
+
+  const saveTemplate = () => {
+    if (!name.trim()) {
+      setMessage({ text: t('food.addNameError'), kind: 'error' })
+      return
+    }
+    const selected = Object.keys(selections)
+      .filter(id => (selections[id] ?? 0) > 0)
+      .map(id => ({ ingredientId: id, amountGrams: selections[id] ?? 0 }))
+    if (selected.length === 0) {
+      setMessage({ text: t('food.addIngredientError'), kind: 'error' })
+      return
+    }
+    const template = {
+      id: newId(),
+      petId: pet?.id,
+      name: name.trim(),
+      ingredients: selected,
+    }
+    update(prev => ({ ...prev, rations: [...(prev.rations ?? []), template] }))
+    setMessage({ text: t('food.templateSaved'), kind: 'ok' })
+  }
+
+  const deleteTemplate = (id: string) => {
+    update(prev => ({ ...prev, rations: (prev.rations ?? []).filter(item => item.id !== id) }))
+  }
+
+  const addCustomFood = () => {
+    if (!customName.trim()) return
+    const calories = Number(customCalories)
+    if (!Number.isFinite(calories) || calories <= 0) return
+    const custom: Ingredient = {
+      id: `custom-${newId()}`,
+      name: customName.trim(),
+      category: customCategory.trim() || 'Personalizado',
+      protein: Math.max(0, Number(customProtein) || 0),
+      fat: Math.max(0, Number(customFat) || 0),
+      carbs: Math.max(0, Number(customCarbs) || 0),
+      fiber: Math.max(0, Number(customFiber) || 0),
+      water: Math.max(0, Number(customWater) || 0),
+      calories,
+      note: customNote.trim() || undefined,
+      custom: true,
+    }
+    update(prev => ({
+      ...prev,
+      customIngredients: [...(prev.customIngredients ?? []), custom],
+    }))
+    setCustomName('')
+    setCustomProtein('')
+    setCustomFat('')
+    setCustomCarbs('')
+    setCustomFiber('')
+    setCustomWater('')
+    setCustomCalories('')
+    setCustomNote('')
+    setShowCustom(false)
+    setMessage({ text: t('food.customSaved'), kind: 'ok' })
+  }
+
+  const deleteCustomFood = (id: string) => {
+    update(prev => ({
+      ...prev,
+      customIngredients: (prev.customIngredients ?? []).filter(item => item.id !== id),
+    }))
+    setSelections(prev => {
+      if (!prev[id]) return prev
+      const next = { ...prev }
+      delete next[id]
+      return next
     })
   }
 
@@ -316,6 +437,11 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
   }
   const speciesTranslation = pet ? speciesKey(pet.species) : null
   const speciesLabel = speciesTranslation ? t(speciesTranslation) : pet?.species ?? ''
+  const petTemplates = rations.filter(item => !item.petId || item.petId === pet?.id)
+  const perMealTarget =
+    pet && (pet.feeding?.targetGrams ?? 0) > 0
+      ? Math.round((pet.feeding?.targetGrams ?? 0) / Math.max(1, pet.feeding?.mealsPerDay ?? 1))
+      : 0
 
   return (
     <div className={PAGE}>
@@ -356,7 +482,11 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
               <label className='block text-xs text-ink-soft mb-2'>{t('food.pet')}</label>
               <select
                 value={selectedPetId ?? ''}
-                onChange={e => setSelectedPetId(e.target.value || null)}
+                onChange={e => {
+                  const next = e.target.value || null
+                  setSelectedPetId(next)
+                  if (next) update(prev => ({ ...prev, activePetId: next }))
+                }}
                 className={INPUT}
               >
                 <option value=''>{t('food.selectPet')}</option>
@@ -369,6 +499,11 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                   )
                 })}
               </select>
+              {perMealTarget > 0 && (
+                <p className='mt-2 text-[11px] text-ink-muted'>
+                  {t('food.targetPerMeal', { grams: perMealTarget })}
+                </p>
+              )}
             </div>
           )}
 
@@ -383,6 +518,139 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                   placeholder={t('food.rationPlaceholder')}
                   className={INPUT}
                 />
+              </div>
+
+              {/* Raciones guardadas */}
+              <div className='rounded-[12px] border border-line/70 bg-card-soft/60 p-2.5'>
+                <div className='flex items-center justify-between gap-2'>
+                  <p className='text-[11px] font-semibold text-ink-soft'>
+                    {t('food.templates')} ({petTemplates.length})
+                  </p>
+                  <button
+                    type='button'
+                    onClick={saveTemplate}
+                    className='rounded-full border border-line bg-card px-2.5 py-1 text-[10px] font-semibold text-clay-600 transition-colors hover:border-clay-300'
+                  >
+                    {t('food.saveTemplate')}
+                  </button>
+                </div>
+                {petTemplates.length === 0 ? (
+                  <p className='mt-1.5 text-[11px] text-ink-muted'>{t('food.noTemplates')}</p>
+                ) : (
+                  <ul className='mt-2 space-y-1'>
+                    {petTemplates.map(template => (
+                      <li
+                        key={template.id}
+                        className='flex items-center justify-between gap-2 rounded-[8px] border border-line/50 bg-card px-2 py-1.5 text-[11px]'
+                      >
+                        <button
+                          type='button'
+                          onClick={() => loadSelections(template.ingredients, template.name)}
+                          className='min-w-0 flex-1 truncate text-left font-medium text-ink-soft hover:text-clay-700'
+                        >
+                          {template.name}
+                        </button>
+                        <span className='shrink-0 text-[10px] text-ink-muted'>
+                          {template.ingredients.length} ing.
+                        </span>
+                        <button
+                          type='button'
+                          onClick={() => deleteTemplate(template.id)}
+                          aria-label={t('common.delete')}
+                          className='shrink-0 rounded-full p-1 text-ink-muted hover:text-rose-500'
+                        >
+                          <IconTrash className='h-3 w-3' />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              {/* Alimentos personalizados */}
+              <div className='rounded-[12px] border border-line/70 bg-card-soft/60 p-2.5'>
+                <div className='flex items-center justify-between gap-2'>
+                  <p className='text-[11px] font-semibold text-ink-soft'>
+                    {t('food.customFoods')} ({customIngredients.length})
+                  </p>
+                  <button
+                    type='button'
+                    onClick={() => setShowCustom(open => !open)}
+                    aria-expanded={showCustom}
+                    className='rounded-full border border-line bg-card px-2.5 py-1 text-[10px] font-semibold text-clay-600 transition-colors hover:border-clay-300'
+                  >
+                    {showCustom ? t('common.close') : `+ ${t('food.addCustomFood')}`}
+                  </button>
+                </div>
+                {showCustom && (
+                  <div className='mt-2 space-y-2'>
+                    <p className='text-[10px] leading-snug text-ink-muted'>{t('food.customHint')}</p>
+                    <div className='grid grid-cols-2 gap-2'>
+                      <div className='col-span-2'>
+                        <label className={LABEL}>{t('food.customName')}</label>
+                        <input value={customName} onChange={e => setCustomName(e.target.value)} className={`${INPUT} min-h-9 text-sm`} />
+                      </div>
+                      <div>
+                        <label className={LABEL}>{t('food.customCategory')}</label>
+                        <input value={customCategory} onChange={e => setCustomCategory(e.target.value)} className={`${INPUT} min-h-9 text-sm`} />
+                      </div>
+                      <div>
+                        <label className={LABEL}>{t('food.customNote')}</label>
+                        <input value={customNote} onChange={e => setCustomNote(e.target.value)} className={`${INPUT} min-h-9 text-sm`} />
+                      </div>
+                    </div>
+                    <p className='text-[10px] font-semibold uppercase tracking-wide text-ink-muted'>
+                      {t('food.valuesPer100g')}
+                    </p>
+                    <div className='grid grid-cols-3 gap-2'>
+                      {[
+                        [t('food.protein'), customProtein, setCustomProtein],
+                        [t('food.fat'), customFat, setCustomFat],
+                        [t('food.carbs'), customCarbs, setCustomCarbs],
+                        [t('food.fiber'), customFiber, setCustomFiber],
+                        ['Agua', customWater, setCustomWater],
+                        [t('food.calories'), customCalories, setCustomCalories],
+                      ].map(([label, value, setter]) => (
+                        <label key={String(label)} className='block text-[10px] text-ink-soft'>
+                          {label}
+                          <input
+                            type='number'
+                            min={0}
+                            step='any'
+                            value={String(value)}
+                            onChange={e => (setter as (v: string) => void)(e.target.value)}
+                            className={`${INPUT} mt-0.5 min-h-9 px-2 text-sm`}
+                          />
+                        </label>
+                      ))}
+                    </div>
+                    <button
+                      type='button'
+                      onClick={addCustomFood}
+                      disabled={!customName.trim() || !(Number(customCalories) > 0)}
+                      className={`${BTN_PRIMARY} w-full min-h-9 text-xs disabled:cursor-not-allowed disabled:opacity-50`}
+                    >
+                      {t('food.addCustomFood')}
+                    </button>
+                  </div>
+                )}
+                {customIngredients.length > 0 && (
+                  <ul className='mt-2 space-y-1'>
+                    {customIngredients.map(item => (
+                      <li key={item.id} className='flex items-center justify-between gap-2 text-[11px] text-ink-soft'>
+                        <span className='min-w-0 truncate'>{item.name}</span>
+                        <button
+                          type='button'
+                          onClick={() => deleteCustomFood(item.id)}
+                          aria-label={t('food.customDelete')}
+                          className='shrink-0 rounded-full p-1 text-ink-muted hover:text-rose-500'
+                        >
+                          <IconTrash className='h-3 w-3' />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div className='space-y-3'>
@@ -428,7 +696,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                       }`}
                       aria-pressed={category === cat}
                     >
-                      {cat}
+                      {cat === 'Todas' ? t('food.allCategories') : cat}
                     </button>
                   ))}
                 </div>
@@ -470,7 +738,11 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                                     : 'border-line-strong bg-card text-ink-soft hover:border-clay-300'
                             }`}
                             aria-pressed={selected}
-                            aria-label={`${selected ? 'Quitar' : 'Añadir'} ${ing.name}`}
+                            aria-label={
+                              selected
+                                ? t('food.removeIngredient', { name: ing.name })
+                                : t('food.addIngredient', { name: ing.name })
+                            }
                           >
                             {selected ? <IconCheck /> : unsafe ? <IconWarning /> : caution ? <IconInfo /> : <IconPlus />}
                           </button>
@@ -491,10 +763,10 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                               <div className='mt-1 flex flex-wrap items-center gap-1.5'>
                                 <span className='inline-flex items-center gap-1 rounded-full border border-sage-300 bg-sage-100 px-2 py-0.5 text-[10px] font-bold text-sage-700'>
                                   <IconLeaf className='h-3 w-3' />
-                                  Recomendado
+                                  {t('food.recommended')}
                                 </span>
                                 <span className='text-[10px] text-sage-700'>
-                                  Puntuación {rankInfo?.score}/100
+                                  {rankInfo?.score}/100
                                 </span>
                               </div>
                             )}
@@ -502,7 +774,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                               <p className='mt-0.5 flex items-start gap-1 text-[10px] font-semibold text-rose-600'>
                                 <IconWarning className='mt-0.5 shrink-0' />
                                 <span>
-                                  Tóxico o peligroso para {pet?.species}
+                                  {t('food.toxicFor', { species: pet?.species ?? '' })}
                                   {ing.note ? ` — ${ing.note}` : ''}
                                 </span>
                               </p>
@@ -511,7 +783,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                               <p className='mt-0.5 flex items-start gap-1 text-[10px] font-semibold text-honey-600'>
                                 <IconInfo className='mt-0.5 shrink-0' />
                                 <span>
-                                  No recomendado para {pet?.species}
+                                  {t('food.cautionFor', { species: pet?.species ?? '' })}
                                   {ing.note ? ` — ${ing.note}` : ''}
                                 </span>
                               </p>
@@ -527,7 +799,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                                 onChange={e => handleAmountChange(ing.id, e.target.value)}
                                 placeholder='0'
                                 className='min-h-10 w-20 rounded-[6px] border border-line bg-card px-2 py-1.5 text-right text-base text-ink outline-none focus:ring-1 focus:ring-clay-400'
-                                aria-label={`Gramos de ${ing.name}`}
+                                aria-label={t('food.gramsOf', { name: ing.name })}
                               />
                               <span className='text-xs text-ink-soft'>g</span>
                             </div>
@@ -541,7 +813,10 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                 {remainingIngredients > 0 && (
                   <div className='space-y-1.5'>
                     <p className='text-center text-[11px] text-ink-muted'>
-                      Mostrando {shownIngredients.length} de {visibleIngredients.length} alimentos
+                      {t('food.showing', {
+                        shown: shownIngredients.length,
+                        total: visibleIngredients.length,
+                      })}
                     </p>
                     <button
                       type='button'
@@ -587,7 +862,7 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                     {pet && liveEval && (
                       <div className={`mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border p-2.5 ${scoreBadge(liveEval.points)}`}>
                         <span className='min-w-0 text-xs font-medium'>
-                          {pet.name} · {speciesLabel} · {formatAgeLocalized(pet.age, locale)}
+                          {pet.name} · {speciesLabel} · {formatAgeLocalized(petAge, locale)}
                         </span>
                         <span className='shrink-0 font-mono text-lg font-bold'>
                           {liveEval.points}
@@ -636,13 +911,13 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                 {t('food.requirements', {
                   name: pet.name,
                   species: speciesLabel,
-                  age: formatAgeLocalized(pet.age, locale),
+                  age: formatAgeLocalized(petAge, locale),
                 })}
               </h2>
               {requirements ? (
                 <>
                   <p className='text-[11px] text-clay-600 mb-2'>
-                    Etapa {requirements.stageLabel} · valores en materia seca
+                    {t('food.stage', { stage: requirements.stageLabel })}
                   </p>
                   <div className='grid grid-cols-2 gap-2 sm:grid-cols-4'>
                     <RequirementRow label={t('food.protein')} range={requirements.requirements.protein} />
@@ -652,15 +927,10 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                   </div>
                 </>
               ) : (
-                <p className='text-xs text-honey-600'>
-                  No hay requerimientos registrados para esta especie; la puntuación será neutra.
-                </p>
+                <p className='text-xs text-honey-600'>{t('food.noRequirements')}</p>
               )}
               <p className='mt-3 text-xs leading-relaxed text-ink-soft'>
-                La puntuación compara tu ración en materia seca con estos rangos. Un plato puede
-                parecer «aceptable» y no serlo: por ejemplo, el arroz no es una base adecuada para un
-                gato (carnívoro estricto). Los alimentos marcados en rojo son tóxicos o peligrosos;
-                los marcados en ámbar no se recomiendan para esa especie.
+                {t('food.requirementsNote')}
               </p>
             </section>
           )}
@@ -712,7 +982,16 @@ export const FoodMenu = ({ pets, foods, initialPetId, onSave, onBack }: FoodMenu
                         </p>
                       </div>
                     </div>
-                    <FoodBreakdown food={f} />
+                    <div className='mt-1.5 flex flex-wrap items-center gap-2'>
+                      <button
+                        type='button'
+                        onClick={() => loadSelections(f.ingredients ?? [], f.name)}
+                        className='rounded-full border border-line bg-card px-2.5 py-1 text-[10px] font-semibold text-clay-600 transition-colors hover:border-clay-300'
+                      >
+                        {t('food.repeatRation')}
+                      </button>
+                    </div>
+                    <FoodBreakdown food={f} customIngredients={customIngredients} />
                   </div>
                 ))}
               </div>

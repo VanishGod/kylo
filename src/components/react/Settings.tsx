@@ -1,14 +1,23 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import type { AppData } from '../../lib/storage'
 import type { LocaleSetting } from '../../lib/prefs'
-import { LOCALE_OPTIONS } from '../../lib/i18n'
+import { LOCALE_OPTIONS, localeCoverage } from '../../lib/i18n'
+import {
+  downloadFile,
+  exportDataJson,
+  exportFoodsCsv,
+  hasBackup,
+  parseImportedData,
+  restoreBackup,
+} from '../../lib/backup'
 import { usePreferences } from './Preferences'
 import {
   IconArrowLeft,
   IconDesktop,
-  IconGame,
   IconMoon,
   IconSettings,
   IconSun,
+  IconCheck,
 } from './icons'
 import {
   PAGE_NARROW,
@@ -22,22 +31,34 @@ import {
 } from '../../lib/ui'
 
 type SettingsProps = {
+  data: AppData
+  onReplaceData: (next: AppData) => void
   onBack: () => void
   onReset: () => void
   hasData: boolean
 }
 
-export const Settings = ({ onBack, onReset, hasData }: SettingsProps) => {
+export const Settings = ({
+  data,
+  onReplaceData,
+  onBack,
+  onReset,
+  hasData,
+}: SettingsProps) => {
   const {
     t,
     theme,
     setTheme,
+    locale,
     localeSetting,
     setLocale,
     systemLocale,
   } = usePreferences()
   const [confirmReset, setConfirmReset] = useState(false)
   const [resetDone, setResetDone] = useState(false)
+  const [dataMessage, setDataMessage] = useState<string | null>(null)
+  const [dataError, setDataError] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const systemLocaleLabel =
     LOCALE_OPTIONS.find(option => option.code === systemLocale)?.label ?? 'English'
@@ -46,8 +67,62 @@ export const Settings = ({ onBack, onReset, hasData }: SettingsProps) => {
     { id: 'system' as const, label: t('settings.system'), Icon: IconDesktop },
     { id: 'light' as const, label: t('settings.light'), Icon: IconSun },
     { id: 'dark' as const, label: t('settings.dark'), Icon: IconMoon },
-    { id: 'pixel' as const, label: t('settings.pixel'), Icon: IconGame },
   ]
+
+  const handleExportJson = () => {
+    const date = new Date().toISOString().slice(0, 10)
+    downloadFile(`kylo-copia-${date}.json`, exportDataJson(data), 'application/json')
+    setDataError(null)
+    setDataMessage(t('profile.exportDone'))
+  }
+
+  const handleExportCsv = () => {
+    const date = new Date().toISOString().slice(0, 10)
+    downloadFile(`kylo-comidas-${date}.csv`, exportFoodsCsv(data.foods, data.pets), 'text/csv')
+    setDataError(null)
+    setDataMessage(t('profile.exportDone'))
+  }
+
+  const handleImportFile = async (file: File) => {
+    try {
+      const raw = await file.text()
+      const imported = parseImportedData(raw)
+      const confirmed =
+        typeof window === 'undefined' || window.confirm(t('settings.importConfirm'))
+      if (!confirmed) return
+      onReplaceData(imported)
+      setDataError(null)
+      setDataMessage(t('settings.importDone'))
+    } catch (error) {
+      setDataMessage(null)
+      setDataError(
+        t('settings.importError', {
+          message: error instanceof Error ? error.message : String(error),
+        })
+      )
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    }
+  }
+
+  const handleRestoreBackup = () => {
+    if (!hasBackup()) {
+      setDataMessage(null)
+      setDataError(t('settings.restoreUnavailable'))
+      return
+    }
+    const restored = restoreBackup()
+    if (!restored) {
+      setDataMessage(null)
+      setDataError(t('settings.restoreUnavailable'))
+      return
+    }
+    onReplaceData(restored)
+    setDataError(null)
+    setDataMessage(t('settings.restoreDone'))
+  }
+
+  const coverage = localeCoverage(locale)
 
   return (
     <div className={PAGE_NARROW}>
@@ -71,7 +146,7 @@ export const Settings = ({ onBack, onReset, hasData }: SettingsProps) => {
           <h3 className={SECTION_TITLE}>{t('settings.appearance')}</h3>
         </div>
         <p className={`${LABEL} mb-0`}>{t('settings.theme')}</p>
-        <div className='grid grid-cols-2 gap-2 sm:grid-cols-4' role='group' aria-label={t('settings.theme')}>
+        <div className='grid grid-cols-1 gap-2 min-[360px]:grid-cols-3' role='group' aria-label={t('settings.theme')}>
           {themes.map(({ id, label, Icon }) => {
             const active = theme === id
             return (
@@ -122,12 +197,72 @@ export const Settings = ({ onBack, onReset, hasData }: SettingsProps) => {
           </select>
         </div>
         <p className='text-xs leading-relaxed text-ink-muted'>{t('settings.languageHint')}</p>
+        <p className='text-xs font-medium text-ink-soft'>
+          {t('settings.languageCoverage', { percent: coverage })}
+        </p>
       </section>
 
-      {/* Datos */}
+      {/* Datos y copia de seguridad */}
+      <section className={`${CARD} space-y-3 p-4 md:p-5`}>
+        <h3 className={SECTION_TITLE}>{t('settings.exportTitle')}</h3>
+        <p className='text-xs leading-relaxed text-ink-muted'>{t('settings.storageNote')}</p>
+        <p className='text-xs leading-relaxed text-ink-muted'>{t('settings.dataHint')}</p>
+        <div className='grid grid-cols-1 gap-2 sm:grid-cols-2'>
+          <button
+            type='button'
+            onClick={handleExportJson}
+            className={`${BTN_SECONDARY} text-xs`}
+          >
+            {t('settings.exportJson')}
+          </button>
+          <button
+            type='button'
+            onClick={handleExportCsv}
+            disabled={data.foods.length === 0}
+            className={`${BTN_SECONDARY} text-xs disabled:cursor-not-allowed disabled:opacity-50`}
+          >
+            {t('settings.exportCsv')}
+          </button>
+          <button
+            type='button'
+            onClick={() => fileInputRef.current?.click()}
+            className={`${BTN_SECONDARY} text-xs`}
+          >
+            {t('settings.import')}
+          </button>
+          <button
+            type='button'
+            onClick={handleRestoreBackup}
+            className={`${BTN_SECONDARY} text-xs`}
+          >
+            {t('settings.restoreBackup')}
+          </button>
+          <input
+            ref={fileInputRef}
+            type='file'
+            accept='application/json,.json'
+            className='hidden'
+            onChange={event => {
+              const file = event.target.files?.[0]
+              if (file) void handleImportFile(file)
+            }}
+          />
+        </div>
+        {dataMessage && (
+          <p className='flex items-center gap-1.5 text-xs font-medium text-sage-600'>
+            <IconCheck /> {dataMessage}
+          </p>
+        )}
+        {dataError && (
+          <p className='rounded-[10px] border border-rose-300 bg-rose-100 px-3 py-2 text-xs font-semibold text-rose-600'>
+            {dataError}
+          </p>
+        )}
+      </section>
+
+      {/* Datos: restablecer */}
       <section className={`${CARD} space-y-3 p-4 md:p-5`}>
         <h3 className={SECTION_TITLE}>{t('settings.data')}</h3>
-        <p className='text-xs leading-relaxed text-ink-muted'>{t('settings.storageNote')}</p>
         {confirmReset ? (
           <div className='rounded-[10px] border border-rose-400/30 bg-rose-500/5 p-3'>
             <p className='mb-3 text-sm text-rose-600'>{t('settings.resetConfirm')}</p>

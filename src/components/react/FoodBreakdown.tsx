@@ -1,21 +1,22 @@
 import { useState } from 'react'
 import { foodComponents } from '../../lib/foodDetails'
-import type { FoodLog } from '../../lib/storage'
+import type { FoodLog, Ingredient } from '../../lib/storage'
 import { IconCaretDown } from './icons'
 import { usePreferences } from './Preferences'
 
 type FoodBreakdownProps = {
   food: FoodLog
+  customIngredients?: Ingredient[]
 }
 
 /**
  * Desglose expandible de los ingredientes de una ración guardada. Se usa en
  * el historial de comida y en el perfil de la mascota.
  */
-export const FoodBreakdown = ({ food }: FoodBreakdownProps) => {
+export const FoodBreakdown = ({ food, customIngredients }: FoodBreakdownProps) => {
   const { t } = usePreferences()
   const [open, setOpen] = useState(false)
-  const components = foodComponents(food)
+  const components = foodComponents(food, customIngredients)
 
   if (components.length === 0) return null
 

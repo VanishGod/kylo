@@ -6,13 +6,16 @@ Kylo is a desktop and Android app for taking care of your pets: profiles, nutrit
 
 ## Features
 
-- **Pet profiles**: dog, cat, turtle, hamster, ferret, bird, fish, rabbit, horse, cow and chicken. You can add new pets from the Pets section without repeating the onboarding questionnaire. From a pet's edit view you can also delete it together with its associated foods.
-- **Food**: catalog of 1,843 foods with nutritional values, toxicity and species-specific caution alerts, portion evaluation and nutritional requirements alongside the form. Includes meat, organs, dairy, fish and seafood, cereals, legumes, vegetables, fruits, seeds, forage, compound feeds, homemade food and fish food. Long names are shown in full and the history can expand the ingredients of each portion with grams, protein, fat and calories. Foods are sorted from most to least recommended for the species, and the top 25 carry a green label.
-- **Health**: library of 555 diseases and conditions with search, filters by species, urgency and veterinary care. Includes fish-specific conditions, rabbits, horses, cows and chickens.
-- **Behavior**: 587 ethology cards with context, observable signs, meaning, recommended response, urgencies and sources. Covers all eleven species.
-- **Entertainment**: 143 enrichment and play activities with materials, steps, benefits and safety notes. Includes activities for fish and farm animals.
-- **Themes**: system, light, dark and Pixel Art. The Pixel Art theme applies an 8-bit console palette, hard borders, square corners and monospace typography.
-- **Local data**: everything is stored on the device and the app works offline.
+- **Pet profiles**: dog, cat, turtle, hamster, ferret, bird, fish, rabbit, horse, cow and chicken. You can add new pets from the Pets section without repeating the onboarding questionnaire. Each profile stores date of birth (age is computed automatically), weight chart and body condition score (BCS 1-9), activity level, neutered status, vet/emergency contacts, allergies, medication and microchip. Includes estimated daily ration (RER × DER), timeline, notes diary, health episodes, vet report and a shareable/copyable care sheet. From a pet's edit view you can also delete it together with its associated records.
+- **Food**: catalog of 1,843 foods with nutritional values, toxicity and species-specific caution alerts, portion evaluation and nutritional requirements alongside the form. Includes meat, organs, dairy, fish and seafood, cereals, legumes, vegetables, fruits, seeds, forage, compound feeds, homemade food and fish food. Supports custom foods from label values, saved usual portions, repeating history meals and per-meal target display. Long names are shown in full and the history can expand the ingredients of each portion with grams, protein, fat and calories. Foods are sorted from most to least recommended for the species, and the top 25 carry a green label.
+- **Health**: library of 555 diseases and conditions with search, filters by species, urgency, category and veterinary care, a symptom-guide mode, per-pet episodes and paginated lists with “Show more” (search always scans the whole catalog). Includes fish-specific conditions, rabbits, horses, cows and chickens.
+- **Behavior**: 587 ethology cards with context, observable signs, meaning, recommended response, urgencies, sources and links to species activities. Covers all eleven species.
+- **Entertainment**: 143 enrichment and play activities with materials, steps, benefits, safety notes, activity logging and paginated lists. Includes activities for fish and farm animals.
+- **Reminders**: vaccines, deworming, medication, checkups and meals with overdue/today badges and access from Home and the navigation bar. Uses the official `tauri-plugin-notification`: on Android notifications are scheduled with AlarmManager even with the app closed; on desktop, closing the window keeps Kylo in the system tray and a native Rust scheduler fires them; “Quit” in the tray menu ends the process. On the web it uses Web Notifications while the tab is open.
+- **Global search and active pet**: search foods, health, behavior and entertainment at once and open the section already filtered. The active pet pre-filters sections by species and personalizes daily Home suggestions.
+- **Local data and backups**: everything is stored on the device and the app works offline. Export/import JSON, export meals to CSV and restore the previous automatic backup.
+- **Themes**: system, light and dark. 
+- **Languages**: the UI supports 20 languages; Settings shows the real translation coverage of each one.
 
 ## Tech stack
 
@@ -36,7 +39,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server opens at `http://localhost:4321`.
+The dev server opens at `http://localhost:4321`. The app lives at `/` and the presentation landing page at `/landing`.
 
 To check the web production build:
 
@@ -59,6 +62,8 @@ Artifacts are placed in `src-tauri/target/release/`:
 - `kylo.exe`: desktop executable.
 - `bundle/nsis/Kylo_1.0.0_x64-setup.exe`: Windows installer (installs to `%LOCALAPPDATA%\Kylo`).
 
+The final desktop and Android installers are gathered in `release/` (`Kylo_1.0.0_x64-setup.exe` and `Kylo_1.0.0_universal.apk`).
+
 ## Android app (Tauri)
 
 Before building for the first time, set the Android environment variables (`JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`) and generate the Android project:
@@ -76,11 +81,13 @@ pnpm android:dev
 
 If you change the app identifier or package name, delete `src-tauri/gen/android` and run `pnpm android:init` again.
 
+The `tauri-plugin-notification` dependency is resolved from `src-tauri/vendor/tauri-plugin-notification` via `[patch.crates-io]`: its `build.rs` writes files inside its own package, which fails when Cargo's cache is read-only.
+
 The Android launcher icon uses the pixel-art cat from the favicon; its adaptive and legacy assets live in `src-tauri/icons/android` and are mirrored into `src-tauri/gen/android/app/src/main/res` when building. The main activity adds window-inset padding so the content clears the Android status bar and navigation bar in edge-to-edge mode.
 
 ## Data
 
-Kylo works offline and stores data locally in the WebView2 app storage (`%LOCALAPPDATA%\com.kylo.pets` on Windows). Updates do not erase this information.
+Kylo works offline and stores data locally in the WebView2 app storage (`%LOCALAPPDATA%\com.kylo.pets` on Windows). Updates do not erase this information. On desktop, closing the window (X) hides Kylo in the system tray so scheduled reminders are not lost; use “Quit” in the tray menu to end the process.
 
 To back up your data, close Kylo and copy the app's data folder.
 
@@ -89,14 +96,14 @@ To back up your data, close Kylo and copy the app's data folder.
 ```text
 src-tauri/            Rust and Tauri configuration (desktop and Android)
 scripts/              Validation, catalog expansion and icon scripts
+src/pages/            Web routes: app (`/`) and landing (`/landing`)
 src/components/react/ React UI components
 src/lib/              Storage, nutrition and food breakdown logic
 src/mocks/            Food, health, behavior, entertainment and source catalogs
 public/fonts/         Local Nunito and Fraunces fonts (offline)
-build/                Generated icons and release artifacts
+build/                Generated icons
+release/              Windows installer and universal Android APK
 ```
-
-The `electron/` and `android/` directories and the `build-desktop.ps1` / `build-installer.ps1` scripts belong to an earlier Electron and Capacitor stage and are no longer used by the build scripts.
 
 ## Data validation
 
@@ -113,6 +120,14 @@ node scripts/expand-foods.mjs
 node scripts/expand-health-behaviors.mjs
 ```
 
+Unit tests for nutrition, recommendation and storage:
+
+```sh
+pnpm test
+```
+
+Views with large catalogs are lazy-loaded and the Home/Nav counts are generated at build time, so the initial bundle does not include the full JSON catalogs.
+
 ## Credits
 
-Built with Astro, React, Tailwind CSS and Tauri. Nunito and Fraunces fonts are bundled locally. The Pixel Art theme uses an 8-bit console palette, hard borders and monospace system typography. The app icon reuses the pixel-art tabby cat from the previous icon over a sage background with a honey ring, matching the app's aesthetic; the sprite belongs to CatMegaFree.
+Built with Astro, React, Tailwind CSS and Tauri. Nunito and Fraunces fonts are bundled locally. The app icon reuses the pixel-art tabby cat from the previous icon over a sage background with a honey ring, matching the app's aesthetic; the sprite belongs to CatMegaFree.

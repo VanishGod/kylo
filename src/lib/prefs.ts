@@ -1,7 +1,7 @@
 import type { Locale } from './i18n'
 
-export type ThemeMode = 'system' | 'light' | 'dark' | 'pixel'
-export type ResolvedTheme = 'light' | 'dark' | 'pixel'
+export type ThemeMode = 'system' | 'light' | 'dark'
+export type ResolvedTheme = 'light' | 'dark'
 export type LocaleSetting = 'system' | Locale
 
 export type Prefs = {
@@ -20,11 +20,9 @@ export function loadPrefs(): Prefs {
     const raw = window.localStorage.getItem(PREFS_KEY)
     if (!raw) return DEFAULT_PREFS
     const parsed = JSON.parse(raw) as Partial<Prefs>
+    // El antiguo tema "pixel" (retirado) cae de vuelta a "system".
     const theme: ThemeMode =
-      parsed.theme === 'light' ||
-      parsed.theme === 'dark' ||
-      parsed.theme === 'pixel' ||
-      parsed.theme === 'system'
+      parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system'
         ? parsed.theme
         : 'system'
     const locale: LocaleSetting =
@@ -51,7 +49,6 @@ export function savePrefs(prefs: Prefs): void {
 export function resolveTheme(mode: ThemeMode): ResolvedTheme {
   if (mode === 'light') return 'light'
   if (mode === 'dark') return 'dark'
-  if (mode === 'pixel') return 'pixel'
   if (typeof window === 'undefined' || !window.matchMedia) return 'light'
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
@@ -65,17 +62,14 @@ export function applyTheme(mode: ThemeMode): ResolvedTheme {
   if (typeof document === 'undefined') return 'light'
   const resolved = resolveTheme(mode)
   const root = document.documentElement
+  root.classList.remove('pixel')
   root.classList.toggle('dark', resolved === 'dark')
-  root.classList.toggle('pixel', resolved === 'pixel')
   root.dataset.theme = resolved
   root.style.colorScheme = resolved === 'light' ? 'light' : 'dark'
 
   const meta = document.querySelector('meta[name="theme-color"]')
   if (meta) {
-    meta.setAttribute(
-      'content',
-      resolved === 'pixel' ? '#10101f' : resolved === 'dark' ? '#211a15' : '#f7efe2'
-    )
+    meta.setAttribute('content', resolved === 'dark' ? '#211a15' : '#f7efe2')
   }
   return resolved
 }

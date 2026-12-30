@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Kylo</string>
-    <string name="title_activity_main">Kylo</string>
-    <string name="package_name">com.kylo.app</string>
-    <string name="custom_url_scheme">com.kylo.app</string>
-</resources>

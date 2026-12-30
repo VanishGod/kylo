@@ -15,15 +15,24 @@ export type FoodComponent = {
 }
 
 /**
- * Resuelve los ingredientes guardados en una comida contra el catálogo actual.
- * Así el historial puede mostrar el desglose aunque el registro solo guarde
- * el id y los gramos de cada componente.
+ * Resuelve los ingredientes guardados en una comida contra el catálogo actual
+ * y los alimentos personalizados del usuario. Así el historial puede mostrar
+ * el desglose aunque el registro solo guarde el id y los gramos.
  */
-export function foodComponents(food: FoodLog): FoodComponent[] {
+export function foodComponents(
+  food: FoodLog,
+  customIngredients: Ingredient[] = []
+): FoodComponent[] {
   if (!food.ingredients || food.ingredients.length === 0) return []
 
+  const extraById =
+    customIngredients.length > 0
+      ? new Map(customIngredients.map(ingredient => [ingredient.id, ingredient]))
+      : null
+  const findIngredient = (id: string) => extraById?.get(id) ?? FOODS_BY_ID.get(id)
+
   return food.ingredients.map(item => {
-    const ingredient = FOODS_BY_ID.get(item.ingredientId)
+    const ingredient = findIngredient(item.ingredientId)
     const grams = Math.max(0, Number(item.amountGrams) || 0)
     const factor = grams / 100
 

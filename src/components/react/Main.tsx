@@ -1,18 +1,47 @@
-import { useCallback, useState } from 'react'
-import { loadData, saveData, newPet } from '../../lib/storage'
-import type { Pet } from '../../lib/storage'
-import { averageNutrition } from '../../lib/nutrition'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { loadData, saveData, newPet, type AppData } from '../../lib/storage'
+import { dueReminders } from '../../lib/reminders'
+import { isTauriRuntime, syncReminderNotifications } from '../../lib/notificationService'
 import { Nav, type NavView } from './Nav'
 import { Dashboard } from './Dashboard'
-import { PetProfile } from './PetProfile'
-import { FoodMenu } from './FoodMenu'
 import { Home } from './Home'
-import { Health } from './Health'
-import { Behaviors } from './Behaviors'
-import { Entertainment } from './Entertainment'
 import { Settings } from './Settings'
 import { usePreferences } from './Preferences'
 import { IconArrowLeft } from './icons'
+
+// Vistas pesadas: cada catálogo (alimentos, salud, conducta, entretenimiento)
+// viaja en su propio chunk y solo se descarga al abrir esa sección.
+const PetProfile = lazy(() =>
+  import('./PetProfile').then(module => ({ default: module.PetProfile }))
+)
+const FoodMenu = lazy(() =>
+  import('./FoodMenu').then(module => ({ default: module.FoodMenu }))
+)
+const Health = lazy(() => import('./Health').then(module => ({ default: module.Health })))
+const Behaviors = lazy(() =>
+  import('./Behaviors').then(module => ({ default: module.Behaviors }))
+)
+const Entertainment = lazy(() =>
+  import('./Entertainment').then(module => ({ default: module.Entertainment }))
+)
+const Reminders = lazy(() =>
+  import('./Reminders').then(module => ({ default: module.Reminders }))
+)
+const GlobalSearch = lazy(() =>
+  import('./GlobalSearch').then(module => ({ default: module.GlobalSearch }))
+)
+
+export type SectionParams = { query?: string; species?: string }
+
+const ViewFallback = () => {
+  const { t } = usePreferences()
+  return (
+    <div className='flex flex-col items-center justify-center gap-3 py-20 text-sm text-ink-muted' aria-busy='true'>
+      <span className='h-6 w-6 animate-spin rounded-full border-2 border-line border-t-clay-500' />
+      <span>{t('common.loading')}</span>
+    </div>
+  )
+}
 
 export const Main = ({ onReset }: { onReset?: () => void }) => {
   const { t } = usePreferences()
@@ -20,160 +49,307 @@ export const Main = ({ onReset }: { onReset?: () => void }) => {
   const [view, setView] = useState<NavView>('home')
   const [selectedPetId, setSelectedPetId] = useState<string | null>(null)
   const [foodPetId, setFoodPetId] = useState<string | null>(null)
+  const [params, setParams] = useState<SectionParams>({})
+  const dataRef = useRef(data)
+  dataRef.current = data
 
-  const persist = useCallback((next: Parameters<typeof saveData>[0]) => {
-    saveData(next)
-    setData(next)
+  const update = useCallback((updater: (prev: AppData) => AppData) => {
+    setData(prev => {
+      const next = updater(prev)
+      saveData(next)
+      return next
+    })
   }, [])
 
   const pets = data.pets
   const foods = data.foods
+  const activePetId =
+    data.activePetId && pets.some(p => p.id === data.activePetId)
+      ? data.activePetId
+      : (pets[0]?.id ?? null)
+  const activePet = pets.find(p => p.id === activePetId) ?? null
+  const pendingReminders = dueReminders(data.reminders).length
 
-  const petById = (id: string): Pet | undefined => pets.find(p => p.id === id)
+  const petById = (id: string): AppData['pets'][number] | undefined =>
+    pets.find(p => p.id === id)
 
-  const goHome = useCallback(() => {
-    setSelectedPetId(null)
-    setFoodPetId(null)
-    setView('home')
+  const setActivePet = useCallback(
+    (id: string | null) => {
+      update(prev => ({
+        ...prev,
+        activePetId: id && prev.pets.some(p => p.id === id) ? id : null,
+      }))
+    },
+    [update]
+  )
+
+  const navigate = useCallback(
+    (next: NavView, opts?: { petId?: string | null; params?: SectionParams }) => {
+      if (next === 'pets') setSelectedPetId(null)
+      if (next === 'food') setFoodPetId(opts?.petId ?? null)
+      if (next === 'petProfile' && opts?.petId) setSelectedPetId(opts.petId)
+      if (next === 'pets' && opts?.petId) setSelectedPetId(opts.petId)
+      setParams(opts?.params ?? {})
+      setView(next)
+      try {
+        window.history.pushState(
+          {
+            kyloView: next,
+            petId: next === 'petProfile' ? (opts?.petId ?? selectedPetId) : undefined,
+          },
+          ''
+        )
+      } catch {
+        // Sin History API (entornos raros): la navegación interna sigue funcionando.
+      }
+    },
+    [selectedPetId]
+  )
+
+  // Botón físico/gesto "atrás" de Android y navegador: vuelve a la vista anterior.
+  useEffect(() => {
+    try {
+      window.history.replaceState({ kyloView: 'home' }, '')
+    } catch {
+      // ignore
+    }
+    const onPop = (event: PopStateEvent) => {
+      const state = event.state as { kyloView?: NavView; petId?: string | null } | null
+      const next = state?.kyloView ?? 'home'
+      if (next === 'petProfile') setSelectedPetId(state?.petId ?? null)
+      setParams({})
+      setView(next)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  const openPet = useCallback((id: string) => {
-    setSelectedPetId(id)
-    setView('petProfile')
-  }, [])
+  // Notificaciones locales de recordatorios: nativas en Tauri (incluidas
+  // programadas con la app cerrada) y Web Notification en el navegador.
+  useEffect(() => {
+    void syncReminderNotifications(data.reminders)
+    if (isTauriRuntime()) return
+    const interval = window.setInterval(() => {
+      void syncReminderNotifications(dataRef.current.reminders)
+    }, 15 * 60 * 1000)
+    return () => window.clearInterval(interval)
+  }, [data.reminders])
 
-  const openFoodForPet = useCallback((petId: string) => {
-    setFoodPetId(petId)
-    setView('food')
-  }, [])
+  const goHome = useCallback(() => navigate('home'), [navigate])
+
+  const openPet = useCallback(
+    (id: string) => {
+      setActivePet(id)
+      navigate('petProfile', { petId: id })
+    },
+    [navigate, setActivePet]
+  )
+
+  const openFoodForPet = useCallback(
+    (petId: string) => navigate('food', { petId }),
+    [navigate]
+  )
 
   const addPet = useCallback(
     (draft: { name: string; species: string; age: number }) => {
       const pet = newPet(draft.name, draft.species, draft.age)
-      const next = { ...data, pets: [...data.pets, pet] }
-      saveData(next)
-      setData(next)
-      setSelectedPetId(pet.id)
-      setView('petProfile')
-    },
-    [data]
-  )
-
-  const deleteFood = useCallback(
-    (foodId: string) => {
-      const nextFoods = data.foods.filter(food => food.id !== foodId)
-      const nextPets = data.pets.map(pet => ({
-        ...pet,
-        stats: { ...pet.stats, nutrition: averageNutrition(pet.id, nextFoods) },
+      update(prev => ({
+        ...prev,
+        pets: [...prev.pets, pet],
+        activePetId: pet.id,
       }))
-      persist({ ...data, foods: nextFoods, pets: nextPets })
+      setSelectedPetId(pet.id)
+      navigate('petProfile', { petId: pet.id })
     },
-    [data, persist]
+    [navigate, update]
   )
 
   const deletePet = useCallback(
     (petId: string) => {
-      const nextFoods = data.foods.filter(food => food.petId !== petId)
-      const nextPets = data.pets.filter(pet => pet.id !== petId)
-      persist({ ...data, pets: nextPets, foods: nextFoods })
+      update(prev => {
+        const nextPets = prev.pets.filter(pet => pet.id !== petId)
+        return {
+          ...prev,
+          pets: nextPets,
+          foods: prev.foods.filter(food => food.petId !== petId),
+          weights: prev.weights.filter(item => item.petId !== petId),
+          healthEpisodes: prev.healthEpisodes.filter(item => item.petId !== petId),
+          notes: prev.notes.filter(item => item.petId !== petId),
+          activityLogs: prev.activityLogs.filter(item => item.petId !== petId),
+          careLogs: prev.careLogs.filter(item => item.petId !== petId),
+          reminders: prev.reminders.filter(item => item.petId !== petId),
+          rations: prev.rations.filter(item => item.petId !== petId),
+          activePetId: prev.activePetId === petId ? (nextPets[0]?.id ?? null) : prev.activePetId,
+        }
+      })
       if (selectedPetId === petId) setSelectedPetId(null)
       if (foodPetId === petId) setFoodPetId(null)
-      setView('pets')
+      navigate('pets')
     },
-    [data, persist, selectedPetId, foodPetId]
+    [foodPetId, navigate, selectedPetId, update]
   )
+
+  const openSection = useCallback(
+    (next: NavView, opts?: { petId?: string | null; params?: SectionParams }) => {
+      navigate(next, opts)
+    },
+    [navigate]
+  )
+
+  const handleReset = () => {
+    update(prev => ({
+      ...prev,
+      pets: [],
+      foods: [],
+      weights: [],
+      healthEpisodes: [],
+      notes: [],
+      activityLogs: [],
+      careLogs: [],
+      reminders: [],
+      rations: [],
+      customIngredients: [],
+      activePetId: null,
+      questionnaireCompleted: false,
+    }))
+    onReset?.()
+  }
 
   return (
     <div className='flex flex-col h-dvh text-ink overflow-hidden'>
       <Nav
         view={view}
-        onViewChange={v => {
-          if (v === 'pets') setSelectedPetId(null)
-          if (v === 'food') setFoodPetId(null)
-          setView(v)
-        }}
+        onViewChange={next => navigate(next)}
+        dueReminders={pendingReminders}
       />
       {/* pb-24 despeja la barra de navegación inferior fija en móvil. */}
       <div className='flex-1 overflow-y-auto bg-paper pb-24 md:pb-0'>
-        {view === 'home' && (
-          <Home
-            pets={pets}
-            foods={foods}
-            onOpenPet={openPet}
-            onOpenPets={() => setView('pets')}
-            onOpenCare={next => {
-              if (next === 'food') setFoodPetId(null)
-              setView(next)
-            }}
-          />
-        )}
-        {view === 'pets' && (
-          <Dashboard
-            pets={pets}
-            foods={foods}
-            onOpenPet={openPet}
-            onAddPet={addPet}
-            onGoHome={goHome}
-          />
-        )}
-        {view === 'petProfile' && selectedPetId && petById(selectedPetId) && (
-          <PetProfile
-            pet={petById(selectedPetId)!}
-            foods={foods}
-            onBack={goHome}
-            onGoFood={openFoodForPet}
-            onDeleteFood={deleteFood}
-            onDeletePet={deletePet}
-            onUpdatePet={updated => {
-              persist({
-                ...data,
-                pets: data.pets.map(p => (p.id === updated.id ? updated : p)),
-              })
-            }}
-          />
-        )}
-        {view === 'petProfile' && (!selectedPetId || !petById(selectedPetId)) && (
-          <div className='flex flex-col items-center justify-center h-full text-ink-soft'>
-            <p>{t('pets.empty')}</p>
-            <button
-              onClick={goHome}
-              className='mt-4 inline-flex items-center gap-1.5 underline text-clay-600 hover:text-clay-700'
-            >
-              <IconArrowLeft /> {t('common.back')}
-            </button>
-          </div>
-        )}
-        {view === 'food' && (
-          <FoodMenu
-            pets={pets}
-            foods={foods}
-            initialPetId={foodPetId}
-            onSave={(nextFoods, updatedPets) => {
-              const next = { ...data, foods: nextFoods, pets: updatedPets }
-              saveData(next)
-              setData(next)
-            }}
-            onBack={goHome}
-          />
-        )}
-        {view === 'health' && <Health />}
-        {view === 'behaviors' && <Behaviors onBack={goHome} />}
-        {view === 'entertainment' && <Entertainment />}
-        {view === 'settings' && (
-          <Settings
-            onBack={goHome}
-            hasData={pets.length > 0 || foods.length > 0}
-            onReset={() => {
-              saveData({
-                ...data,
-                pets: [],
-                foods: [],
-                questionnaireCompleted: false,
-              })
-              onReset?.()
-            }}
-          />
-        )}
+        <Suspense fallback={<ViewFallback />}>
+          {view === 'home' && (
+            <Home
+              pets={pets}
+              foods={foods}
+              weights={data.weights}
+              reminders={data.reminders}
+              activePetId={activePetId}
+              onSetActivePet={setActivePet}
+              onOpenPet={openPet}
+              onOpenPets={() => navigate('pets')}
+              onOpenCare={(next, sectionParams) =>
+                navigate(next, { params: sectionParams })
+              }
+              onOpenReminders={() => navigate('reminders')}
+              onOpenSearch={() => navigate('search')}
+            />
+          )}
+          {view === 'pets' && (
+            <Dashboard
+              pets={pets}
+              foods={foods}
+              onOpenPet={openPet}
+              onAddPet={addPet}
+              onGoHome={goHome}
+            />
+          )}
+          {view === 'petProfile' && selectedPetId && petById(selectedPetId) && (
+            <PetProfile
+              pet={petById(selectedPetId)!}
+              data={data}
+              update={update}
+              onBack={goHome}
+              onGoFood={openFoodForPet}
+              onDeletePet={deletePet}
+            />
+          )}
+          {view === 'petProfile' && (!selectedPetId || !petById(selectedPetId)) && (
+            <div className='flex flex-col items-center justify-center h-full text-ink-soft'>
+              <p>{t('pets.empty')}</p>
+              <button
+                onClick={goHome}
+                className='mt-4 inline-flex items-center gap-1.5 underline text-clay-600 hover:text-clay-700'
+              >
+                <IconArrowLeft /> {t('common.back')}
+              </button>
+            </div>
+          )}
+          {view === 'food' && (
+            <FoodMenu
+              data={data}
+              update={update}
+              initialPetId={foodPetId ?? activePetId}
+              initialQuery={params.query}
+              onBack={goHome}
+            />
+          )}
+          {view === 'health' && (
+            <Health
+              data={data}
+              update={update}
+              activePetId={activePetId}
+              initialQuery={params.query}
+              initialSpecies={params.species}
+              onOpenSection={openSection}
+              onOpenFood={openFoodForPet}
+            />
+          )}
+          {view === 'behaviors' && (
+            <Behaviors
+              activePet={activePet}
+              initialQuery={params.query}
+              initialSpecies={params.species}
+              onBack={goHome}
+              onOpenEntertainment={species =>
+                navigate('entertainment', { params: { species } })
+              }
+            />
+          )}
+          {view === 'entertainment' && (
+            <Entertainment
+              data={data}
+              update={update}
+              activePet={activePet}
+              initialQuery={params.query}
+              initialSpecies={params.species}
+              onOpenBehaviors={species =>
+                navigate('behaviors', { params: { species } })
+              }
+            />
+          )}
+          {view === 'reminders' && (
+            <Reminders
+              data={data}
+              update={update}
+              activePetId={activePetId}
+              onBack={goHome}
+            />
+          )}
+          {view === 'search' && (
+            <GlobalSearch
+              activePet={activePet}
+              onBack={goHome}
+              onOpenResult={(type, query) => {
+                if (type === 'foods') navigate('food', { params: { query } })
+                else if (type === 'health') navigate('health', { params: { query } })
+                else if (type === 'behaviors') navigate('behaviors', { params: { query } })
+                else navigate('entertainment', { params: { query } })
+              }}
+            />
+          )}
+          {view === 'settings' && (
+            <Settings
+              data={data}
+              onReplaceData={next => update(() => next)}
+              onBack={goHome}
+              hasData={
+                pets.length > 0 ||
+                foods.length > 0 ||
+                data.weights.length > 0 ||
+                data.reminders.length > 0
+              }
+              onReset={handleReset}
+            />
+          )}
+        </Suspense>
       </div>
     </div>
   )

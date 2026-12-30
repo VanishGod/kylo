@@ -1,3 +1,7 @@
 # Archivos generados por Tauri
 /target/
 /gen/
+
+# Copia local del plugin: su build.rs genera esta carpeta
+/vendor/tauri-plugin-notification/android/.tauri/
+/vendor/tauri-plugin-notification/android/build/
