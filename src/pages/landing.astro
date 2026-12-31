@@ -2,6 +2,14 @@
 import Layout from '../layouts/Layout.astro'
 import { BTN_PRIMARY, BTN_SECONDARY } from '../lib/ui'
 
+const APP_URL = 'https://kylo-d8jp.onrender.com/'
+const DOWNLOAD_URLS = {
+  windows:
+    'https://github.com/VanishGod/kylo/releases/download/v1.0.0/Kylo_1.0.0_x64-setup.exe',
+  android:
+    'https://github.com/VanishGod/kylo/releases/download/v1.0.0/Kylo_1.0.0_arm64.apk',
+}
+
 const icons = {
   monitor: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`,
   phone: `<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>`,
@@ -172,7 +180,7 @@ const stack = [
 
 	<header class='sticky top-0 z-30 border-b border-line/70 bg-paper/90 backdrop-blur-md'>
 		<div class='mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8'>
-			<a href='/' class='flex items-center gap-2.5 no-underline'>
+			<a href={APP_URL} class='flex items-center gap-2.5 no-underline'>
 				<img
 					src='/favicon.svg'
 					alt=''
@@ -188,7 +196,7 @@ const stack = [
 				<a href='#tecnologia' class='rounded-full px-3 py-2 text-sm font-medium text-ink-soft no-underline transition-colors hover:bg-card-soft hover:text-ink'>Tecnología</a>
 				<a href='#descargar' class='rounded-full px-3 py-2 text-sm font-medium text-ink-soft no-underline transition-colors hover:bg-card-soft hover:text-ink'>Descargar</a>
 			</nav>
-			<a href='/' class='inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-line-strong bg-card px-4 text-sm font-semibold text-ink no-underline transition-colors hover:border-clay-300 hover:text-clay-700'>
+			<a href={APP_URL} class='inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-line-strong bg-card px-4 text-sm font-semibold text-ink no-underline transition-colors hover:border-clay-300 hover:text-clay-700'>
 				Abrir app
 			</a>
 		</div>
@@ -210,21 +218,21 @@ const stack = [
 				</p>
 
 				<div class='flex flex-col gap-3 sm:flex-row sm:flex-wrap'>
-					<button type='button' class={`${BTN_PRIMARY} min-h-12 px-6 text-sm`}>
+					<a href={DOWNLOAD_URLS.windows} class={`${BTN_PRIMARY} min-h-12 px-6 text-sm no-underline`}>
 						<Fragment set:html={icons.monitor} />
 						Descargar para PC
-					</button>
-					<button type='button' class={`${BTN_PRIMARY} min-h-12 border-sage-500 bg-sage-500 px-6 text-sm shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
+					</a>
+					<a href={DOWNLOAD_URLS.android} class={`${BTN_PRIMARY} min-h-12 border-sage-500 bg-sage-500 px-6 text-sm no-underline shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
 						<Fragment set:html={icons.phone} />
 						Descargar para Android
-					</button>
-					<a href='/' class={`${BTN_SECONDARY} min-h-12 px-6 text-sm no-underline`}>
+					</a>
+					<a href={APP_URL} class={`${BTN_SECONDARY} min-h-12 px-6 text-sm no-underline`}>
 						<Fragment set:html={icons.globe} />
 						Usar en la web
 					</a>
 				</div>
 				<p class='text-xs leading-relaxed text-ink-muted'>
-					Descargas para PC y Android muy pronto. La versión web ya está disponible desde el botón «Usar en la web».
+					Descargas directas para Windows y Android. La versión web se abre directamente en el navegador.
 				</p>
 
 				<ul class='flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-ink-soft'>
@@ -448,11 +456,11 @@ const stack = [
 						<p class='mt-2 flex-1 text-sm leading-relaxed text-ink-soft'>
 							Instalador NSIS para Windows 10 u 11. Incluye bandeja del sistema y recordatorios programados.
 						</p>
-						<button type='button' class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap text-sm`}>
+						<a href={DOWNLOAD_URLS.windows} class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap text-sm no-underline`}>
 							<Fragment set:html={icons.monitor} />
 							Descargar para PC
-						</button>
-						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>Disponible muy pronto</p>
+						</a>
+						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>Descarga directa · v1.0.0</p>
 					</article>
 
 					<article class='flex flex-col rounded-[22px] border border-line bg-card p-5 shadow-cozy sm:p-6'>
@@ -461,13 +469,13 @@ const stack = [
 						</span>
 						<h3 class='mt-4 font-serif text-2xl font-semibold text-ink'>Android</h3>
 						<p class='mt-2 flex-1 text-sm leading-relaxed text-ink-soft'>
-							APK universal para Android 7.0 o superior. Notificaciones programadas aunque la app esté cerrada.
+							APK para Android 7.0 o superior (arm64). Notificaciones programadas aunque la app esté cerrada.
 						</p>
-						<button type='button' class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap border-sage-500 bg-sage-500 text-sm shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
+						<a href={DOWNLOAD_URLS.android} class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap border-sage-500 bg-sage-500 text-sm no-underline shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
 							<Fragment set:html={icons.phone} />
 							Descargar para Android
-						</button>
-						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>Disponible muy pronto</p>
+						</a>
+						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>Descarga directa · v1.0.0</p>
 					</article>
 
 					<article class='flex flex-col rounded-[22px] border border-line bg-card p-5 shadow-cozy sm:p-6'>
@@ -478,7 +486,7 @@ const stack = [
 						<p class='mt-2 flex-1 text-sm leading-relaxed text-ink-soft'>
 							Sin instalar nada: abre Kylo en el navegador y úsalo mientras la pestaña esté abierta.
 						</p>
-						<a href='/' class={`${BTN_SECONDARY} mt-5 w-full whitespace-nowrap text-sm no-underline`}>
+						<a href={APP_URL} class={`${BTN_SECONDARY} mt-5 w-full whitespace-nowrap text-sm no-underline`}>
 							<Fragment set:html={icons.globe} />
 							Usar en la web
 						</a>

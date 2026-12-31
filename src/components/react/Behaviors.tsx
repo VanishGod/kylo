@@ -3,6 +3,11 @@ import type { ReactNode } from 'react'
 import BehaviorsJson from '../../mocks/behaviors.json'
 import SourcesJson from '../../mocks/sources.json'
 import { SPECIES_OPTIONS as ALL_SPECIES } from '../../lib/species'
+import {
+  localizeCategory,
+  localizeCategoryDescription,
+  localizeSpecies,
+} from '../../lib/i18n'
 import { normalizeSpecies, type Pet } from '../../lib/storage'
 import { useStoredState } from '../../lib/useStoredState'
 import { usePreferences } from './Preferences'
@@ -73,26 +78,6 @@ const SOURCES = SourcesJson as Source[]
 const SOURCE_BY_ID = new Map(SOURCES.map(source => [source.id, source]))
 
 const SPECIES = ['Todas', ...ALL_SPECIES] as const
-
-const CATEGORY_INFO: Record<string, { description: string }> = {
-  'Comunicación': { description: 'Señales, posturas y vocalizaciones' },
-  'Vínculo': { description: 'Contacto, confianza y apego' },
-  'Juego': { description: 'Caza, energía y aprendizaje' },
-  'Estrés y miedo': { description: 'Ansiedad, defensa y refugio' },
-  'Descanso': { description: 'Sueño, calor y regulación' },
-  'Alimentación': { description: 'Comer, beber y apetito' },
-  'Aseo': { description: 'Higiene, pelo y plumaje' },
-  'Territorio': { description: 'Espacio, recursos y marcaje' },
-  'Exploración': { description: 'Curiosidad y búsqueda' },
-  'Salud': { description: 'Señales que piden revisión' },
-  'Desarrollo': { description: 'Etapas, cría y muda' },
-  'Juego y alegría': { description: 'Saltos, carreras y desahogo' },
-  'Dolor y urgencia': { description: 'Señales que requieren ayuda hoy' },
-  'Bienestar': { description: 'Calma, descanso y equilibrio' },
-  'Estrés y aburrimiento': { description: 'Frustración y falta de estímulo' },
-  'Digestión': { description: 'Rumen, heces y apetito' },
-  'Reproducción': { description: 'Celo, nido y cría' },
-}
 
 const URGENCY_STYLE: Record<Urgency, { labelKey: 'behaviors.urgencyNormal' | 'behaviors.urgencyConsult' | 'behaviors.urgencyUrgent'; badge: string; Icon: typeof IconInfo }> = {
   normal: {
@@ -181,7 +166,9 @@ export const Behaviors = ({
       return [
         behavior.name,
         behavior.species,
+        localizeSpecies(behavior.species, t),
         behavior.category,
+        localizeCategory(behavior.category, t),
         behavior.context,
         behavior.meaning,
         behavior.response,
@@ -201,7 +188,7 @@ export const Behaviors = ({
       if (categoryDiff !== 0) return categoryDiff
       return a.name.localeCompare(b.name, 'es')
     })
-  }, [query, species, category])
+  }, [query, species, category, t])
 
   const visible = results.slice(0, visibleCount)
   const remaining = Math.max(0, results.length - visible.length)
@@ -285,7 +272,7 @@ export const Behaviors = ({
             <p className='text-xs font-medium text-clay-600'>
               {t('behaviors.filteringFor', {
                 name: activePet.name,
-                species: displaySpecies(activePet.species),
+                species: localizeSpecies(displaySpecies(activePet.species), t),
               })}
             </p>
           )}
@@ -305,7 +292,7 @@ export const Behaviors = ({
                     className={`${CHIP_BASE} ${active ? CHIP_ACTIVE : CHIP_IDLE}`}
                     aria-pressed={active}
                   >
-                    {item}
+                    {item === 'Todas' ? t('common.all') : localizeSpecies(item, t)}
                     <span className={`ml-1.5 text-[10px] ${active ? 'text-clay-600' : 'text-ink-muted'}`}>
                       {count}
                     </span>
@@ -346,7 +333,7 @@ export const Behaviors = ({
                   >
                     <div className='flex items-start justify-between gap-2'>
                       <span className={`text-sm font-semibold ${active ? 'text-clay-700' : 'text-ink'}`}>
-                        {name}
+                        {localizeCategory(name, t)}
                       </span>
                       <span
                         className={`rounded-full border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
@@ -359,7 +346,7 @@ export const Behaviors = ({
                       </span>
                     </div>
                     <p className='mt-1 text-[11px] leading-snug text-ink-muted'>
-                      {CATEGORY_INFO[name]?.description ?? 'Conducta y contexto'}
+                      {localizeCategoryDescription(name, t)}
                     </p>
                   </button>
                 )
@@ -373,8 +360,8 @@ export const Behaviors = ({
               <span>
                 {t('behaviors.resultCount', { count: results.length }).replace(String(results.length), '').trim()}
               </span>
-              {species !== 'Todas' && <span> · {species}</span>}
-              {category !== 'Todas' && <span> · {category}</span>}
+              {species !== 'Todas' && <span> · {localizeSpecies(species, t)}</span>}
+              {category !== 'Todas' && <span> · {localizeCategory(category, t)}</span>}
             </p>
             {hasFilters && (
               <button type='button' onClick={resetFilters} className={`${BTN_GHOST} min-h-8 px-2 text-xs`}>
@@ -427,9 +414,9 @@ export const Behaviors = ({
                       </span>
                     </div>
                     <div className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink-muted'>
-                      <span className='font-semibold text-ink-soft'>{behavior.species}</span>
+                      <span className='font-semibold text-ink-soft'>{localizeSpecies(behavior.species, t)}</span>
                       <span aria-hidden='true'>·</span>
-                      <span>{behavior.category}</span>
+                      <span>{localizeCategory(behavior.category, t)}</span>
                     </div>
                     {!open && (
                       <p className='mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-soft'>
@@ -491,7 +478,7 @@ export const Behaviors = ({
                     <div className='mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2.5 text-[10px] text-ink-muted'>
                       <span className='inline-flex items-center gap-1'>
                         <IconMap className='h-3.5 w-3.5' />
-                        {behavior.category}
+                        {localizeCategory(behavior.category, t)}
                       </span>
                       {source && (
                         <a

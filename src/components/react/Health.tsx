@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import HealthJson from '../../mocks/health.json'
 import { SPECIES_OPTIONS as ALL_SPECIES } from '../../lib/species'
+import { localizeCategory, localizeSpecies } from '../../lib/i18n'
 import {
   newId,
   normalizeSpecies,
@@ -248,6 +249,7 @@ export const Health = ({
     : species !== 'Todas'
       ? species
       : null
+  const linkSpeciesLabel = linkSpecies ? localizeSpecies(linkSpecies, t) : null
   const filteringForActive =
     activePet && normalizeSpecies(activePet.species) === normalizeSpecies(species)
 
@@ -292,7 +294,10 @@ export const Health = ({
 
       {filteringForActive && activePet && (
         <p className='text-xs font-medium text-clay-600'>
-          {t('health.filterByActive', { name: activePet.name, species: displaySpecies(activePet.species) })}
+          {t('health.filterByActive', {
+            name: activePet.name,
+            species: localizeSpecies(displaySpecies(activePet.species), t),
+          })}
         </p>
       )}
 
@@ -316,7 +321,7 @@ export const Health = ({
               className={`${CHIP_BASE} ${species === sp ? CHIP_ACTIVE : CHIP_IDLE}`}
               aria-pressed={species === sp}
             >
-              {sp}
+              {sp === 'Todas' ? t('common.all') : localizeSpecies(sp, t)}
             </button>
           ))}
         </div>
@@ -357,7 +362,7 @@ export const Health = ({
             >
               <option value='Todas'>{t('health.allCategories')}</option>
               {categories.map(cat => (
-                <option key={cat} value={cat}>{cat}</option>
+                <option key={cat} value={cat}>{localizeCategory(cat, t)}</option>
               ))}
             </select>
           </>
@@ -507,11 +512,11 @@ export const Health = ({
                         {t(`health.urgency.${c.urgency}` as 'health.urgency.1')}
                       </span>
                       <span className='px-2 py-0.5 rounded-full text-[10px] font-medium bg-card-soft border border-line text-ink-soft'>
-                        {c.category}
+                        {localizeCategory(c.category, t)}
                       </span>
                       {c.species.map(sp => (
                         <span key={sp} className='px-2 py-0.5 rounded-full text-[10px] font-medium bg-card-soft/60 border border-line text-ink-soft'>
-                          {sp}
+                          {sp === 'Todas' ? t('common.all') : localizeSpecies(sp, t)}
                         </span>
                       ))}
                     </div>
@@ -587,14 +592,14 @@ export const Health = ({
                             onClick={() => onOpenSection('entertainment', { params: { species: linkSpecies } })}
                             className={`${BTN_SECONDARY} min-h-9 px-3 text-xs`}
                           >
-                            {t('health.crossActivities', { species: linkSpecies })}
+                            {t('health.crossActivities', { species: linkSpeciesLabel ?? linkSpecies })}
                           </button>
                           <button
                             type='button'
                             onClick={() => onOpenSection('behaviors', { params: { species: linkSpecies } })}
                             className={`${BTN_SECONDARY} min-h-9 px-3 text-xs`}
                           >
-                            {t('health.crossBehaviors', { species: linkSpecies })}
+                            {t('health.crossBehaviors', { species: linkSpeciesLabel ?? linkSpecies })}
                           </button>
                         </>
                       )}

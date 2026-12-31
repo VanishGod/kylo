@@ -15,7 +15,9 @@ Kylo es una aplicación de escritorio y Android para cuidar de tus mascotas: per
 - **Búsqueda global y mascota activa**: busca a la vez en alimentos, salud, conducta y entretenimiento y abre la sección filtrada. La mascota activa pre-filtra las secciones por su especie y personaliza las sugerencias diarias de Inicio.
 - **Datos locales y copias**: todo se guarda en el equipo y la app funciona sin conexión. Puedes exportar/importar JSON, exportar comidas a CSV y restaurar la copia automática anterior.
 - **Temas**: sistema, claro y oscuro. 
-- **Idiomas**: la interfaz admite 20 idiomas; Ajustes muestra la cobertura real de traducción de cada uno.
+- **Idiomas**: la interfaz admite 20 idiomas; Ajustes muestra la cobertura real de traducción de cada uno. Los catálogos de datos (alimentos, salud, conducta y entretenimiento) se mantienen en español como idioma fuente.
+- **Actualizaciones**: en escritorio y Android la app consulta la última release de GitHub y muestra un aviso para descargar la nueva versión cuando cambian los assets del repositorio.
+- **Instalable en móvil**: la versión web incluye `manifest.webmanifest`, iconos 192/512 y `apple-touch-icon` para añadirla a la pantalla de inicio en iPhone y Android.
 
 ## Requisitos
 
@@ -58,7 +60,7 @@ Los artefactos quedan en `src-tauri/target/release/`:
 - `kylo.exe`: ejecutable de escritorio.
 - `bundle/nsis/Kylo_1.0.0_x64-setup.exe`: instalador para Windows (instala en `%LOCALAPPDATA%\Kylo`).
 
-Los instaladores finales de escritorio y Android se reúnen en `release/` (`Kylo_1.0.0_x64-setup.exe` y `Kylo_1.0.0_universal.apk`).
+Los instaladores finales de escritorio y Android se reúnen en `release/` (`Kylo_1.0.0_x64-setup.exe`, `Kylo_1.0.0_universal.apk` y `Kylo_1.0.0_arm64.apk`). En GitHub Releases se publica el APK arm64.
 
 ## Aplicación Android (Tauri)
 
@@ -77,7 +79,7 @@ pnpm android:dev
 
 Si cambias el identificador de la app o el nombre del paquete, borra `src-tauri/gen/android` y vuelve a ejecutar `pnpm android:init`.
 
-La dependencia `tauri-plugin-notification` se resuelve desde `src-tauri/vendor/tauri-plugin-notification` mediante `[patch.crates-io]`: su `build.rs` escribe archivos dentro de su propio paquete y falla cuando la caché de Cargo es de solo lectura.
+Las dependencias `tauri-plugin-notification` y `tauri-plugin-opener` se resuelven desde `src-tauri/vendor/` mediante `[patch.crates-io]`: sus `build.rs` escriben archivos dentro de su propio paquete y fallan cuando la caché de Cargo es de solo lectura.
 
 ## Datos
 

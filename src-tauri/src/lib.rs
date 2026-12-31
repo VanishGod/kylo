@@ -100,6 +100,7 @@ fn spawn_scheduler(app: tauri::AppHandle) {
 pub fn run() {
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_opener::init())
         .manage(ReminderQueue::default())
         .invoke_handler(tauri::generate_handler![sync_reminders])
         .setup(|app| {

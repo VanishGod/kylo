@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { speciesKey } from '../../lib/i18n'
+import { usePreferences } from './Preferences'
 import { getAnimalIcon } from './icons'
 
 type Question = { id: number; question: string; options: string[] }
@@ -15,8 +17,19 @@ type PetFormProps = {
 }
 
 const CUSTOM_COUNT = 'Más de 6'
+const QUESTION_KEYS = [
+  'onboarding.q1',
+  'onboarding.q2',
+  'onboarding.q3',
+  'onboarding.q4',
+] as const
 
 export const PetForm = ({ questions, onComplete }: PetFormProps) => {
+  const { t } = usePreferences()
+  const speciesLabel = (value: string) => {
+    const key = speciesKey(value)
+    return key ? t(key) : value
+  }
   const [step, setStep] = useState(0)
   const [countChoice, setCountChoice] = useState<string | null>(null)
   const [customCount, setCustomCount] = useState('')
@@ -136,17 +149,17 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
   if (!question) return null
 
   const subtitle = isCountStep
-    ? 'Elige una opción.'
+    ? t('onboarding.chooseOption')
     : isSpeciesStep
-      ? 'Selecciona una o más especies.'
-      : 'Rellena cada campo.'
+      ? t('onboarding.selectSpecies')
+      : t('onboarding.fillFields')
 
   return (
     <main className='flex min-h-full w-full flex-col items-center justify-start gap-5 p-4 pb-6 md:flex-row md:justify-center md:gap-6'>
       <div className='flex w-full min-w-0 max-w-md flex-col justify-start gap-2 rounded-[22px] border border-line bg-card p-4 text-ink shadow-[0_18px_44px_rgba(90,64,45,0.1)] sm:p-5'>
         <div className='flex w-full flex-row items-center justify-between rounded-[4px] border-b border-line pb-2'>
           <span className='font-mono text-xs text-ink-muted'>
-            Pregunta {step + 1}
+            {t('onboarding.question', { current: step + 1 })}
           </span>
           <span className='font-mono text-xs text-ink-muted'>
             {step + 1}/{questions.length}
@@ -154,7 +167,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
         </div>
 
         <h2 className='mb-1 font-serif text-xl font-semibold leading-tight text-ink sm:text-2xl'>
-          {question.question}
+          {t(QUESTION_KEYS[step] ?? 'onboarding.q1')}
         </h2>
         <p className='mb-4 text-sm text-ink-soft'>{subtitle}</p>
 
@@ -177,7 +190,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                         : 'border-line bg-paper-deep text-ink-soft hover:border-clay-300 hover:bg-card'
                     }`}
                   >
-                    {option}
+                    {option === CUSTOM_COUNT ? t('onboarding.moreThan6') : option}
                   </button>
                 )
               })}
@@ -187,7 +200,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
           {isCountStep && countChoice === CUSTOM_COUNT && (
             <div className='flex w-full flex-col gap-1'>
               <label className='text-xs font-medium text-ink-soft'>
-                Cantidad personalizada
+                {t('onboarding.customCount')}
               </label>
               <div className='flex items-center gap-2'>
                 <input
@@ -199,7 +212,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                   onChange={event => setCustomCount(event.target.value)}
                   placeholder='7-20'
                   className='min-h-11 flex-1 rounded-[6px] border border-line bg-card px-3 py-2 text-base text-ink transition-all focus:outline-none focus:ring-1 focus:ring-clay-400'
-                  aria-label='Cantidad personalizada de mascotas'
+                  aria-label={t('onboarding.customCountLabel')}
                 />
                 <span className='text-xs text-ink-muted'>7–20</span>
               </div>
@@ -223,7 +236,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                   }`}
                 >
                   <SpeciesIcon className='h-5 w-5 shrink-0' />
-                  {option}
+                  {speciesLabel(option)}
                 </button>
               )
             })}
@@ -232,7 +245,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
             Array.from({ length: numPets }).map((_, index) => (
               <div key={index} className='flex w-full flex-col gap-1'>
                 <label className='text-xs font-medium text-ink-soft'>
-                  Nombre de la mascota {index + 1}
+                  {t('onboarding.petName', { number: index + 1 })}
                 </label>
                 <div className='flex flex-col gap-2 sm:flex-row'>
                   <input
@@ -245,9 +258,9 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                         return next
                       })
                     }
-                    placeholder={`Nombre mascota ${index + 1}`}
+                    placeholder={t('onboarding.petNamePlaceholder', { number: index + 1 })}
                     className='min-h-11 w-full flex-1 rounded-[6px] border border-line bg-card px-3 py-2 text-base text-ink transition-all focus:outline-none focus:ring-1 focus:ring-clay-400'
-                    aria-label={`Nombre de la mascota ${index + 1}`}
+                    aria-label={t('onboarding.petName', { number: index + 1 })}
                   />
                   {species.length > 1 && (
                     <select
@@ -263,11 +276,11 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                         })
                       }
                       className='min-h-11 rounded-[6px] border border-line bg-card px-3 py-2 text-base text-ink transition-all focus:outline-none focus:ring-1 focus:ring-clay-400 sm:w-36'
-                      aria-label={`Especie de la mascota ${index + 1}`}
+                      aria-label={t('onboarding.petSpeciesLabel', { number: index + 1 })}
                     >
                       {species.map(option => (
                         <option key={option} value={option}>
-                          {option}
+                          {speciesLabel(option)}
                         </option>
                       ))}
                     </select>
@@ -279,11 +292,11 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
           {isAgesStep &&
             Array.from({ length: numPets }).map((_, index) => {
               const unit = ageUnits[index] ?? 'years'
-              const petLabel = names[index]?.trim() || `la mascota ${index + 1}`
+              const petLabel = names[index]?.trim() || t('onboarding.petFallback', { number: index + 1 })
               return (
                 <div key={index} className='flex w-full flex-col gap-1'>
                   <label className='text-xs font-medium text-ink-soft'>
-                    Edad de {petLabel}
+                    {t('onboarding.petAge', { name: petLabel })}
                   </label>
                   <div className='flex gap-2'>
                     <input
@@ -298,9 +311,9 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                           return next
                         })
                       }
-                      placeholder={unit === 'months' ? 'meses' : 'años'}
+                      placeholder={unit === 'months' ? t('common.months') : t('common.years')}
                       className='min-h-11 flex-1 rounded-[6px] border border-line bg-card px-3 py-2 text-base text-ink transition-all focus:outline-none focus:ring-1 focus:ring-clay-400'
-                      aria-label={`Edad de ${petLabel}`}
+                      aria-label={t('onboarding.petAge', { name: petLabel })}
                     />
                     <button
                       type='button'
@@ -319,16 +332,16 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                           ? 'bg-card-soft border-line text-ink-soft hover:bg-paper-deep'
                           : 'bg-clay-500 border-clay-500 text-cream-50'
                       }`}
-                      aria-label={`Cambiar unidad de edad de ${petLabel}`}
+                      aria-label={t('onboarding.changeUnit', { name: petLabel })}
                     >
-                      {unit === 'years' ? 'Años' : 'Meses'}
+                      {unit === 'years' ? t('common.years') : t('common.months')}
                     </button>
                   </div>
                   {unit === 'months' && Number(ages[index]) > 0 && (
                     <p className='mt-0.5 text-[10px] text-ink-muted'>
-                      ≈{' '}
-                      {Math.round((Number(ages[index]) / 12) * 10) / 10}{' '}
-                      años
+                      {t('onboarding.yearsApprox', {
+                        years: Math.round((Number(ages[index]) / 12) * 10) / 10,
+                      })}
                     </p>
                   )}
                 </div>
@@ -343,7 +356,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
               onClick={goBack}
               className='min-h-11 rounded-[6px] border border-line bg-card-soft px-4 py-3 text-sm font-semibold text-ink-soft transition-all hover:bg-paper-deep touch-manipulation'
             >
-              Atrás
+              {t('onboarding.back')}
             </button>
           )}
           <button
@@ -356,7 +369,7 @@ export const PetForm = ({ questions, onComplete }: PetFormProps) => {
                 : 'bg-clay-500 border-clay-500 text-cream-50 shadow-[0_6px_16px_rgba(185,111,82,0.22)] hover:bg-clay-600 hover:border-clay-600'
             }`}
           >
-            {isLastStep ? 'Crear perfiles' : 'Siguiente'}
+            {isLastStep ? t('onboarding.createProfiles') : t('onboarding.next')}
           </button>
         </div>
       </div>

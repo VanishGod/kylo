@@ -2,12 +2,15 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { loadData, saveData, newPet, type AppData } from '../../lib/storage'
 import { dueReminders } from '../../lib/reminders'
 import { isTauriRuntime, syncReminderNotifications } from '../../lib/notificationService'
+import { checkForAssetUpdates, markUpdateSeen, type AvailableUpdate } from '../../lib/appUpdates'
+import { openUrl } from '@tauri-apps/plugin-opener'
 import { Nav, type NavView } from './Nav'
 import { Dashboard } from './Dashboard'
 import { Home } from './Home'
 import { Settings } from './Settings'
 import { usePreferences } from './Preferences'
-import { IconArrowLeft } from './icons'
+import { IconArrowLeft, IconSparkles } from './icons'
+import { BTN_PRIMARY, BTN_SECONDARY } from '../../lib/ui'
 
 // Vistas pesadas: cada catálogo (alimentos, salud, conducta, entretenimiento)
 // viaja en su propio chunk y solo se descarga al abrir esa sección.
@@ -50,6 +53,7 @@ export const Main = ({ onReset }: { onReset?: () => void }) => {
   const [selectedPetId, setSelectedPetId] = useState<string | null>(null)
   const [foodPetId, setFoodPetId] = useState<string | null>(null)
   const [params, setParams] = useState<SectionParams>({})
+  const [updateInfo, setUpdateInfo] = useState<AvailableUpdate | null>(null)
   const dataRef = useRef(data)
   dataRef.current = data
 
@@ -134,6 +138,41 @@ export const Main = ({ onReset }: { onReset?: () => void }) => {
     }, 15 * 60 * 1000)
     return () => window.clearInterval(interval)
   }, [data.reminders])
+
+  useEffect(() => {
+    if (!isTauriRuntime()) return
+    let cancelled = false
+    const check = async () => {
+      const update = await checkForAssetUpdates()
+      if (!cancelled && update) setUpdateInfo(update)
+    }
+    void check()
+    const interval = window.setInterval(() => void check(), 6 * 60 * 60 * 1000)
+    const onFocus = () => void check()
+    window.addEventListener('focus', onFocus)
+    return () => {
+      cancelled = true
+      window.clearInterval(interval)
+      window.removeEventListener('focus', onFocus)
+    }
+  }, [])
+
+  const openUpdate = async () => {
+    if (!updateInfo) return
+    const { url, signature } = updateInfo
+    markUpdateSeen(signature)
+    setUpdateInfo(null)
+    try {
+      await openUrl(url)
+    } catch {
+      window.open(url, '_blank', 'noopener,noreferrer')
+    }
+  }
+
+  const dismissUpdate = () => {
+    if (updateInfo) markUpdateSeen(updateInfo.signature)
+    setUpdateInfo(null)
+  }
 
   const goHome = useCallback(() => navigate('home'), [navigate])
 
@@ -224,6 +263,39 @@ export const Main = ({ onReset }: { onReset?: () => void }) => {
       />
       {/* pb-24 despeja la barra de navegación inferior fija en móvil. */}
       <div className='flex-1 overflow-y-auto bg-paper pb-24 md:pb-0'>
+        {updateInfo && (
+          <div className='mx-auto max-w-4xl px-4 pt-4 sm:px-5 md:px-6'>
+            <div className='flex flex-col gap-3 rounded-[14px] border border-honey-300 bg-honey-100 p-3.5 shadow-cozy sm:flex-row sm:items-center sm:justify-between'>
+              <div className='flex items-start gap-2.5'>
+                <span className='mt-0.5 rounded-[8px] border border-honey-300 bg-card p-1.5 text-honey-600'>
+                  <IconSparkles />
+                </span>
+                <div>
+                  <p className='text-sm font-bold text-ink'>{t('update.title')}</p>
+                  <p className='mt-0.5 text-xs leading-relaxed text-ink-soft'>
+                    {t('update.text', { version: updateInfo.version })}
+                  </p>
+                </div>
+              </div>
+              <div className='flex shrink-0 flex-wrap gap-2'>
+                <button
+                  type='button'
+                  onClick={dismissUpdate}
+                  className={`${BTN_SECONDARY} min-h-9 px-3 text-xs`}
+                >
+                  {t('update.dismiss')}
+                </button>
+                <button
+                  type='button'
+                  onClick={() => void openUpdate()}
+                  className={`${BTN_PRIMARY} min-h-9 px-3 text-xs`}
+                >
+                  {t('update.download')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
         <Suspense fallback={<ViewFallback />}>
           {view === 'home' && (
             <Home

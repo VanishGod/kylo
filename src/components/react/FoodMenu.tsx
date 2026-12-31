@@ -26,7 +26,7 @@ import {
   RECOMMENDED_LIMIT,
   RECOMMENDED_MIN_SCORE,
 } from '../../lib/recommendation'
-import { formatAgeLocalized, speciesKey } from '../../lib/i18n'
+import { formatAgeLocalized, localizeCategory, speciesKey } from '../../lib/i18n'
 import { useStoredState } from '../../lib/useStoredState'
 import { usePreferences } from './Preferences'
 import { FoodBreakdown } from './FoodBreakdown'
@@ -162,6 +162,7 @@ export const FoodMenu = ({
       return (
         ing.name.toLowerCase().includes(q) ||
         ing.category.toLowerCase().includes(q) ||
+        localizeCategory(ing.category, t).toLowerCase().includes(q) ||
         (ing.note ?? '').toLowerCase().includes(q)
       )
     }).sort((a, b) => {
@@ -169,7 +170,7 @@ export const FoodMenu = ({
       const rankB = ranking.byId.get(b.id)?.position ?? Number.MAX_SAFE_INTEGER
       return rankA - rankB
     })
-  }, [query, category, ranking, FOOD_DATABASE])
+  }, [query, category, ranking, FOOD_DATABASE, t])
 
   const shownIngredients = useMemo(
     () => visibleIngredients.slice(0, visibleCount),
@@ -297,7 +298,7 @@ export const FoodMenu = ({
       return
     }
 
-    const { points, advice } = evaluateFood(pet.species, petAge, {
+    const { points } = evaluateFood(pet.species, petAge, {
       totalGrams: totals.totalGrams,
       proteinGrams: totals.proteinGrams,
       fatGrams: totals.fatGrams,
@@ -340,8 +341,16 @@ export const FoodMenu = ({
     })
     setName('')
     setSelections({})
+    const adviceKey =
+      totals.unsafe.length > 0
+        ? 'food.adviceUnsafe'
+        : points >= 70
+          ? 'food.adviceGood'
+          : points >= 40
+            ? 'food.adviceRegular'
+            : 'food.adviceBad'
     setMessage({
-      text: `${t('food.registered', { points })} ${advice[0]}`,
+      text: `${t('food.registered', { points })} ${t(adviceKey)}`,
       kind: points >= 70 ? 'ok' : points >= 40 ? 'warn' : 'error',
     })
   }
@@ -696,7 +705,7 @@ export const FoodMenu = ({
                       }`}
                       aria-pressed={category === cat}
                     >
-                      {cat === 'Todas' ? t('food.allCategories') : cat}
+                      {cat === 'Todas' ? t('food.allCategories') : localizeCategory(cat, t)}
                     </button>
                   ))}
                 </div>
@@ -752,7 +761,7 @@ export const FoodMenu = ({
                                 {ing.name}
                               </span>
                               <span className='shrink-0 text-[10px] text-ink-soft'>
-                                {ing.category}
+                                {localizeCategory(ing.category, t)}
                               </span>
                             </div>
                             <div className='mt-0.5 flex flex-wrap justify-between gap-x-3 text-[10px] text-ink-muted'>
@@ -774,7 +783,7 @@ export const FoodMenu = ({
                               <p className='mt-0.5 flex items-start gap-1 text-[10px] font-semibold text-rose-600'>
                                 <IconWarning className='mt-0.5 shrink-0' />
                                 <span>
-                                  {t('food.toxicFor', { species: pet?.species ?? '' })}
+                                  {t('food.toxicFor', { species: speciesLabel })}
                                   {ing.note ? ` — ${ing.note}` : ''}
                                 </span>
                               </p>
@@ -783,7 +792,7 @@ export const FoodMenu = ({
                               <p className='mt-0.5 flex items-start gap-1 text-[10px] font-semibold text-honey-600'>
                                 <IconInfo className='mt-0.5 shrink-0' />
                                 <span>
-                                  {t('food.cautionFor', { species: pet?.species ?? '' })}
+                                  {t('food.cautionFor', { species: speciesLabel })}
                                   {ing.note ? ` — ${ing.note}` : ''}
                                 </span>
                               </p>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ComponentType, SVGProps } from 'react'
 import EntertainmentJson from '../../mocks/entertainment.json'
 import { SPECIES_OPTIONS as ALL_SPECIES } from '../../lib/species'
+import { localizeCategory, localizeSpecies } from '../../lib/i18n'
 import { newId, normalizeSpecies, type AppData, type Pet } from '../../lib/storage'
 import { useStoredState } from '../../lib/useStoredState'
 import { usePreferences } from './Preferences'
@@ -152,17 +153,19 @@ export const Entertainment = ({
       const haystack = [
         item.name,
         item.category,
+        localizeCategory(item.category, t),
         item.safety,
         ...item.benefits,
         ...item.materials,
         ...item.steps,
         ...item.species,
+        ...item.species.map(value => localizeSpecies(value, t)),
       ]
         .join(' ')
         .toLowerCase()
       return haystack.includes(q)
     })
-  }, [query, species, category, energy])
+  }, [query, species, category, energy, t])
 
   const visible = results.slice(0, visibleCount)
   const remaining = Math.max(0, results.length - visible.length)
@@ -240,7 +243,7 @@ export const Entertainment = ({
           <p className='text-xs font-medium text-clay-600'>
             {t('entertainment.filteringFor', {
               name: activePet.name,
-              species: displaySpecies(activePet.species),
+              species: localizeSpecies(displaySpecies(activePet.species), t),
             })}
           </p>
         )}
@@ -258,7 +261,7 @@ export const Entertainment = ({
                 className={`${CHIP_BASE} ${species === option ? CHIP_ACTIVE : CHIP_IDLE}`}
                 aria-pressed={species === option}
               >
-                {option}
+                {option === 'Todas' ? t('common.all') : localizeSpecies(option, t)}
               </button>
             ))}
           </div>
@@ -277,7 +280,7 @@ export const Entertainment = ({
                 className={`${CHIP_BASE} ${category === option ? CHIP_ACTIVE : CHIP_IDLE}`}
                 aria-pressed={category === option}
               >
-                {option === 'Todas' ? t('common.all') : option}
+                {option === 'Todas' ? t('common.all') : localizeCategory(option, t)}
               </button>
             ))}
           </div>
@@ -385,14 +388,14 @@ export const Entertainment = ({
                         {activity.duration} min
                       </span>
                       <span className='rounded-full border border-line bg-card-soft/60 px-2 py-0.5 text-[10px] font-medium text-ink-soft'>
-                        {activity.category}
+                        {localizeCategory(activity.category, t)}
                       </span>
                       {activity.species.map(itemSpecies => (
                         <span
                           key={itemSpecies}
                           className='rounded-full border border-line bg-card-soft/60 px-2 py-0.5 text-[10px] font-medium text-ink-soft'
                         >
-                          {itemSpecies}
+                          {localizeSpecies(itemSpecies, t)}
                         </span>
                       ))}
                     </span>

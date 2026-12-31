@@ -4,6 +4,7 @@ import HealthJson from '../../mocks/health.json'
 import BehaviorsJson from '../../mocks/behaviors.json'
 import EntertainmentJson from '../../mocks/entertainment.json'
 import type { Ingredient, Pet } from '../../lib/storage'
+import { localizeCategory, localizeSpecies, type TranslationKey } from '../../lib/i18n'
 import { usePreferences } from './Preferences'
 import { IconArrowLeft, IconCaretRight, IconSearch } from './icons'
 import {
@@ -22,7 +23,8 @@ type SearchType = 'foods' | 'health' | 'behaviors' | 'entertainment'
 type SearchItem = {
   id: string
   name: string
-  subtitle: string
+  category?: string
+  speciesList?: string[]
   haystack: string
 }
 
@@ -37,30 +39,48 @@ const GROUP_LIMIT = 5
 const FOODS = (FoodsJson as Ingredient[]).map<SearchItem>(item => ({
   id: item.id,
   name: item.name,
-  subtitle: item.category,
+  category: item.category,
   haystack: `${item.name} ${item.category} ${item.note ?? ''}`.toLowerCase(),
 }))
 
 const HEALTH = (HealthJson as { id: string; name: string; category: string; description: string; symptoms: string[] }[]).map<SearchItem>(item => ({
   id: item.id,
   name: item.name,
-  subtitle: item.category,
+  category: item.category,
   haystack: `${item.name} ${item.category} ${item.description} ${item.symptoms.join(' ')}`.toLowerCase(),
 }))
 
 const BEHAVIORS = (BehaviorsJson as { id: string; name: string; species: string; category: string; context: string; meaning: string; signals: string[] }[]).map<SearchItem>(item => ({
   id: item.id,
   name: item.name,
-  subtitle: `${item.species} · ${item.category}`,
+  category: item.category,
+  speciesList: [item.species],
   haystack: `${item.name} ${item.species} ${item.category} ${item.context} ${item.meaning} ${item.signals.join(' ')}`.toLowerCase(),
 }))
 
 const ENTERTAINMENT = (EntertainmentJson as { id: string; name: string; category: string; species: string[]; benefits: string[]; materials: string[] }[]).map<SearchItem>(item => ({
   id: item.id,
   name: item.name,
-  subtitle: `${item.category} · ${item.species.join(', ')}`,
+  category: item.category,
+  speciesList: item.species,
   haystack: `${item.name} ${item.category} ${item.species.join(' ')} ${item.benefits.join(' ')} ${item.materials.join(' ')}`.toLowerCase(),
 }))
+
+function itemSubtitle(
+  item: SearchItem,
+  t: (key: TranslationKey) => string
+): string {
+  const parts: string[] = []
+  if (item.category) parts.push(localizeCategory(item.category, t))
+  if (item.speciesList?.length) {
+    parts.push(
+      item.speciesList
+        .map(species => (species === 'Todas' ? t('common.all') : localizeSpecies(species, t)))
+        .join(', ')
+    )
+  }
+  return parts.join(' · ')
+}
 
 const GROUPS: { type: SearchType; titleKey: 'search.inFoods' | 'search.inHealth' | 'search.inBehaviors' | 'search.inEntertainment'; items: SearchItem[] }[] = [
   { type: 'foods', titleKey: 'search.inFoods', items: FOODS },
@@ -150,7 +170,7 @@ export const GlobalSearch = ({ activePet, onBack, onOpenResult }: GlobalSearchPr
                             {item.name}
                           </span>
                           <span className='block truncate text-[11px] text-ink-muted'>
-                            {item.subtitle}
+                            {itemSubtitle(item, t)}
                           </span>
                         </span>
                         <IconCaretRight className='shrink-0 text-ink-muted' />

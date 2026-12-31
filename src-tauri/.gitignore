@@ -5,3 +5,5 @@
 # Copia local del plugin: su build.rs genera esta carpeta
 /vendor/tauri-plugin-notification/android/.tauri/
 /vendor/tauri-plugin-notification/android/build/
+/vendor/tauri-plugin-opener/android/.tauri/
+/vendor/tauri-plugin-opener/android/build/

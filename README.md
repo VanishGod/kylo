@@ -15,7 +15,9 @@ Kylo is a desktop and Android app for taking care of your pets: profiles, nutrit
 - **Global search and active pet**: search foods, health, behavior and entertainment at once and open the section already filtered. The active pet pre-filters sections by species and personalizes daily Home suggestions.
 - **Local data and backups**: everything is stored on the device and the app works offline. Export/import JSON, export meals to CSV and restore the previous automatic backup.
 - **Themes**: system, light and dark. 
-- **Languages**: the UI supports 20 languages; Settings shows the real translation coverage of each one.
+- **Languages**: the UI supports 20 languages; Settings shows the real translation coverage of each one. Data catalogs (foods, health, behavior and entertainment) stay in Spanish as the source language.
+- **Updates**: on desktop and Android the app checks the latest GitHub release and shows a prompt to download the new version whenever the repository assets change.
+- **Installable on mobile**: the web app ships a `manifest.webmanifest`, 192/512 icons and an `apple-touch-icon` so it can be added to the home screen on iPhone and Android.
 
 ## Tech stack
 
@@ -65,7 +67,7 @@ Artifacts are placed in `src-tauri/target/release/`:
 - `kylo.exe`: desktop executable.
 - `bundle/nsis/Kylo_1.0.0_x64-setup.exe`: Windows installer (installs to `%LOCALAPPDATA%\Kylo`).
 
-The final desktop and Android installers are gathered in `release/` (`Kylo_1.0.0_x64-setup.exe` and `Kylo_1.0.0_universal.apk`).
+The final desktop and Android installers are gathered in `release/` (`Kylo_1.0.0_x64-setup.exe`, `Kylo_1.0.0_universal.apk` and `Kylo_1.0.0_arm64.apk`). The arm64 APK is the one published on GitHub Releases.
 
 ## Android app (Tauri)
 
@@ -84,7 +86,7 @@ pnpm android:dev
 
 If you change the app identifier or package name, delete `src-tauri/gen/android` and run `pnpm android:init` again.
 
-The `tauri-plugin-notification` dependency is resolved from `src-tauri/vendor/tauri-plugin-notification` via `[patch.crates-io]`: its `build.rs` writes files inside its own package, which fails when Cargo's cache is read-only.
+The `tauri-plugin-notification` and `tauri-plugin-opener` dependencies are resolved from `src-tauri/vendor/` via `[patch.crates-io]`: their `build.rs` files write inside their own package, which fails when Cargo's cache is read-only.
 
 The Android launcher icon uses the pixel-art cat from the favicon; its adaptive and legacy assets live in `src-tauri/icons/android` and are mirrored into `src-tauri/gen/android/app/src/main/res` when building. The main activity adds window-inset padding so the content clears the Android status bar and navigation bar in edge-to-edge mode.
 

@@ -79,9 +79,6 @@ export const Home = ({
   const suggestedActivity = suggestionPool?.activities.length
     ? suggestionPool.activities[daySeed % suggestionPool.activities.length]
     : null
-  const suggestedBehavior = suggestionPool?.behaviors.length
-    ? suggestionPool.behaviors[(daySeed + 1) % suggestionPool.behaviors.length]
-    : null
   const upcomingReminders = reminders
     .filter(reminder => !reminder.done)
     .slice()
@@ -198,24 +195,6 @@ export const Home = ({
                       </span>
                       <IconCaretRight className='mt-2 shrink-0' />
                     </button>
-                  )}
-                  {suggestedBehavior && (
-                    <button
-                      type='button'
-                      onClick={() => onOpenCare('behaviors', { query: suggestedBehavior.name })}
-                      className='flex w-full items-start justify-between gap-2 text-left text-ink-soft hover:text-clay-700'
-                    >
-                      <span className='min-w-0'>
-                        <span className='block text-[10px] uppercase tracking-wide text-ink-muted'>
-                          {t('home.suggestedBehavior')}
-                        </span>
-                        <span className='font-medium leading-snug'>{suggestedBehavior.name}</span>
-                      </span>
-                      <IconCaretRight className='mt-2 shrink-0' />
-                    </button>
-                  )}
-                  {!suggestedActivity && !suggestedBehavior && (
-                    <p className='text-ink-muted'>{t('home.noActivePet')}</p>
                   )}
                 </div>
               </div>

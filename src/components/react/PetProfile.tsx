@@ -420,75 +420,108 @@ export const PetProfile = ({
   }
 
   const buildCareSheet = (): string => {
+    const speciesLabel = speciesTranslation ? t(speciesTranslation) : pet.species
     const lines = [
-      `# Ficha de cuidado · ${pet.name}`,
-      `Especie: ${pet.species} · Edad: ${formatAgeLocalized(age, locale)}`,
-      latestWeight ? `Peso: ${latestWeight.kg} kg` : '',
+      `# ${t('profile.careSheetTitle', { name: pet.name })}`,
+      t('profile.reportSpeciesAge', { species: speciesLabel, age: formatAgeLocalized(age, locale) }),
+      latestWeight ? t('profile.reportWeight', { weight: latestWeight.kg }) : '',
       pet.feeding
-        ? `Ración diaria: ${pet.feeding.targetGrams > 0 ? `${pet.feeding.targetGrams} g` : 'sin definir'} · ${pet.feeding.mealsPerDay} comidas/día`
+        ? t('profile.reportDailyRation', {
+            amount:
+              pet.feeding.targetGrams > 0
+                ? `${pet.feeding.targetGrams} g`
+                : t('profile.reportUndefined'),
+            meals: pet.feeding.mealsPerDay,
+          })
         : '',
-      pet.allergies ? `Alergias: ${pet.allergies}` : '',
-      pet.medication ? `Medicación: ${pet.medication}` : '',
-      pet.microchip ? `Microchip: ${pet.microchip}` : '',
+      pet.allergies ? t('profile.reportAllergies', { value: pet.allergies }) : '',
+      pet.medication ? t('profile.reportMedication', { value: pet.medication }) : '',
+      pet.microchip ? t('profile.reportMicrochip', { value: pet.microchip }) : '',
       pet.vetName || pet.vetPhone
-        ? `Veterinario/a: ${[pet.vetName, pet.vetPhone].filter(Boolean).join(' · ')}`
+        ? t('profile.reportVet', { value: [pet.vetName, pet.vetPhone].filter(Boolean).join(' · ') })
         : '',
-      pet.emergencyPhone ? `Urgencias 24 h: ${pet.emergencyPhone}` : '',
+      pet.emergencyPhone ? t('profile.reportEmergencyPhone', { value: pet.emergencyPhone }) : '',
       '',
-      '## Notas recientes',
+      `## ${t('profile.reportRecentNotes')}`,
       ...petNotes.slice(0, 5).map(note => `- ${new Date(note.date).toLocaleDateString(locale)}: ${note.text}`),
       '',
-      '## Recordatorios pendientes',
+      `## ${t('profile.reportPendingReminders')}`,
       ...petReminders.slice(0, 5).map(reminder => `- ${new Date(reminder.date).toLocaleString(locale)}: ${reminder.title}`),
       '',
-      '## Últimas comidas',
+      `## ${t('profile.reportRecentMeals')}`,
       ...petFoods.slice(0, 5).map(food => `- ${new Date(food.date).toLocaleDateString(locale)}: ${food.name} (${foodGrams(food)} g, ${food.points} pts)`),
     ]
     return lines.filter(line => line !== undefined).join('\n')
   }
 
   const buildVetReport = (): string => {
+    const speciesLabel = speciesTranslation ? t(speciesTranslation) : pet.species
+    const activityLabel =
+      pet.activity === 'low'
+        ? t('pets.activityLow')
+        : pet.activity === 'high'
+          ? t('pets.activityHigh')
+          : t('pets.activityNormal')
     const lines = [
-      `# Informe para el veterinario · ${pet.name}`,
-      `Especie: ${pet.species} · Edad: ${formatAgeLocalized(age, locale)}${pet.birthDate ? ` (${pet.birthDate})` : ''}`,
-      pet.neutered ? 'Esterilizado/a: sí' : 'Esterilizado/a: no',
-      `Nivel de actividad: ${pet.activity ?? 'normal'}`,
+      `# ${t('profile.vetReportTitle', { name: pet.name })}`,
+      `${t('profile.reportSpeciesAge', { species: speciesLabel, age: formatAgeLocalized(age, locale) })}${pet.birthDate ? ` ${t('profile.reportBirthDate', { date: pet.birthDate })}` : ''}`,
+      t('profile.reportNeutered', {
+        value: pet.neutered ? t('profile.reportYes') : t('profile.reportNo'),
+      }),
+      t('profile.reportActivityLevel', { value: activityLabel }),
       '',
-      '## Contactos y datos médicos',
-      `Veterinario/a: ${pet.vetName ?? '—'}`,
-      `Teléfono: ${pet.vetPhone ?? '—'}`,
-      `Urgencias: ${pet.emergencyPhone ?? '—'}`,
-      `Alergias: ${pet.allergies ?? '—'}`,
-      `Medicación: ${pet.medication ?? '—'}`,
-      `Microchip: ${pet.microchip ?? '—'}`,
+      `## ${t('profile.reportContacts')}`,
+      t('profile.reportVet', { value: pet.vetName ?? '—' }),
+      t('profile.reportPhone', { value: pet.vetPhone ?? '—' }),
+      t('profile.reportEmergencyPhone', { value: pet.emergencyPhone ?? '—' }),
+      t('profile.reportAllergies', { value: pet.allergies ?? '—' }),
+      t('profile.reportMedication', { value: pet.medication ?? '—' }),
+      t('profile.reportMicrochip', { value: pet.microchip ?? '—' }),
       '',
-      '## Peso y condición corporal',
-      ...petWeights.slice(0, 20).map(entry => `- ${new Date(entry.date).toLocaleDateString(locale)}: ${entry.kg} kg${entry.bcs ? ` · BCS ${entry.bcs}/9` : ''}${entry.note ? ` · ${entry.note}` : ''}`),
+      `## ${t('profile.reportWeightBcs')}`,
+      ...petWeights.slice(0, 20).map(entry => `- ${t('profile.reportWeightLine', { date: new Date(entry.date).toLocaleDateString(locale), weight: entry.kg })}${entry.bcs ? ` · BCS ${entry.bcs}/9` : ''}${entry.note ? ` · ${entry.note}` : ''}`),
       '',
-      '## Alimentación',
+      `## ${t('profile.reportFeeding')}`,
       pet.feeding
-        ? `Objetivo: ${pet.feeding.targetGrams > 0 ? `${pet.feeding.targetGrams} g/día` : 'sin definir'} en ${pet.feeding.mealsPerDay} comidas.`
-        : 'Sin plan de alimentación definido.',
-      ...petFoods.slice(0, 15).map(food => `- ${new Date(food.date).toLocaleDateString(locale)}: ${food.name} — ${foodGrams(food)} g, ${food.calories} kcal, P ${food.protein}%, G ${food.fat}%, fibra ${food.fiber}%, ${food.points} pts`),
+        ? t('profile.reportGoal', {
+            amount:
+              pet.feeding.targetGrams > 0
+                ? t('profile.reportDailyAmount', { grams: pet.feeding.targetGrams })
+                : t('profile.reportUndefined'),
+            meals: pet.feeding.mealsPerDay,
+          })
+        : t('profile.reportNoFeedingPlan'),
+      ...petFoods.slice(0, 15).map(food =>
+        `- ${t('profile.reportMealLine', {
+          date: new Date(food.date).toLocaleDateString(locale),
+          name: food.name,
+          grams: foodGrams(food),
+          kcal: food.calories,
+          protein: food.protein,
+          fat: food.fat,
+          fiber: food.fiber,
+          points: food.points,
+        })}`
+      ),
       '',
-      '## Episodios de salud',
-      ...petEpisodes.slice(0, 20).map(episode => `- ${new Date(episode.date).toLocaleDateString(locale)}: ${episode.conditionName}${episode.resolved ? ' (resuelto)' : ''}${episode.notes ? ` · ${episode.notes}` : ''}`),
+      `## ${t('profile.reportHealthEpisodes')}`,
+      ...petEpisodes.slice(0, 20).map(episode => `- ${new Date(episode.date).toLocaleDateString(locale)}: ${episode.conditionName}${episode.resolved ? ` (${t('profile.reportResolved')})` : ''}${episode.notes ? ` · ${episode.notes}` : ''}`),
       '',
-      '## Notas',
+      `## ${t('profile.reportNotes')}`,
       ...petNotes.slice(0, 20).map(note => `- ${new Date(note.date).toLocaleDateString(locale)}: ${note.text}`),
     ]
     return lines.join('\n')
   }
 
-  const slug = pet.name.toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'mascota'
+  const slug = pet.name.toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'pet'
 
   const handleExportReport = () => {
-    downloadFile(`${slug}-informe-veterinario.md`, buildVetReport(), 'text/markdown')
+    downloadFile(`kylo-${slug}-vet-report.md`, buildVetReport(), 'text/markdown')
     setExportMessage(t('profile.exportDone'))
   }
 
   const handleExportCareSheet = () => {
-    downloadFile(`${slug}-ficha-cuidado.md`, buildCareSheet(), 'text/markdown')
+    downloadFile(`kylo-${slug}-care-sheet.md`, buildCareSheet(), 'text/markdown')
     setExportMessage(t('profile.exportDone'))
   }
 
@@ -497,7 +530,7 @@ export const PetProfile = ({
       await navigator.clipboard.writeText(buildCareSheet())
       setExportMessage(t('profile.copied'))
     } catch {
-      downloadFile(`${slug}-ficha-cuidado.md`, buildCareSheet(), 'text/markdown')
+      downloadFile(`${slug}-care-sheet.md`, buildCareSheet(), 'text/markdown')
       setExportMessage(t('profile.exportDone'))
     }
   }
