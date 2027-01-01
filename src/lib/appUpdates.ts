@@ -1,4 +1,5 @@
 import { isTauriRuntime } from './notificationService'
+import { isArm64Device } from './deviceArch'
 
 const REPO = 'VanishGod/kylo'
 const RELEASES_API = `https://api.github.com/repos/${REPO}/releases/latest`
@@ -39,13 +40,21 @@ function releaseSignature(release: ReleaseInfo): string {
   return `${release.tag_name ?? APP_VERSION}#${assets}`
 }
 
-function pickDownloadUrl(release: ReleaseInfo): string {
+async function pickDownloadUrl(release: ReleaseInfo): Promise<string> {
   const assets = release.assets ?? []
   const isAndroid =
     typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
-  const asset = isAndroid
-    ? assets.find(item => /\.apk$/i.test(item.name ?? ''))
-    : assets.find(item => /setup.*\.exe$|\.exe$/i.test(item.name ?? ''))
+  let asset
+  if (isAndroid) {
+    const apks = assets.filter(item => /\.apk$/i.test(item.name ?? ''))
+    const arm64 = apks.find(item => /arm64|aarch64/i.test(item.name ?? ''))
+    const universal = apks.find(item => /universal/i.test(item.name ?? ''))
+    asset = (await isArm64Device())
+      ? arm64 ?? universal ?? apks[0]
+      : universal ?? arm64 ?? apks[0]
+  } else {
+    asset = assets.find(item => /setup.*\.exe$|\.exe$/i.test(item.name ?? ''))
+  }
   if (asset?.browser_download_url) return asset.browser_download_url
   return release.html_url || `https://github.com/${REPO}/releases/latest`
 }
@@ -86,14 +95,14 @@ export async function checkForAssetUpdates(): Promise<AvailableUpdate | null> {
     if (!stored) {
       // Primera comprobación: si la release publicada es más nueva que la app, avisar.
       if (remoteTag !== `v${APP_VERSION}`) {
-        return { url: pickDownloadUrl(release), version: remoteTag, signature }
+        return { url: await pickDownloadUrl(release), version: remoteTag, signature }
       }
       markUpdateSeen(signature)
       return null
     }
 
     if (stored === signature) return null
-    return { url: pickDownloadUrl(release), version: remoteTag, signature }
+    return { url: await pickDownloadUrl(release), version: remoteTag, signature }
   } catch {
     return null
   }

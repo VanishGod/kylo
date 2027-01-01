@@ -6,8 +6,10 @@ const APP_URL = 'https://kylo-d8jp.onrender.com/'
 const DOWNLOAD_URLS = {
   windows:
     'https://github.com/VanishGod/kylo/releases/download/v1.0.0/Kylo_1.0.0_x64-setup.exe',
-  android:
+  androidArm64:
     'https://github.com/VanishGod/kylo/releases/download/v1.0.0/Kylo_1.0.0_arm64.apk',
+  androidUniversal:
+    'https://github.com/VanishGod/kylo/releases/download/v1.0.0/Kylo_1.0.0_universal.apk',
 }
 
 const icons = {
@@ -222,7 +224,12 @@ const stack = [
 						<Fragment set:html={icons.monitor} />
 						Descargar para PC
 					</a>
-					<a href={DOWNLOAD_URLS.android} class={`${BTN_PRIMARY} min-h-12 border-sage-500 bg-sage-500 px-6 text-sm no-underline shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
+					<a
+						href={DOWNLOAD_URLS.androidUniversal}
+						data-android-download
+						data-arm64-url={DOWNLOAD_URLS.androidArm64}
+						class={`${BTN_PRIMARY} min-h-12 border-sage-500 bg-sage-500 px-6 text-sm no-underline shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}
+					>
 						<Fragment set:html={icons.phone} />
 						Descargar para Android
 					</a>
@@ -232,7 +239,7 @@ const stack = [
 					</a>
 				</div>
 				<p class='text-xs leading-relaxed text-ink-muted'>
-					Descargas directas para Windows y Android. La versión web se abre directamente en el navegador.
+					Descargas directas para Windows y Android. En Android se elige automáticamente el APK arm64 o el universal según tu dispositivo. La versión web se abre directamente en el navegador.
 				</p>
 
 				<ul class='flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-ink-soft'>
@@ -429,7 +436,7 @@ const stack = [
 
 			<div class='mt-6 flex flex-wrap items-center gap-2 rounded-[18px] border border-line bg-paper-deep/70 px-4 py-3 text-xs font-medium text-ink-soft'>
 				<span class='rounded-full border border-line bg-card px-2.5 py-1 text-ink'>Windows · NSIS</span>
-				<span class='rounded-full border border-line bg-card px-2.5 py-1 text-ink'>Android 7+ · APK universal</span>
+				<span class='rounded-full border border-line bg-card px-2.5 py-1 text-ink'>Android 7+ · APK arm64 / universal</span>
 				<span class='rounded-full border border-line bg-card px-2.5 py-1 text-ink'>Web · navegador</span>
 				<span class='text-ink-muted'>Mismo código, tres formas de usarlo.</span>
 			</div>
@@ -469,13 +476,20 @@ const stack = [
 						</span>
 						<h3 class='mt-4 font-serif text-2xl font-semibold text-ink'>Android</h3>
 						<p class='mt-2 flex-1 text-sm leading-relaxed text-ink-soft'>
-							APK para Android 7.0 o superior (arm64). Notificaciones programadas aunque la app esté cerrada.
+							APK para Android 7.0 o superior. Elige automáticamente la variante arm64 o universal según tu dispositivo. Notificaciones programadas aunque la app esté cerrada.
 						</p>
-						<a href={DOWNLOAD_URLS.android} class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap border-sage-500 bg-sage-500 text-sm no-underline shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}>
+						<a
+							href={DOWNLOAD_URLS.androidUniversal}
+							data-android-download
+							data-arm64-url={DOWNLOAD_URLS.androidArm64}
+							class={`${BTN_PRIMARY} mt-5 w-full whitespace-nowrap border-sage-500 bg-sage-500 text-sm no-underline shadow-[0_6px_16px_rgba(124,139,107,0.24)] hover:border-sage-600 hover:bg-sage-600`}
+						>
 							<Fragment set:html={icons.phone} />
 							Descargar para Android
 						</a>
-						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>Descarga directa · v1.0.0</p>
+						<p class='mt-2 text-center text-[11px] font-medium text-ink-muted'>
+							Descarga directa · v1.0.0 · <a href={DOWNLOAD_URLS.androidUniversal} class='underline decoration-line-strong underline-offset-2 hover:text-ink'>APK universal</a>
+						</p>
 					</article>
 
 					<article class='flex flex-col rounded-[22px] border border-line bg-card p-5 shadow-cozy sm:p-6'>
@@ -512,4 +526,16 @@ const stack = [
 			</p>
 		</div>
 	</footer>
+
+	<script>
+		import { isArm64Device } from '../lib/deviceArch'
+
+		void (async () => {
+			if (!(await isArm64Device())) return
+			document.querySelectorAll<HTMLAnchorElement>('a[data-android-download]').forEach(link => {
+				const arm64Url = link.dataset.arm64Url
+				if (arm64Url) link.href = arm64Url
+			})
+		})()
+	</script>
 </Layout>

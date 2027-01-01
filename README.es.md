@@ -60,7 +60,7 @@ Los artefactos quedan en `src-tauri/target/release/`:
 - `kylo.exe`: ejecutable de escritorio.
 - `bundle/nsis/Kylo_1.0.0_x64-setup.exe`: instalador para Windows (instala en `%LOCALAPPDATA%\Kylo`).
 
-Los instaladores finales de escritorio y Android se reúnen en `release/` (`Kylo_1.0.0_x64-setup.exe`, `Kylo_1.0.0_universal.apk` y `Kylo_1.0.0_arm64.apk`). En GitHub Releases se publica el APK arm64.
+Los instaladores finales de escritorio y Android se reúnen en `release/` (`Kylo_1.0.0_x64-setup.exe`, `Kylo_1.0.0_universal.apk` y `Kylo_1.0.0_arm64.apk`). En GitHub Releases se publican el instalador de Windows y ambos APK de Android; la landing y el aviso de actualización de la app ofrecen arm64 en dispositivos compatibles y usan el APK universal en caso contrario.
 
 ## Aplicación Android (Tauri)
 
